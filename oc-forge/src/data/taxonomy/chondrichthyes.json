@@ -44,6 +44,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-branco.jpg",
     "id": "tubarao-branco",
     "name": "Tubarão-Branco",
     "scientificName": "Carcharodon carcharias",
@@ -54,6 +55,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-mako.jpg",
     "id": "tubarao-mako",
     "name": "Tubarão-Mako",
     "scientificName": "Isurus oxyrinchus",
@@ -86,6 +88,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-martelo.jpg",
     "id": "tubarao-martelo",
     "name": "Tubarão-Martelo",
     "scientificName": "Sphyrna mokarran",
@@ -117,6 +120,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-baleia.jpg",
     "id": "tubarao-baleia",
     "name": "Tubarão-Baleia",
     "scientificName": "Rhincodon typus",
@@ -150,6 +154,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/chondrichthyes/arraia-manta-gigante.jpg",
     "id": "arraia-manta",
     "name": "Arraia-Manta Gigante",
     "scientificName": "Mobula birostris",
@@ -165,6 +170,7 @@
     }
   },
   {
+    "image": "assets/species/chondrichthyes/raia-pintada.jpg",
     "id": "raia-pintada",
     "name": "Raia-Pintada (Chita)",
     "scientificName": "Aetobatus narinari",
@@ -202,6 +208,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-tigre.jpg",
     "id": "tubarao-tigre",
     "name": "Tubarão-Tigre",
     "scientificName": "Galeocerdo cuvier",
@@ -234,6 +241,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-raposa.jpg",
     "id": "tubarao-raposa",
     "name": "Tubarão-Raposa",
     "scientificName": "Alopias vulpinus",
@@ -267,6 +275,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/chondrichthyes/tubarao-duende.jpg",
     "id": "tubarao-duende",
     "name": "Tubarão-Duende",
     "scientificName": "Mitsukurina owstoni",
@@ -301,6 +310,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/chondrichthyes/peixe-serra.jpg",
     "id": "peixe-serra",
     "name": "Peixe-Serra",
     "scientificName": "Pristis pristis",

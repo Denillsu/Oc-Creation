@@ -622,7 +622,7 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
   // ════════════════════════════════════════════════════════════════════════════════
 
   const summaryEntries = useMemo(() => {
-    const entries: { label: string; value: string; icon: string; color: string }[] = [];
+    const entries: { label: string; value: string; icon: string; color: string; image?: string }[] = [];
     if (currentClass) entries.push({ label: 'Classe', value: currentClass.name, icon: currentClass.icon, color: currentClass.color });
     if (currentFamily) entries.push({ label: 'Família', value: currentFamily.name, icon: currentFamily.icon, color: currentFamily.color });
     if (currentGroup) entries.push({ label: 'Grupo', value: currentGroup.name, icon: currentGroup.icon, color: currentGroup.color });
@@ -633,6 +633,7 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
         value: wizard.hybridMode && secLabel ? `${currentSpecies.name} + ${secLabel}` : currentSpecies.name,
         icon: currentSpecies.icon,
         color: currentSpecies.color,
+        image: currentSpecies.image,
       });
     }
     if (currentVariant) {
@@ -641,6 +642,7 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
         value: currentVariant.name,
         icon: currentVariant.icon,
         color: currentVariant.color,
+        image: currentVariant.image ?? currentSpecies?.image,
       });
     }
     DEFAULT_FURRY_TRAITS.forEach(cat => {
@@ -977,7 +979,16 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
                         : 'bg-studio-850 border-studio-border text-neutral-400 hover:border-neutral-500 hover:text-neutral-200'
                     }`}
                   >
-                    <span className="text-2xl">{sp.icon}</span>
+                    {sp.image ? (
+                      <img
+                        src={`/${sp.image}`}
+                        alt={sp.name}
+                        loading="lazy"
+                        className="w-20 h-20 rounded-xl object-cover border border-white/10"
+                      />
+                    ) : (
+                      <span className="text-2xl">{sp.icon}</span>
+                    )}
                     <span className="text-sm font-semibold text-neutral-200 text-center">{sp.name}</span>
                     {sp.scientificName && (
                       <span className="text-[10px] italic text-neutral-500 text-center">{sp.scientificName}</span>
@@ -1043,7 +1054,19 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
                       : 'bg-studio-850 border-studio-border text-neutral-400 hover:border-neutral-500 hover:text-neutral-200'
                   }`}
                 >
-                  <span className="text-2xl">{variant.icon}</span>
+                  {(() => {
+                    const variantImage = variant.image ?? currentSpecies?.image;
+                    return variantImage ? (
+                      <img
+                        src={`/${variantImage}`}
+                        alt={variant.name}
+                        loading="lazy"
+                        className="w-20 h-20 rounded-xl object-cover border border-white/10"
+                      />
+                    ) : (
+                      <span className="text-2xl">{variant.icon}</span>
+                    );
+                  })()}
                   <span className="text-sm font-semibold text-neutral-200 text-center">{variant.name}</span>
                   {variant.scientificName && (
                     <span className="text-[10px] italic text-neutral-500 text-center">{variant.scientificName}</span>
@@ -1504,7 +1527,16 @@ export default function FurryWizard({ onFinalize }: FurryWizardProps) {
                 key={i}
                 className="flex items-center gap-2 p-2 rounded-lg bg-studio-850/50 border border-studio-border/30"
               >
-                <span className="text-xs">{entry.icon}</span>
+                {entry.image ? (
+                  <img
+                    src={`/${entry.image}`}
+                    alt={entry.value}
+                    loading="lazy"
+                    className="w-8 h-8 rounded-lg object-cover shrink-0 border border-white/10"
+                  />
+                ) : (
+                  <span className="text-xs">{entry.icon}</span>
+                )}
                 <span className="text-[11px] font-medium text-neutral-200 truncate">
                   <span className="text-neutral-500">{entry.label}:</span> {entry.value}
                 </span>

@@ -40,6 +40,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/arachnida/aranha-saltadora-real.jpg",
     "id": "aranha-saltadora",
     "name": "Aranha-Saltadora-Real",
     "scientificName": "Phidippus regius",
@@ -51,6 +52,7 @@
     "traits": { "morphology": ["compacto"], "height": ["muito-baixo", "baixo"], "tail": ["sem-cauda"], "colors": ["azul", "roxo"] }
   },
   {
+    "image": "assets/species/arachnida/aranha-pavao.jpg",
     "id": "aranha-pavao",
     "name": "Aranha-Pavão",
     "scientificName": "Maratus volans",
@@ -81,6 +83,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/arachnida/tarantula-de-joelhos-vermelhos.jpg",
     "id": "tarantula",
     "name": "Tarântula-de-Joelhos-Vermelhos",
     "scientificName": "Brachypelma hamorii",
@@ -92,6 +95,7 @@
     "traits": { "colors": ["vermelho", "melanico"] }
   },
   {
+    "image": "assets/species/arachnida/tarantula-golias.jpg",
     "id": "tarantula-golias",
     "name": "Tarântula-Golias",
     "scientificName": "Theraphosa blondi",
@@ -103,6 +107,7 @@
     "traits": { "morphology": ["built", "colossal"], "height": ["alto"], "colors": ["marrom-terroso"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/arachnida/tarantula-safira-azul.jpg",
     "id": "tarantula-safira",
     "name": "Tarântula-Safira-Azul",
     "scientificName": "Poecilotheria metallica",
@@ -132,6 +137,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/arachnida/viuva-negra.jpg",
     "id": "viuva-negra",
     "name": "Viúva-Negra",
     "scientificName": "Latrodectus mactans",
@@ -161,6 +167,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/arachnida/aranha-de-jardim.jpg",
     "id": "aranha-jardim",
     "name": "Aranha-de-Jardim",
     "scientificName": "Argiope aurantia",
@@ -172,6 +179,7 @@
     "traits": { "color-patterns": ["listrado"], "colors": ["dourado", "melanico"], "habitats": ["floresta", "urbano"] }
   },
   {
+    "image": "assets/species/arachnida/aranha-espinhosa.jpg",
     "id": "aranha-espinhosa",
     "name": "Aranha-Espinhosa",
     "scientificName": "Gasteracantha cancriformis",
@@ -201,6 +209,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/arachnida/aranha-lobo.jpg",
     "id": "aranha-lobo",
     "name": "Aranha-Lobo",
     "scientificName": "Lycosa tarantula",
@@ -230,6 +239,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/arachnida/aranha-das-flores.jpg",
     "id": "aranha-caranguejo-flor",
     "name": "Aranha-das-Flores",
     "scientificName": "Misumena vatia",
@@ -259,6 +269,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/arachnida/escorpiao-imperador.jpg",
     "id": "escorpiao-imperador",
     "name": "Escorpião-Imperador",
     "scientificName": "Pandinus imperator",
@@ -270,6 +281,7 @@
     "traits": { "morphology": ["built", "athletic"], "tail": ["fina-e-flexivel"], "ornamental-structures": ["espinhos"], "colors": ["melanico", "roxo"], "habitats": ["floresta", "noturno"] }
   },
   {
+    "image": "assets/species/arachnida/escorpiao-amarelo.jpg",
     "id": "escorpiao-amarelo",
     "name": "Escorpião-Amarelo (Perseguidor-da-Morte)",
     "scientificName": "Leiurus quinquestriatus",
@@ -299,6 +311,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/arachnida/amblipigio.jpg",
     "id": "aranha-chicote",
     "name": "Amblipígio (Aranha-Chicote)",
     "scientificName": "Damon diadema",

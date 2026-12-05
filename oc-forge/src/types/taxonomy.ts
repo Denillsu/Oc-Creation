@@ -51,6 +51,8 @@ export interface TaxonNode {
   name: string;
   scientificName?: string;
   icon: string;
+  /** Caminho da foto/ilustração 1:1 em public/, ex.: 'assets/species/mammalia/lobo-cinzento.jpg' */
+  image?: string;
   color: string;
   rank: TaxonRank;
   parent: string | null;

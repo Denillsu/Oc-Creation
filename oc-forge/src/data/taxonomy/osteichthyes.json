@@ -43,6 +43,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/osteichthyes/atum-rabilho.jpg",
     "id": "atum-rabilho",
     "name": "Atum-Rabilho",
     "scientificName": "Thunnus thynnus",
@@ -76,6 +77,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/osteichthyes/peixe-palhaco.jpg",
     "id": "peixe-palhaco",
     "name": "Peixe-Palhaço",
     "scientificName": "Amphiprion ocellaris",
@@ -90,6 +92,7 @@
     }
   },
   {
+    "image": "assets/species/osteichthyes/peixe-papagaio.jpg",
     "id": "peixe-papagaio-comum",
     "name": "Peixe-Papagaio",
     "scientificName": "Scarus vetula",
@@ -126,6 +129,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/osteichthyes/cavalo-marinho-comum.jpg",
     "id": "cavalo-marinho-comum",
     "name": "Cavalo-Marinho-Comum",
     "scientificName": "Hippocampus hippocampus",
@@ -160,6 +164,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/osteichthyes/carpa-koi.jpg",
     "id": "carpa-koi",
     "name": "Carpa Koi",
     "scientificName": "Cyprinus rubrofuscus",
@@ -174,6 +179,7 @@
     }
   },
   {
+    "image": "assets/species/osteichthyes/peixe-betta.jpg",
     "id": "peixe-betta",
     "name": "Peixe Betta",
     "scientificName": "Betta splendens",
@@ -211,6 +217,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/osteichthyes/salmao-do-atlantico.jpg",
     "id": "salmao",
     "name": "Salmão-do-Atlântico",
     "scientificName": "Salmo salar",
@@ -245,6 +252,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/osteichthyes/peixe-espada.jpg",
     "id": "peixe-espada",
     "name": "Peixe-Espada",
     "scientificName": "Xiphias gladius",
@@ -277,6 +285,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/osteichthyes/peixe-leao.jpg",
     "id": "peixe-leao",
     "name": "Peixe-Leão",
     "scientificName": "Pterois volitans",
@@ -291,6 +300,7 @@
     }
   },
   {
+    "image": "assets/species/osteichthyes/baiacu-de-espinhos.jpg",
     "id": "baiacu",
     "name": "Baiacu-de-Espinhos",
     "scientificName": "Diodon holocanthus",
@@ -329,6 +339,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/osteichthyes/tamboril-abissal.jpg",
     "id": "tamboril-abissal",
     "name": "Tamboril Abissal (Peixe-Pesca)",
     "scientificName": "Melanocetus johnsonii",
@@ -363,6 +374,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/osteichthyes/piranha-vermelha.jpg",
     "id": "piranha",
     "name": "Piranha-Vermelha",
     "scientificName": "Pygocentrus nattereri",
@@ -377,6 +389,7 @@
     }
   },
   {
+    "image": "assets/species/osteichthyes/enguia-eletrica.jpg",
     "id": "enguia-eletrica",
     "name": "Enguia-Elétrica (Poraquê)",
     "scientificName": "Electrophorus electricus",

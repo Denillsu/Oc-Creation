@@ -65,6 +65,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/lobo-cinzento.jpg",
     "id": "lobo-cinzento",
     "name": "Lobo Cinzento",
     "scientificName": "Canis lupus",
@@ -81,6 +82,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/lobo-do-artico.jpg",
     "id": "lobo-artico",
     "name": "Lobo do Ártico",
     "scientificName": "Canis lupus arctos",
@@ -99,6 +101,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/lobo-vermelho.jpg",
     "id": "lobo-vermelho",
     "name": "Lobo Vermelho",
     "scientificName": "Canis rufus",
@@ -110,6 +113,7 @@
     "traits": { "colors": ["laranja", "vermelho"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/mammalia/lobo-guara.jpg",
     "id": "lobo-guara",
     "name": "Lobo-Guará",
     "scientificName": "Chrysocyon brachyurus",
@@ -127,6 +131,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/coiote.jpg",
     "id": "coiote",
     "name": "Coiote",
     "scientificName": "Canis latrans",
@@ -138,6 +143,7 @@
     "traits": { "morphology": ["toned", "skinny"], "colors": ["marrom-terroso"], "habitats": ["deserto", "floresta", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/mabeco.jpg",
     "id": "mabeco",
     "name": "Mabeco (Cão-Selvagem-Africano)",
     "scientificName": "Lycaon pictus",
@@ -154,6 +160,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/chacal-dourado.jpg",
     "id": "chacal-dourado",
     "name": "Chacal-Dourado",
     "scientificName": "Canis aureus",
@@ -181,6 +188,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/raposa-vermelha.jpg",
     "id": "raposa-vermelha",
     "name": "Raposa Vermelha",
     "scientificName": "Vulpes vulpes",
@@ -192,6 +200,7 @@
     "traits": { "colors": ["laranja", "vermelho"], "habitats": ["floresta", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/raposa-prateada.jpg",
     "id": "raposa-prateada",
     "name": "Raposa Prateada",
     "icon": "🦊",
@@ -203,6 +212,7 @@
     "traits": { "colors": ["prateado", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/raposa-do-artico.jpg",
     "id": "raposa-do-artico",
     "name": "Raposa do Ártico",
     "scientificName": "Vulpes lagopus",
@@ -221,6 +231,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/raposa-fennec.jpg",
     "id": "raposa-fennec",
     "name": "Raposa Fennec",
     "scientificName": "Vulpes zerda",
@@ -239,6 +250,7 @@
     }
   },
   {
+    "image": "assets/species/mammalia/cao-guaxinim-tanuki.jpg",
     "id": "tanuki",
     "name": "Cão-Guaxinim (Tanuki)",
     "scientificName": "Nyctereutes procyonoides",
@@ -266,6 +278,7 @@
     "traits": { "ears": ["pontudas", "caidas"], "habitats": ["urbano", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/cao-domestico.jpg",
     "id": "cao-domestico",
     "name": "Cão Doméstico",
     "scientificName": "Canis familiaris",
@@ -277,6 +290,7 @@
     "traits": { "colors": ["marrom-terroso", "dourado", "prateado"], "habitats": ["urbano"] }
   },
   {
+    "image": "assets/species/mammalia/pastor-alemao.jpg",
     "id": "pastor-alemao",
     "name": "Pastor Alemão",
     "icon": "🐕",
@@ -288,6 +302,7 @@
     "traits": { "ears": ["pontudas"], "morphology": ["athletic", "fit"], "color-patterns": ["contrastante", "mascara"], "colors": ["marrom-terroso", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/husky-siberiano.jpg",
     "id": "husky-siberiano",
     "name": "Husky Siberiano",
     "icon": "🐺",
@@ -299,6 +314,7 @@
     "traits": { "ears": ["pontudas"], "body-coverage": ["pelagem-longa"], "eye-color": ["azul", "heterocromia"], "color-patterns": ["mascara", "contrastante"], "colors": ["artico", "prateado"], "habitats": ["artico", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/golden-retriever.jpg",
     "id": "golden-retriever",
     "name": "Golden Retriever",
     "icon": "🐕",
@@ -310,6 +326,7 @@
     "traits": { "ears": ["caidas"], "body-coverage": ["pelagem-longa"], "colors": ["dourado"] }
   },
   {
+    "image": "assets/species/mammalia/labrador-retriever.jpg",
     "id": "labrador",
     "name": "Labrador Retriever",
     "icon": "🐕",
@@ -321,6 +338,7 @@
     "traits": { "ears": ["caidas"], "morphology": ["fit", "athletic"], "colors": ["dourado", "melanico", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/bulldog.jpg",
     "id": "bulldog",
     "name": "Bulldog",
     "icon": "🐶",
@@ -332,6 +350,7 @@
     "traits": { "morphology": ["compacto", "strong-fat"], "height": ["baixo"], "head-muzzle": ["focinho-curto"], "ears": ["caidas"], "tail": ["curta-e-arredondada"] }
   },
   {
+    "image": "assets/species/mammalia/shiba-inu.jpg",
     "id": "shiba-inu",
     "name": "Shiba Inu",
     "icon": "🐕",
@@ -343,6 +362,7 @@
     "traits": { "ears": ["pontudas"], "morphology": ["fit", "compacto"], "color-patterns": ["contrastante"], "colors": ["laranja"] }
   },
   {
+    "image": "assets/species/mammalia/akita-inu.jpg",
     "id": "akita-inu",
     "name": "Akita Inu",
     "icon": "🐕",
@@ -354,6 +374,7 @@
     "traits": { "ears": ["pontudas"], "morphology": ["athletic", "built"], "body-coverage": ["pelagem-longa"], "colors": ["laranja", "albino"] }
   },
   {
+    "image": "assets/species/mammalia/border-collie.jpg",
     "id": "border-collie",
     "name": "Border Collie",
     "icon": "🐕",
@@ -365,6 +386,7 @@
     "traits": { "morphology": ["toned", "fit"], "body-coverage": ["pelagem-longa"], "color-patterns": ["contrastante"], "colors": ["melanico", "albino"] }
   },
   {
+    "image": "assets/species/mammalia/pastor-australiano.jpg",
     "id": "pastor-australiano",
     "name": "Pastor Australiano",
     "icon": "🐕",
@@ -376,6 +398,7 @@
     "traits": { "color-patterns": ["manchado"], "eye-color": ["heterocromia", "azul"], "tail": ["curta-e-arredondada"] }
   },
   {
+    "image": "assets/species/mammalia/poodle.jpg",
     "id": "poodle",
     "name": "Poodle",
     "icon": "🐩",
@@ -387,6 +410,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "ears": ["caidas"], "morphology": ["toned", "skinny"], "colors": ["albino", "pastel", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/dalmata.jpg",
     "id": "dalmata",
     "name": "Dálmata",
     "icon": "🐕",
@@ -398,6 +422,7 @@
     "traits": { "ears": ["caidas"], "morphology": ["toned", "fit"], "color-patterns": ["manchado"], "colors": ["albino", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/doberman.jpg",
     "id": "doberman",
     "name": "Doberman",
     "icon": "🐕",
@@ -409,6 +434,7 @@
     "traits": { "ears": ["pontudas"], "morphology": ["athletic", "fit"], "tail": ["curta-e-arredondada"], "color-patterns": ["contrastante"], "colors": ["melanico", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/rottweiler.jpg",
     "id": "rottweiler",
     "name": "Rottweiler",
     "icon": "🐕",
@@ -420,6 +446,7 @@
     "traits": { "morphology": ["built", "athletic"], "ears": ["caidas"], "head-muzzle": ["focinho-curto"], "colors": ["melanico", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/american-pit-bull-bully.jpg",
     "id": "pit-bull",
     "name": "American Pit Bull / Bully",
     "icon": "🐶",
@@ -431,6 +458,7 @@
     "traits": { "morphology": ["built", "athletic"], "head-muzzle": ["focinho-curto"], "colors": ["prateado", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/welsh-corgi.jpg",
     "id": "corgi",
     "name": "Welsh Corgi",
     "icon": "🐶",
@@ -442,6 +470,7 @@
     "traits": { "morphology": ["compacto"], "height": ["muito-baixo", "baixo"], "ears": ["pontudas"], "tail": ["curta-e-arredondada"], "colors": ["laranja", "dourado"] }
   },
   {
+    "image": "assets/species/mammalia/dachshund-salsicha.jpg",
     "id": "dachshund",
     "name": "Dachshund (Salsicha)",
     "icon": "🐶",
@@ -453,6 +482,7 @@
     "traits": { "height": ["muito-baixo"], "ears": ["caidas"], "morphology": ["compacto"], "colors": ["marrom-terroso", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/pug.jpg",
     "id": "pug",
     "name": "Pug",
     "icon": "🐶",
@@ -464,6 +494,7 @@
     "traits": { "height": ["baixo"], "head-muzzle": ["focinho-curto"], "ears": ["caidas"], "color-patterns": ["mascara"], "morphology": ["compacto", "strong-fat"] }
   },
   {
+    "image": "assets/species/mammalia/chihuahua.jpg",
     "id": "chihuahua",
     "name": "Chihuahua",
     "icon": "🐶",
@@ -475,6 +506,7 @@
     "traits": { "height": ["muito-baixo"], "morphology": ["skinny"], "ears": ["pontudas"], "proportions": ["cabeca-grande"] }
   },
   {
+    "image": "assets/species/mammalia/beagle.jpg",
     "id": "beagle",
     "name": "Beagle",
     "icon": "🐶",
@@ -486,6 +518,7 @@
     "traits": { "ears": ["caidas"], "color-patterns": ["manchado"], "colors": ["marrom-terroso", "albino"] }
   },
   {
+    "image": "assets/species/mammalia/samoieda.jpg",
     "id": "samoieda",
     "name": "Samoieda",
     "icon": "🐕",
@@ -497,6 +530,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "colors": ["albino", "artico"], "habitats": ["artico", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/malamute-do-alasca.jpg",
     "id": "malamute",
     "name": "Malamute-do-Alasca",
     "icon": "🐺",
@@ -508,6 +542,7 @@
     "traits": { "morphology": ["built", "athletic"], "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "colors": ["artico", "prateado"], "habitats": ["artico"] }
   },
   {
+    "image": "assets/species/mammalia/sao-bernardo.jpg",
     "id": "sao-bernardo",
     "name": "São-Bernardo",
     "icon": "🐕",
@@ -519,6 +554,7 @@
     "traits": { "morphology": ["strong-fat", "built"], "height": ["muito-alto"], "ears": ["caidas"], "habitats": ["montanha", "artico"] }
   },
   {
+    "image": "assets/species/mammalia/chow-chow.jpg",
     "id": "chow-chow",
     "name": "Chow-Chow",
     "icon": "🐶",
@@ -530,6 +566,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "mane-hair": ["longo"], "morphology": ["strong-fat", "compacto"], "colors": ["laranja"] }
   },
   {
+    "image": "assets/species/mammalia/borzoi.jpg",
     "id": "borzoi",
     "name": "Borzoi",
     "icon": "🐕",
@@ -541,6 +578,7 @@
     "traits": { "head-muzzle": ["focinho-longo", "alongada"], "morphology": ["skinny", "toned"], "height": ["alto"], "body-coverage": ["pelagem-longa"] }
   },
   {
+    "image": "assets/species/mammalia/galgo-greyhound.jpg",
     "id": "galgo",
     "name": "Galgo (Greyhound)",
     "icon": "🐕",
@@ -580,6 +618,7 @@
     "traits": { "morphology": ["athletic", "built"], "colors": ["dourado"] }
   },
   {
+    "image": "assets/species/mammalia/leao-africano.jpg",
     "id": "leao-africano",
     "name": "Leão Africano",
     "scientificName": "Panthera leo",
@@ -591,6 +630,7 @@
     "traits": { "mane-hair": ["longo"], "color-patterns": ["uniforme"], "eye-color": ["amarelo"], "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/mammalia/puma-onca-parda.jpg",
     "id": "puma",
     "name": "Puma / Onça-Parda",
     "scientificName": "Puma concolor",
@@ -612,6 +652,7 @@
     "traits": { "morphology": ["athletic", "built"], "color-patterns": ["listrado"], "colors": ["laranja"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/mammalia/tigre-de-bengala.jpg",
     "id": "tigre-bengala",
     "name": "Tigre de Bengala",
     "scientificName": "Panthera tigris tigris",
@@ -622,6 +663,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/tigre-siberiano.jpg",
     "id": "tigre-siberiano",
     "name": "Tigre Siberiano",
     "scientificName": "Panthera tigris altaica",
@@ -634,6 +676,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "height": ["alto", "muito-alto"], "habitats": ["artico", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/tigre-branco.jpg",
     "id": "tigre-branco",
     "name": "Tigre Branco",
     "icon": "🐯",
@@ -655,6 +698,7 @@
     "traits": { "color-patterns": ["manchado"], "colors": ["dourado", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/onca-pintada.jpg",
     "id": "onca-pintada",
     "name": "Onça-Pintada",
     "scientificName": "Panthera onca",
@@ -666,6 +710,7 @@
     "traits": { "morphology": ["athletic", "built"], "habitats": ["floresta", "noturno"] }
   },
   {
+    "image": "assets/species/mammalia/pantera-negra.jpg",
     "id": "pantera-negra",
     "name": "Pantera Negra",
     "icon": "🐈‍⬛",
@@ -677,6 +722,7 @@
     "traits": { "color-patterns": ["uniforme"], "colors": ["melanico", "noturno"], "eye-color": ["verde", "amarelo"], "habitats": ["noturno", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/guepardo-chita.jpg",
     "id": "guepardo",
     "name": "Guepardo / Chita",
     "scientificName": "Acinonyx jubatus",
@@ -688,6 +734,7 @@
     "traits": { "morphology": ["skinny", "toned"], "proportions": ["pernas-longas"], "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/mammalia/leopardo-das-neves.jpg",
     "id": "leopardo-das-neves",
     "name": "Leopardo-das-Neves",
     "scientificName": "Panthera uncia",
@@ -709,6 +756,7 @@
     "traits": { "ears": ["tufted"], "morphology": ["toned", "fit"] }
   },
   {
+    "image": "assets/species/mammalia/lince.jpg",
     "id": "lince-euroasiatico",
     "name": "Lince",
     "scientificName": "Lynx lynx",
@@ -720,6 +768,7 @@
     "traits": { "tail": ["curta-e-arredondada"], "habitats": ["floresta", "artico"] }
   },
   {
+    "image": "assets/species/mammalia/caracal.jpg",
     "id": "caracal",
     "name": "Caracal",
     "scientificName": "Caracal caracal",
@@ -731,6 +780,7 @@
     "traits": { "ears": ["tufted"], "color-patterns": ["uniforme"], "colors": ["laranja", "marrom-terroso"], "habitats": ["savana", "deserto"] }
   },
   {
+    "image": "assets/species/mammalia/serval.jpg",
     "id": "serval",
     "name": "Serval",
     "scientificName": "Leptailurus serval",
@@ -742,6 +792,7 @@
     "traits": { "proportions": ["pernas-longas"], "ears": ["pontudas"], "color-patterns": ["manchado"], "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/mammalia/jaguatirica-ocelote.jpg",
     "id": "ocelote",
     "name": "Jaguatirica (Ocelote)",
     "scientificName": "Leopardus pardalis",
@@ -763,6 +814,7 @@
     "traits": { "morphology": ["skinny", "toned", "fit"], "height": ["baixo", "medio"], "habitats": ["urbano", "noturno"] }
   },
   {
+    "image": "assets/species/mammalia/gato-domestico.jpg",
     "id": "gato-domestico",
     "name": "Gato Doméstico",
     "scientificName": "Felis catus",
@@ -773,6 +825,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/siames.jpg",
     "id": "gato-siames",
     "name": "Siamês",
     "icon": "🐱",
@@ -784,6 +837,7 @@
     "traits": { "morphology": ["skinny", "toned"], "color-patterns": ["mascara", "gradiente"], "eye-color": ["azul"], "colors": ["marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/maine-coon.jpg",
     "id": "gato-maine-coon",
     "name": "Maine Coon",
     "icon": "🐱",
@@ -795,6 +849,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "ears": ["tufted"], "tail": ["longa-e-peluda"], "height": ["alto"] }
   },
   {
+    "image": "assets/species/mammalia/persa.jpg",
     "id": "gato-persa",
     "name": "Persa",
     "icon": "🐱",
@@ -806,6 +861,7 @@
     "traits": { "head-muzzle": ["focinho-curto", "arredondada"], "body-coverage": ["pelagem-longa"], "colors": ["albino", "prateado"] }
   },
   {
+    "image": "assets/species/mammalia/sphynx.jpg",
     "id": "gato-sphynx",
     "name": "Sphynx",
     "icon": "🐱",
@@ -817,6 +873,7 @@
     "traits": { "body-coverage": ["pele"], "ears": ["pontudas"], "morphology": ["skinny"], "colors": ["rosa", "pastel"] }
   },
   {
+    "image": "assets/species/mammalia/bengal.jpg",
     "id": "gato-bengal",
     "name": "Bengal",
     "icon": "🐆",
@@ -828,6 +885,7 @@
     "traits": { "color-patterns": ["manchado"], "morphology": ["fit", "athletic"], "colors": ["dourado", "laranja"] }
   },
   {
+    "image": "assets/species/mammalia/ragdoll.jpg",
     "id": "gato-ragdoll",
     "name": "Ragdoll",
     "icon": "🐱",
@@ -839,6 +897,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "eye-color": ["azul"], "color-patterns": ["mascara", "contrastante"], "colors": ["albino", "pastel"] }
   },
   {
+    "image": "assets/species/mammalia/british-shorthair.jpg",
     "id": "gato-british",
     "name": "British Shorthair",
     "icon": "🐱",
@@ -850,6 +909,7 @@
     "traits": { "morphology": ["compacto", "strong-fat"], "head-muzzle": ["arredondada"], "colors": ["prateado"] }
   },
   {
+    "image": "assets/species/mammalia/scottish-fold.jpg",
     "id": "gato-scottish-fold",
     "name": "Scottish Fold",
     "icon": "🐱",
@@ -861,6 +921,7 @@
     "traits": { "ears": ["caidas"], "head-muzzle": ["arredondada"], "morphology": ["compacto"] }
   },
   {
+    "image": "assets/species/mammalia/abissinio.jpg",
     "id": "gato-abissinio",
     "name": "Abissínio",
     "icon": "🐱",
@@ -872,6 +933,7 @@
     "traits": { "morphology": ["skinny", "toned"], "ears": ["pontudas"], "colors": ["laranja", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/noruegues-da-floresta.jpg",
     "id": "gato-noruegues",
     "name": "Norueguês da Floresta",
     "icon": "🐱",
@@ -883,6 +945,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "ears": ["tufted"], "tail": ["longa-e-peluda"], "habitats": ["floresta", "artico"] }
   },
   {
+    "image": "assets/species/mammalia/azul-russo.jpg",
     "id": "gato-azul-russo",
     "name": "Azul Russo (Russian Blue)",
     "icon": "🐱",
@@ -894,6 +957,7 @@
     "traits": { "color-patterns": ["uniforme"], "eye-color": ["verde"], "colors": ["prateado", "azul"] }
   },
   {
+    "image": "assets/species/mammalia/savannah.jpg",
     "id": "gato-savannah",
     "name": "Savannah",
     "icon": "🐆",
@@ -905,6 +969,7 @@
     "traits": { "height": ["alto"], "proportions": ["pernas-longas"], "color-patterns": ["manchado"], "ears": ["pontudas"] }
   },
   {
+    "image": "assets/species/mammalia/munchkin.jpg",
     "id": "gato-munchkin",
     "name": "Munchkin",
     "icon": "🐱",
@@ -916,6 +981,7 @@
     "traits": { "height": ["muito-baixo"], "morphology": ["compacto"] }
   },
   {
+    "image": "assets/species/mammalia/bombay-gato-preto.jpg",
     "id": "gato-bombay",
     "name": "Bombay (Gato Preto)",
     "icon": "🐈‍⬛",
@@ -927,6 +993,7 @@
     "traits": { "color-patterns": ["uniforme"], "colors": ["melanico"], "eye-color": ["amarelo"], "habitats": ["noturno", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/gato-calico-tricolor.jpg",
     "id": "gato-calico",
     "name": "Gato Calico (Tricolor)",
     "icon": "🐱",
@@ -938,6 +1005,7 @@
     "traits": { "color-patterns": ["manchado"], "colors": ["laranja", "albino"] }
   },
   {
+    "image": "assets/species/mammalia/gato-frajola-tuxedo.jpg",
     "id": "gato-tuxedo",
     "name": "Gato Frajola (Tuxedo)",
     "icon": "🐱",
@@ -949,6 +1017,7 @@
     "traits": { "color-patterns": ["contrastante"], "colors": ["melanico", "albino"] }
   },
   {
+    "image": "assets/species/mammalia/gato-laranja-tabby.jpg",
     "id": "gato-tabby-laranja",
     "name": "Gato Laranja (Tabby)",
     "icon": "🐈",
@@ -988,6 +1057,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/hiena-malhada.jpg",
     "id": "hiena-malhada",
     "name": "Hiena-Malhada",
     "scientificName": "Crocuta crocuta",
@@ -999,6 +1069,7 @@
     "traits": { "color-patterns": ["manchado"] }
   },
   {
+    "image": "assets/species/mammalia/hiena-listrada.jpg",
     "id": "hiena-listrada",
     "name": "Hiena-Listrada",
     "scientificName": "Hyaena hyaena",
@@ -1036,6 +1107,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/suricato.jpg",
     "id": "suricato",
     "name": "Suricato",
     "scientificName": "Suricata suricatta",
@@ -1075,6 +1147,7 @@
     "traits": { "colors": ["marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/urso-pardo.jpg",
     "id": "urso-pardo",
     "name": "Urso Pardo",
     "scientificName": "Ursus arctos",
@@ -1085,6 +1158,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/urso-pardo-europeu.jpg",
     "id": "urso-pardo-europeu",
     "name": "Urso Pardo Europeu",
     "scientificName": "Ursus arctos arctos",
@@ -1096,6 +1170,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/urso-grizzly.jpg",
     "id": "urso-grizzly",
     "name": "Urso Grizzly",
     "scientificName": "Ursus arctos horribilis",
@@ -1117,6 +1192,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/urso-polar.jpg",
     "id": "urso-polar",
     "name": "Urso Polar",
     "scientificName": "Ursus maritimus",
@@ -1137,6 +1213,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/urso-negro-americano.jpg",
     "id": "urso-preto-americano",
     "name": "Urso Negro Americano",
     "scientificName": "Ursus americanus",
@@ -1148,6 +1225,7 @@
     "traits": { "colors": ["melanico"] }
   },
   {
+    "image": "assets/species/mammalia/urso-de-oculos.jpg",
     "id": "urso-oculos",
     "name": "Urso-de-Óculos",
     "scientificName": "Tremarctos ornatus",
@@ -1168,6 +1246,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/panda-gigante.jpg",
     "id": "panda-gigante",
     "name": "Panda Gigante",
     "scientificName": "Ailuropoda melanoleuca",
@@ -1197,6 +1276,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/panda-vermelho.jpg",
     "id": "panda-vermelho",
     "name": "Panda-Vermelho",
     "scientificName": "Ailurus fulgens",
@@ -1241,6 +1321,7 @@
     "traits": { "body-coverage": ["pelagem-curta"], "colors": ["marrom-terroso"], "habitats": ["agua-doce", "mar"] }
   },
   {
+    "image": "assets/species/mammalia/ariranha-lontra-gigante.jpg",
     "id": "lontra-gigante",
     "name": "Ariranha / Lontra Gigante",
     "scientificName": "Pteronura brasiliensis",
@@ -1252,6 +1333,7 @@
     "traits": { "habitats": ["agua-doce", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/lontra-marinha.jpg",
     "id": "lontra-marinha",
     "name": "Lontra Marinha",
     "scientificName": "Enhydra lutris",
@@ -1273,6 +1355,7 @@
     "traits": { "color-patterns": ["mascara", "contrastante"], "habitats": ["urbano", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/furao-domestico.jpg",
     "id": "furao-domestico",
     "name": "Furão Doméstico",
     "scientificName": "Mustela putorius furo",
@@ -1283,6 +1366,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/doninha-ana.jpg",
     "id": "doninha-comum",
     "name": "Doninha-Anã",
     "scientificName": "Mustela nivalis",
@@ -1293,6 +1377,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/marta-dos-pinheiros.jpg",
     "id": "marta",
     "name": "Marta-dos-Pinheiros",
     "scientificName": "Martes martes",
@@ -1312,6 +1397,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/texugo-europeu.jpg",
     "id": "texugo-europeu",
     "name": "Texugo-Europeu",
     "scientificName": "Meles meles",
@@ -1323,6 +1409,7 @@
     "traits": { "morphology": ["compacto", "strong-fat"], "color-patterns": ["listrado", "mascara"], "colors": ["prateado", "melanico"], "habitats": ["floresta", "noturno"] }
   },
   {
+    "image": "assets/species/mammalia/texugo-do-mel-ratel.jpg",
     "id": "ratel",
     "name": "Texugo-do-Mel (Ratel)",
     "scientificName": "Mellivora capensis",
@@ -1334,6 +1421,7 @@
     "traits": { "morphology": ["built", "compacto"], "color-patterns": ["contrastante"], "colors": ["melanico", "prateado"], "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/mammalia/carcaju-wolverine.jpg",
     "id": "carcaju",
     "name": "Carcaju (Wolverine)",
     "scientificName": "Gulo gulo",
@@ -1371,6 +1459,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/guaxinim-comum.jpg",
     "id": "guaxinim-comum",
     "name": "Guaxinim Comum",
     "scientificName": "Procyon lotor",
@@ -1390,6 +1479,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/quati-de-nariz-branco.jpg",
     "id": "coati-de-nariz-branco",
     "name": "Quati-de-Nariz-Branco",
     "scientificName": "Nasua narica",
@@ -1425,6 +1515,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/skunk-listrado.jpg",
     "id": "skunk-listrado",
     "name": "Skunk Listrado",
     "scientificName": "Mephitis mephitis",
@@ -1462,6 +1553,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/leao-marinho-da-california.jpg",
     "id": "leao-marinho",
     "name": "Leão-Marinho-da-Califórnia",
     "scientificName": "Zalophus californianus",
@@ -1473,6 +1565,7 @@
     "traits": { "morphology": ["athletic", "strong-fat"] }
   },
   {
+    "image": "assets/species/mammalia/lobo-marinho.jpg",
     "id": "lobo-marinho",
     "name": "Lobo-Marinho",
     "scientificName": "Arctocephalus australis",
@@ -1509,6 +1602,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/foca-comum.jpg",
     "id": "foca-comum",
     "name": "Foca-Comum",
     "scientificName": "Phoca vitulina",
@@ -1519,6 +1613,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/foca-da-groenlandia.jpg",
     "id": "foca-harpa",
     "name": "Foca-da-Groenlândia",
     "scientificName": "Pagophilus groenlandicus",
@@ -1569,6 +1664,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/golfinho-nariz-de-garrafa.jpg",
     "id": "golfinho-nariz-garrafa",
     "name": "Golfinho-Nariz-de-Garrafa",
     "scientificName": "Tursiops truncatus",
@@ -1579,6 +1675,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/golfinho-rotador.jpg",
     "id": "golfinho-rotador",
     "name": "Golfinho-Rotador",
     "scientificName": "Stenella longirostris",
@@ -1589,6 +1686,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/orca.jpg",
     "id": "orca",
     "name": "Orca",
     "scientificName": "Orcinus orca",
@@ -1618,6 +1716,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/boto-cor-de-rosa.jpg",
     "id": "boto-cor-de-rosa",
     "name": "Boto-Cor-de-Rosa",
     "scientificName": "Inia geoffrensis",
@@ -1653,6 +1752,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/baleia-jubarte.jpg",
     "id": "baleia-jubarte",
     "name": "Baleia-Jubarte",
     "scientificName": "Megaptera novaeangliae",
@@ -1663,6 +1763,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/baleia-azul.jpg",
     "id": "baleia-azul",
     "name": "Baleia-Azul",
     "scientificName": "Balaenoptera musculus",
@@ -1692,6 +1793,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/cachalote.jpg",
     "id": "cachalote",
     "name": "Cachalote",
     "scientificName": "Physeter macrocephalus",
@@ -1721,6 +1823,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/narval.jpg",
     "id": "narval",
     "name": "Narval",
     "scientificName": "Monodon monoceros",
@@ -1732,6 +1835,7 @@
     "traits": { "horns": ["retos"], "colors": ["artico", "marinho"], "habitats": ["artico", "mar"] }
   },
   {
+    "image": "assets/species/mammalia/baleia-beluga.jpg",
     "id": "beluga",
     "name": "Baleia Beluga",
     "scientificName": "Delphinapterus leucas",
@@ -1778,6 +1882,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/raposa-voadora-gigante.jpg",
     "id": "morcego-frugivoro",
     "name": "Raposa-Voadora Gigante",
     "scientificName": "Pteropus vampyrus",
@@ -1789,6 +1894,7 @@
     "traits": { "head-muzzle": ["focinho-longo"], "colors": ["laranja", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/morcego-branco-de-honduras.jpg",
     "id": "morcego-branco-honduras",
     "name": "Morcego-Branco-de-Honduras",
     "scientificName": "Ectophylla alba",
@@ -1818,6 +1924,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/morcego-vampiro-comum.jpg",
     "id": "morcego-vampiro",
     "name": "Morcego-Vampiro-Comum",
     "scientificName": "Desmodus rotundus",
@@ -1865,6 +1972,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/cervo-vermelho.jpg",
     "id": "cervo-vermelho",
     "name": "Cervo-Vermelho",
     "scientificName": "Cervus elaphus",
@@ -1875,6 +1983,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/rena-caribu.jpg",
     "id": "rena",
     "name": "Rena / Caribu",
     "scientificName": "Rangifer tarandus",
@@ -1895,6 +2004,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/alce-euroasiatico.jpg",
     "id": "alce-gigante",
     "name": "Alce-Euroasiático",
     "scientificName": "Alces alces",
@@ -1932,6 +2042,7 @@
     "traits": { "morphology": ["built", "strong-fat"], "habitats": ["urbano", "savana"] }
   },
   {
+    "image": "assets/species/mammalia/boi-domestico.jpg",
     "id": "boi-domestico",
     "name": "Boi Doméstico",
     "scientificName": "Bos taurus",
@@ -1942,6 +2053,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/boi-zebu.jpg",
     "id": "boi-zebu",
     "name": "Boi Zebu",
     "scientificName": "Bos taurus indicus",
@@ -1953,6 +2065,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/boi-highland.jpg",
     "id": "boi-highland",
     "name": "Boi Highland (Peludo)",
     "icon": "🐂",
@@ -1964,6 +2077,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "colors": ["laranja", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mammalia/bisao-americano.jpg",
     "id": "bisao-americano",
     "name": "Bisão-Americano",
     "scientificName": "Bison bison",
@@ -1984,6 +2098,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/cabra-montes.jpg",
     "id": "cabra-das-montanhas",
     "name": "Cabra-Montês",
     "scientificName": "Capra ibex",
@@ -1995,6 +2110,7 @@
     "traits": { "morphology": ["fit", "athletic"], "habitats": ["montanha"] }
   },
   {
+    "image": "assets/species/mammalia/gazela-de-thomson.jpg",
     "id": "gazela-thomson",
     "name": "Gazela-de-Thomson",
     "scientificName": "Eudorcas thomsonii",
@@ -2015,6 +2131,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/ovelha-merino.jpg",
     "id": "ovelha-merino",
     "name": "Ovelha Merino",
     "scientificName": "Ovis aries",
@@ -2052,6 +2169,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/javali-europeu.jpg",
     "id": "javali-europeu",
     "name": "Javali-Europeu",
     "scientificName": "Sus scrofa",
@@ -2063,6 +2181,7 @@
     "traits": { "colors": ["marrom-terroso", "melanico"] }
   },
   {
+    "image": "assets/species/mammalia/porco-domestico.jpg",
     "id": "porco-domestico",
     "name": "Porco Doméstico",
     "scientificName": "Sus domesticus",
@@ -2101,6 +2220,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/girafa-reticulada.jpg",
     "id": "girafa-reticulada",
     "name": "Girafa-Reticulada",
     "scientificName": "Giraffa reticulata",
@@ -2111,6 +2231,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/ocapi.jpg",
     "id": "okapi",
     "name": "Ocapi",
     "scientificName": "Okapia johnstoni",
@@ -2148,6 +2269,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/hipopotamo-comum.jpg",
     "id": "hipopotamo-comum",
     "name": "Hipopótamo-Comum",
     "scientificName": "Hippopotamus amphibius",
@@ -2182,6 +2304,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/camelo-bactriano.jpg",
     "id": "camelo-bactriano",
     "name": "Camelo-Bactriano",
     "scientificName": "Camelus bactrianus",
@@ -2193,6 +2316,7 @@
     "traits": { "habitats": ["deserto"] }
   },
   {
+    "image": "assets/species/mammalia/lhama.jpg",
     "id": "lhama",
     "name": "Lhama",
     "scientificName": "Lama glama",
@@ -2239,6 +2363,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/cavalo.jpg",
     "id": "cavalo-domestico",
     "name": "Cavalo",
     "scientificName": "Equus ferus caballus",
@@ -2250,6 +2375,7 @@
     "traits": { "colors": ["marrom-terroso", "melanico", "albino"], "habitats": ["savana", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/cavalo-mustang.jpg",
     "id": "cavalo-mustang",
     "name": "Cavalo Mustang",
     "icon": "🐎",
@@ -2260,6 +2386,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/cavalo-arabe.jpg",
     "id": "cavalo-arabe",
     "name": "Cavalo Árabe",
     "icon": "🐎",
@@ -2271,6 +2398,7 @@
     "traits": { "habitats": ["deserto"] }
   },
   {
+    "image": "assets/species/mammalia/cavalo-friesian.jpg",
     "id": "cavalo-friesian",
     "name": "Cavalo Friesian",
     "icon": "🐎",
@@ -2282,6 +2410,7 @@
     "traits": { "colors": ["melanico"], "morphology": ["built", "athletic"] }
   },
   {
+    "image": "assets/species/mammalia/cavalo-clydesdale.jpg",
     "id": "cavalo-clydesdale",
     "name": "Cavalo Clydesdale",
     "icon": "🐎",
@@ -2302,6 +2431,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/zebra-das-planicies.jpg",
     "id": "zebra-das-planicies",
     "name": "Zebra-das-Planícies",
     "scientificName": "Equus quagga",
@@ -2339,6 +2469,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/rinoceronte-branco.jpg",
     "id": "rinoceronte-branco",
     "name": "Rinoceronte-Branco",
     "scientificName": "Ceratotherium simum",
@@ -2367,6 +2498,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/anta-brasileira.jpg",
     "id": "anta-brasileira",
     "name": "Anta-Brasileira",
     "scientificName": "Tapirus terrestris",
@@ -2414,6 +2546,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/elefante-africano.jpg",
     "id": "elefante-africano",
     "name": "Elefante-Africano",
     "scientificName": "Loxodonta africana",
@@ -2425,6 +2558,7 @@
     "traits": { "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/mammalia/elefante-asiatico.jpg",
     "id": "elefante-asiatico",
     "name": "Elefante-Asiático",
     "scientificName": "Elephas maximus",
@@ -2471,6 +2605,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/coelho-europeu.jpg",
     "id": "coelho-europeu",
     "name": "Coelho-Europeu",
     "scientificName": "Oryctolagus cuniculus",
@@ -2482,6 +2617,7 @@
     "traits": { "habitats": ["floresta", "urbano"] }
   },
   {
+    "image": "assets/species/mammalia/coelho-holland-lop.jpg",
     "id": "coelho-lop",
     "name": "Coelho Holland Lop",
     "icon": "🐰",
@@ -2493,6 +2629,7 @@
     "traits": { "ears": ["caidas"], "morphology": ["compacto"] }
   },
   {
+    "image": "assets/species/mammalia/coelho-do-deserto.jpg",
     "id": "coelho-do-deserto",
     "name": "Coelho-do-Deserto",
     "scientificName": "Sylvilagus audubonii",
@@ -2513,6 +2650,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/lebre-europeia.jpg",
     "id": "lebre-europeia",
     "name": "Lebre-Europeia",
     "scientificName": "Lepus europaeus",
@@ -2524,6 +2662,7 @@
     "traits": { "morphology": ["skinny", "toned"], "habitats": ["floresta", "savana"] }
   },
   {
+    "image": "assets/species/mammalia/lebre-artica.jpg",
     "id": "lebre-artica",
     "name": "Lebre-Ártica",
     "scientificName": "Lepus arcticus",
@@ -2573,6 +2712,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/rato-domestico.jpg",
     "id": "rato-domestico",
     "name": "Rato Doméstico",
     "scientificName": "Rattus norvegicus",
@@ -2583,6 +2723,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/camundongo.jpg",
     "id": "camundongo",
     "name": "Camundongo",
     "scientificName": "Mus musculus",
@@ -2593,6 +2734,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/hamster-sirio.jpg",
     "id": "hamster-sirio",
     "name": "Hamster-Sírio",
     "scientificName": "Mesocricetus auratus",
@@ -2629,6 +2771,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/esquilo-vermelho.jpg",
     "id": "esquilo-vermelho",
     "name": "Esquilo-Vermelho",
     "scientificName": "Sciurus vulgaris",
@@ -2640,6 +2783,7 @@
     "traits": { "ears": ["tufted"] }
   },
   {
+    "image": "assets/species/mammalia/marmota-alpina.jpg",
     "id": "marmota-alpina",
     "name": "Marmota-Alpina",
     "scientificName": "Marmota marmota",
@@ -2675,6 +2819,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/castor-americano.jpg",
     "id": "castor-americano",
     "name": "Castor-Americano",
     "scientificName": "Castor canadensis",
@@ -2704,6 +2849,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/capivara.jpg",
     "id": "capivara",
     "name": "Capivara",
     "scientificName": "Hydrochoerus hydrochaeris",
@@ -2715,6 +2861,7 @@
     "traits": { "tail": ["sem-cauda"], "habitats": ["agua-doce", "floresta"] }
   },
   {
+    "image": "assets/species/mammalia/chinchila.jpg",
     "id": "chinchila",
     "name": "Chinchila",
     "scientificName": "Chinchilla lanigera",
@@ -2744,6 +2891,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/porco-espinho-comum.jpg",
     "id": "porco-espinho",
     "name": "Porco-Espinho-Comum",
     "scientificName": "Hystrix cristata",
@@ -2788,6 +2936,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/macaco-prego.jpg",
     "id": "macaco-prego",
     "name": "Macaco-Prego",
     "scientificName": "Sapajus apella",
@@ -2798,6 +2947,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/lemure-de-cauda-anelada.jpg",
     "id": "lemure-cauda-anelada",
     "name": "Lêmure-de-Cauda-Anelada",
     "scientificName": "Lemur catta",
@@ -2809,6 +2959,7 @@
     "traits": { "color-patterns": ["listrado", "mascara"], "colors": ["prateado"] }
   },
   {
+    "image": "assets/species/mammalia/mandril.jpg",
     "id": "mandril",
     "name": "Mandril",
     "scientificName": "Mandrillus sphinx",
@@ -2838,6 +2989,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/gorila-das-montanhas.jpg",
     "id": "gorila",
     "name": "Gorila-das-Montanhas",
     "scientificName": "Gorilla beringei",
@@ -2849,6 +3001,7 @@
     "traits": { "morphology": ["built", "hipertrofia-extrema"], "tail": ["sem-cauda"], "colors": ["melanico", "prateado"], "habitats": ["floresta", "montanha"] }
   },
   {
+    "image": "assets/species/mammalia/orangotango.jpg",
     "id": "orangotango",
     "name": "Orangotango",
     "scientificName": "Pongo pygmaeus",
@@ -2895,6 +3048,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/canguru-vermelho.jpg",
     "id": "canguru-vermelho",
     "name": "Canguru-Vermelho",
     "scientificName": "Osphranter rufus",
@@ -2923,6 +3077,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/coala.jpg",
     "id": "coala",
     "name": "Coala",
     "scientificName": "Phascolarctos cinereus",
@@ -2952,6 +3107,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/opossum-da-virginia.jpg",
     "id": "opossum-virginiano",
     "name": "Opossum-da-Virgínia",
     "scientificName": "Didelphis virginiana",
@@ -2989,6 +3145,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/preguica-de-tres-dedos.jpg",
     "id": "preguica-tres-dedos",
     "name": "Preguiça-de-Três-Dedos",
     "scientificName": "Bradypus tridactylus",
@@ -3018,6 +3175,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/mammalia/ourico-europeu.jpg",
     "id": "ourico-terrestre",
     "name": "Ouriço-Europeu",
     "scientificName": "Erinaceus europaeus",
@@ -3047,6 +3205,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/mammalia/tatu-bola.jpg",
     "id": "tatu-bola",
     "name": "Tatu-Bola",
     "scientificName": "Tolypeutes tricinctus",
@@ -3058,6 +3217,7 @@
     "traits": { "body-coverage": ["escamas", "quitina"], "morphology": ["compacto"], "habitats": ["savana", "deserto"] }
   },
   {
+    "image": "assets/species/mammalia/tamandua-bandeira.jpg",
     "id": "tamandua-bandeira",
     "name": "Tamanduá-Bandeira",
     "scientificName": "Myrmecophaga tridactyla",
@@ -3087,6 +3247,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mammalia/pangolim-gigante.jpg",
     "id": "pangolim",
     "name": "Pangolim-Gigante",
     "scientificName": "Smutsia gigantea",

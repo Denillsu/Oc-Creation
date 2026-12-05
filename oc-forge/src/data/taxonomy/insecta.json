@@ -47,6 +47,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/abelha-europeia.jpg",
     "id": "abelha-europeia",
     "name": "Abelha-Europeia",
     "scientificName": "Apis mellifera",
@@ -58,6 +59,7 @@
     "traits": { "morphology": ["fit", "toned"] }
   },
   {
+    "image": "assets/species/insecta/mamangava.jpg",
     "id": "mamangava",
     "name": "Mamangava",
     "scientificName": "Bombus terrestris",
@@ -88,6 +90,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/vespa-comum.jpg",
     "id": "vespa-comum",
     "name": "Vespa-Comum",
     "scientificName": "Vespula vulgaris",
@@ -98,6 +101,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/vespa-gigante-asiatica.jpg",
     "id": "vespa-mandarina",
     "name": "Vespa-Gigante-Asiática",
     "scientificName": "Vespa mandarinia",
@@ -128,6 +132,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/formiga-cortadeira.jpg",
     "id": "formiga-cortadeira",
     "name": "Formiga-Cortadeira (Saúva)",
     "scientificName": "Atta sexdens",
@@ -138,6 +143,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/formiga-tucandeira.jpg",
     "id": "formiga-bala",
     "name": "Formiga-Tucandeira (Bala)",
     "scientificName": "Paraponera clavata",
@@ -177,6 +183,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/borboleta-monarca.jpg",
     "id": "borboleta-monarca",
     "name": "Borboleta-Monarca",
     "scientificName": "Danaus plexippus",
@@ -188,6 +195,7 @@
     "traits": { "color-patterns": ["manchado", "gradiente"], "colors": ["laranja"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/borboleta-morpho-azul.jpg",
     "id": "borboleta-morpho",
     "name": "Borboleta-Morpho-Azul",
     "scientificName": "Morpho menelaus",
@@ -199,6 +207,7 @@
     "traits": { "colors": ["azul"], "styles": ["metallic", "glow"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/borboleta-asa-de-vidro.jpg",
     "id": "borboleta-asa-vidro",
     "name": "Borboleta-Asa-de-Vidro",
     "scientificName": "Greta oto",
@@ -229,6 +238,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/insecta/mariposa-luna.jpg",
     "id": "mariposa-luna",
     "name": "Mariposa-Luna",
     "scientificName": "Actias luna",
@@ -240,6 +250,7 @@
     "traits": { "colors": ["verde", "pastel"], "visual-effects": ["bioluminescencia"], "styles": ["pastel", "glow"] }
   },
   {
+    "image": "assets/species/insecta/mariposa-atlas.jpg",
     "id": "mariposa-atlas",
     "name": "Mariposa-Atlas",
     "scientificName": "Attacus atlas",
@@ -251,6 +262,7 @@
     "traits": { "colors": ["laranja", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/insecta/mariposa-poodle-venezuelana.jpg",
     "id": "mariposa-poodle",
     "name": "Mariposa-Poodle-Venezuelana",
     "icon": "🦋",
@@ -261,6 +273,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "colors": ["albino", "pastel"], "morphology": ["compacto"] }
   },
   {
+    "image": "assets/species/insecta/mariposa-beija-flor.jpg",
     "id": "mariposa-beija-flor",
     "name": "Mariposa-Beija-Flor",
     "scientificName": "Macroglossum stellatarum",
@@ -299,6 +312,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/joaninha-de-sete-pintas.jpg",
     "id": "joaninha-sete-pintas",
     "name": "Joaninha-de-Sete-Pintas",
     "scientificName": "Coccinella septempunctata",
@@ -328,6 +342,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/insecta/besouro-rinoceronte.jpg",
     "id": "besouro-rinoceronte",
     "name": "Besouro-Rinoceronte",
     "scientificName": "Oryctes nasicornis",
@@ -339,6 +354,7 @@
     "traits": { "morphology": ["built", "athletic"], "horns": ["curvos"], "colors": ["marrom-terroso", "melanico"], "styles": ["metallic"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/besouro-hercules.jpg",
     "id": "besouro-hercules",
     "name": "Besouro-Hércules",
     "scientificName": "Dynastes hercules",
@@ -350,6 +366,7 @@
     "traits": { "morphology": ["built", "hipertrofia-extrema"], "horns": ["curvos"], "colors": ["dourado", "melanico"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/besouro-cervo.jpg",
     "id": "besouro-cervo",
     "name": "Besouro-Cervo (Lucano)",
     "scientificName": "Lucanus cervus",
@@ -361,6 +378,7 @@
     "traits": { "horns": ["ramificados"], "colors": ["marrom-terroso", "vermelho"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/escaravelho-dourado.jpg",
     "id": "escaravelho-dourado",
     "name": "Escaravelho-Dourado",
     "scientificName": "Chrysina resplendens",
@@ -390,6 +408,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/insecta/vaga-lume.jpg",
     "id": "vagalume",
     "name": "Vaga-lume",
     "scientificName": "Photinus pyralis",
@@ -428,6 +447,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/insecta/louva-a-deus-orquidea.jpg",
     "id": "louva-a-deus-orquidea",
     "name": "Louva-a-deus-Orquídea",
     "scientificName": "Hymenopus coronatus",
@@ -439,6 +459,7 @@
     "traits": { "morphology": ["skinny", "toned"], "colors": ["rosa", "pastel"], "visual-effects": ["camuflagem"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/louva-a-deus-fantasma.jpg",
     "id": "louva-a-deus-fantasma",
     "name": "Louva-a-deus-Fantasma",
     "scientificName": "Phyllocrania paradoxa",
@@ -478,6 +499,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/libelula-imperador.jpg",
     "id": "libelula-imperador",
     "name": "Libélula-Imperador",
     "scientificName": "Anax imperator",
@@ -489,6 +511,7 @@
     "traits": { "colors": ["azul", "verde"], "styles": ["metallic"] }
   },
   {
+    "image": "assets/species/insecta/donzelinha-metalica.jpg",
     "id": "donzelinha-metalica",
     "name": "Donzelinha-Metálica",
     "scientificName": "Calopteryx splendens",
@@ -527,6 +550,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/grilo-do-campo.jpg",
     "id": "grilo-campo",
     "name": "Grilo-do-Campo",
     "scientificName": "Gryllus campestris",
@@ -538,6 +562,7 @@
     "traits": { "colors": ["marrom-terroso", "melanico"], "habitats": ["floresta", "noturno"] }
   },
   {
+    "image": "assets/species/insecta/esperanca-folha.jpg",
     "id": "esperanca-folha",
     "name": "Esperança-Folha",
     "scientificName": "Pterophylla camellifolia",
@@ -575,6 +600,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/insecta/cigarra-periodica.jpg",
     "id": "cigarra-periodica",
     "name": "Cigarra-Periódica",
     "scientificName": "Magicicada septendecim",
@@ -604,6 +630,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/insecta/bicho-pau.jpg",
     "id": "bicho-pau",
     "name": "Bicho-Pau",
     "scientificName": "Carausius morosus",
@@ -615,6 +642,7 @@
     "traits": { "morphology": ["skinny"], "height": ["alto"], "visual-effects": ["camuflagem"], "colors": ["marrom-terroso", "verde"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/insecta/inseto-folha.jpg",
     "id": "inseto-folha",
     "name": "Inseto-Folha",
     "scientificName": "Phyllium giganteum",

@@ -41,6 +41,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/cephalopoda/polvo-comum.jpg",
     "id": "polvo-comum",
     "name": "Polvo-Comum",
     "scientificName": "Octopus vulgaris",
@@ -54,6 +55,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/polvo-de-aneis-azuis.jpg",
     "id": "polvo-aneis-azuis",
     "name": "Polvo-de-Anéis-Azuis",
     "scientificName": "Hapalochlaena lunulata",
@@ -70,6 +72,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/polvo-mimico.jpg",
     "id": "polvo-mimico",
     "name": "Polvo-Mímico",
     "scientificName": "Thaumoctopus mimicus",
@@ -85,6 +88,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/polvo-dumbo.jpg",
     "id": "polvo-dumbo",
     "name": "Polvo-Dumbo",
     "scientificName": "Grimpoteuthis",
@@ -120,6 +124,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/cephalopoda/lula-comum.jpg",
     "id": "lula-comum",
     "name": "Lula-Comum",
     "scientificName": "Loligo vulgaris",
@@ -133,6 +138,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/lula-gigante.jpg",
     "id": "lula-gigante",
     "name": "Lula-Gigante",
     "scientificName": "Architeuthis dux",
@@ -149,6 +155,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/lula-vampiro-do-inferno.jpg",
     "id": "lula-vampiro",
     "name": "Lula-Vampiro-do-Inferno",
     "scientificName": "Vampyroteuthis infernalis",
@@ -165,6 +172,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/lula-vagalume.jpg",
     "id": "lula-vagalume",
     "name": "Lula-Vagalume",
     "scientificName": "Watasenia scintillans",
@@ -200,6 +208,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/cephalopoda/sepia-comum.jpg",
     "id": "sepia-comum",
     "name": "Sépia-Comum",
     "scientificName": "Sepia officinalis",
@@ -214,6 +223,7 @@
     }
   },
   {
+    "image": "assets/species/cephalopoda/nautilo.jpg",
     "id": "nautilo",
     "name": "Náutilo",
     "scientificName": "Nautilus pompilius",

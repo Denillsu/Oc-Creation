@@ -44,6 +44,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/aguia-careca.jpg",
     "id": "aguia-careca",
     "name": "Águia-Careca",
     "scientificName": "Haliaeetus leucocephalus",
@@ -55,6 +56,7 @@
     "traits": { "color-patterns": ["contrastante"], "colors": ["marrom-terroso", "albino"] }
   },
   {
+    "image": "assets/species/aves/aguia-real.jpg",
     "id": "aguia-real",
     "name": "Águia-Real",
     "scientificName": "Aquila chrysaetos",
@@ -65,6 +67,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/condor-dos-andes.jpg",
     "id": "condor-andino",
     "name": "Condor-dos-Andes",
     "scientificName": "Vultur gryphus",
@@ -85,6 +88,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/falcao-peregrino.jpg",
     "id": "falcao-peregrino",
     "name": "Falcão-Peregrino",
     "scientificName": "Falco peregrinus",
@@ -96,6 +100,7 @@
     "traits": { "morphology": ["toned", "fit"], "color-patterns": ["mascara", "listrado"], "habitats": ["montanha", "urbano"] }
   },
   {
+    "image": "assets/species/aves/ave-secretario.jpg",
     "id": "ave-secretario",
     "name": "Ave-Secretário",
     "scientificName": "Sagittarius serpentarius",
@@ -132,6 +137,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/coruja-buraqueira.jpg",
     "id": "coruja-buraqueira",
     "name": "Coruja-Buraqueira",
     "scientificName": "Athene cunicularia",
@@ -143,6 +149,7 @@
     "traits": { "color-patterns": ["manchado"], "colors": ["marrom-terroso"] }
   },
   {
+    "image": "assets/species/aves/coruja-das-neves.jpg",
     "id": "coruja-das-neves",
     "name": "Coruja-das-Neves",
     "scientificName": "Bubo scandiacus",
@@ -154,6 +161,7 @@
     "traits": { "colors": ["albino", "artico"], "habitats": ["artico", "noturno"] }
   },
   {
+    "image": "assets/species/aves/coruja-das-torres.jpg",
     "id": "coruja-das-torres",
     "name": "Coruja-das-Torres (Suindara)",
     "scientificName": "Tyto alba",
@@ -188,6 +196,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/corvo-comum.jpg",
     "id": "corvo-comum",
     "name": "Corvo-Comum",
     "scientificName": "Corvus corax",
@@ -199,6 +208,7 @@
     "traits": { "color-patterns": ["uniforme"], "colors": ["melanico"] }
   },
   {
+    "image": "assets/species/aves/gaio-azul.jpg",
     "id": "pega-azul",
     "name": "Gaio-Azul",
     "scientificName": "Cyanocitta cristata",
@@ -210,6 +220,7 @@
     "traits": { "colors": ["azul"], "color-patterns": ["contrastante"], "ornamental-structures": ["cristas"] }
   },
   {
+    "image": "assets/species/aves/pega-rabuda.jpg",
     "id": "pega-europeia",
     "name": "Pega-Rabuda",
     "scientificName": "Pica pica",
@@ -240,6 +251,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/gaivota-prateada.jpg",
     "id": "gaivota-prateada",
     "name": "Gaivota-Prateada",
     "scientificName": "Larus argentatus",
@@ -269,6 +281,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/papagaio-verdadeiro.jpg",
     "id": "papagaio-verdadeiro",
     "name": "Papagaio-Verdadeiro",
     "scientificName": "Amazona aestiva",
@@ -280,6 +293,7 @@
     "traits": { "colors": ["verde", "tropical"] }
   },
   {
+    "image": "assets/species/aves/calopsita.jpg",
     "id": "calopsita",
     "name": "Calopsita",
     "scientificName": "Nymphicus hollandicus",
@@ -291,6 +305,7 @@
     "traits": { "ornamental-structures": ["cristas"], "colors": ["dourado", "prateado"], "habitats": ["urbano", "savana"] }
   },
   {
+    "image": "assets/species/aves/cacatua-de-crista.jpg",
     "id": "cacatua",
     "name": "Cacatua-de-Crista",
     "scientificName": "Cacatua galerita",
@@ -311,6 +326,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/arara-azul.jpg",
     "id": "arara-azul",
     "name": "Arara-Azul",
     "scientificName": "Anodorhynchus hyacinthinus",
@@ -322,6 +338,7 @@
     "traits": { "colors": ["azul"] }
   },
   {
+    "image": "assets/species/aves/arara-vermelha.jpg",
     "id": "arara-vermelha",
     "name": "Arara-Vermelha",
     "scientificName": "Ara chloropterus",
@@ -352,6 +369,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/pato-real.jpg",
     "id": "pato-real",
     "name": "Pato-Real",
     "scientificName": "Anas platyrhynchos",
@@ -363,6 +381,7 @@
     "traits": { "colors": ["verde", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/aves/pato-mandarim.jpg",
     "id": "pato-mandarim",
     "name": "Pato-Mandarim",
     "scientificName": "Aix galericulata",
@@ -383,6 +402,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/cisne-branco.jpg",
     "id": "cisne-branco",
     "name": "Cisne-Branco",
     "scientificName": "Cygnus olor",
@@ -394,6 +414,7 @@
     "traits": { "colors": ["albino"], "morphology": ["toned", "skinny"] }
   },
   {
+    "image": "assets/species/aves/cisne-negro.jpg",
     "id": "cisne-negro",
     "name": "Cisne-Negro",
     "scientificName": "Cygnus atratus",
@@ -423,6 +444,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/avestruz-comum.jpg",
     "id": "avestruz-comum",
     "name": "Avestruz-Comum",
     "scientificName": "Struthio camelus",
@@ -434,6 +456,7 @@
     "traits": { "height": ["muito-alto"], "proportions": ["pernas-longas"], "wings": ["penosas"], "habitats": ["savana"] }
   },
   {
+    "image": "assets/species/aves/casuar-do-sul.jpg",
     "id": "casuar",
     "name": "Casuar-do-Sul",
     "scientificName": "Casuarius casuarius",
@@ -445,6 +468,7 @@
     "traits": { "ornamental-structures": ["cristas"], "colors": ["melanico", "azul"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/aves/kiwi.jpg",
     "id": "kiwi",
     "name": "Kiwi",
     "scientificName": "Apteryx australis",
@@ -482,6 +506,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/pinguim-imperador.jpg",
     "id": "pinguim-imperador",
     "name": "Pinguim-Imperador",
     "scientificName": "Aptenodytes forsteri",
@@ -492,6 +517,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/pinguim-saltador-da-rocha.jpg",
     "id": "pinguim-saltador-rocha",
     "name": "Pinguim-Saltador-da-Rocha",
     "scientificName": "Eudyptes chrysocome",
@@ -521,6 +547,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/flamingo-americano.jpg",
     "id": "flamingo-americano",
     "name": "Flamingo-Americano",
     "scientificName": "Phoenicopterus ruber",
@@ -532,6 +559,7 @@
     "traits": { "proportions": ["pernas-longas"], "morphology": ["skinny", "toned"], "colors": ["rosa"], "habitats": ["agua-doce", "mar"] }
   },
   {
+    "image": "assets/species/aves/garca-branca-grande.jpg",
     "id": "garca-branca",
     "name": "Garça-Branca-Grande",
     "scientificName": "Ardea alba",
@@ -561,6 +589,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/tucano-toco.jpg",
     "id": "tucano-toco",
     "name": "Tucano-Toco",
     "scientificName": "Ramphastos toco",
@@ -572,6 +601,7 @@
     "traits": { "colors": ["tropical", "melanico", "laranja"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/aves/pica-pau-de-cabeca-vermelha.jpg",
     "id": "pica-pau",
     "name": "Pica-Pau-de-Cabeça-Vermelha",
     "scientificName": "Melanerpes erythrocephalus",
@@ -601,6 +631,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/aves/beija-flor-de-garganta-rubi.jpg",
     "id": "beija-flor-rubi",
     "name": "Beija-flor-de-Garganta-Rubi",
     "scientificName": "Archilochus colubris",
@@ -630,6 +661,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/aves/pavao-azul.jpg",
     "id": "pavao-azul",
     "name": "Pavão-Azul",
     "scientificName": "Pavo cristatus",
@@ -641,6 +673,7 @@
     "traits": { "ornamental-structures": ["cristas"], "color-patterns": ["manchado", "gradiente"], "colors": ["azul", "verde"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/aves/pavao-albino.jpg",
     "id": "pavao-albino",
     "name": "Pavão Albino",
     "icon": "🦚",
@@ -670,6 +703,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/aves/pomba-comum.jpg",
     "id": "pomba-comum",
     "name": "Pomba-Comum",
     "scientificName": "Columba livia",

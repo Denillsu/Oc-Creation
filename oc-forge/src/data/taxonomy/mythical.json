@@ -39,6 +39,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mythical/dragao-ocidental.jpg",
     "id": "dragao-ocidental",
     "name": "Dragão Ocidental",
     "icon": "🐉",
@@ -49,6 +50,7 @@
     "traits": { "wings": ["membranosas"], "morphology": ["built", "athletic"], "height": ["muito-alto"], "colors": ["vulcanico", "vermelho"], "habitats": ["fantasia", "montanha"] }
   },
   {
+    "image": "assets/species/mythical/dragao-oriental-long.jpg",
     "id": "dragao-oriental",
     "name": "Dragão Oriental (Long)",
     "icon": "🐲",
@@ -59,6 +61,7 @@
     "traits": { "wings": ["sem-asas"], "mane-hair": ["longo"], "horns": ["galhadas"], "morphology": ["toned", "fit"], "colors": ["dourado", "azul"], "visual-effects": ["fumaca", "eletricidade"] }
   },
   {
+    "image": "assets/species/mythical/wyvern.jpg",
     "id": "wyvern",
     "name": "Wyvern",
     "icon": "🐉",
@@ -69,6 +72,7 @@
     "traits": { "wings": ["membranosas"], "locomotion": ["digitigrado"], "morphology": ["fit", "toned"], "colors": ["roxo", "noturno"] }
   },
   {
+    "image": "assets/species/mythical/dragao-de-gelo.jpg",
     "id": "dragao-gelo",
     "name": "Dragão de Gelo",
     "icon": "🐉",
@@ -79,6 +83,7 @@
     "traits": { "wings": ["membranosas"], "colors": ["artico", "azul"], "habitats": ["artico", "fantasia", "montanha"] }
   },
   {
+    "image": "assets/species/mythical/hidra.jpg",
     "id": "hidra",
     "name": "Hidra",
     "icon": "🐉",
@@ -106,6 +111,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mythical/grifo-real.jpg",
     "id": "grifo-real",
     "name": "Grifo Real",
     "icon": "🦅",
@@ -116,6 +122,7 @@
     "traits": { "body-coverage": ["penas", "pelagem-curta"], "wings": ["plumadas"], "head-muzzle": ["bico"], "ears": ["tufted"], "locomotion": ["digitigrado"], "morphology": ["athletic", "built"], "colors": ["dourado", "marrom-terroso"], "habitats": ["fantasia", "montanha"] }
   },
   {
+    "image": "assets/species/mythical/hipogrifo.jpg",
     "id": "hipogrifo",
     "name": "Hipogrifo",
     "icon": "🦅",
@@ -126,6 +133,7 @@
     "traits": { "locomotion": ["unguligrado"], "wings": ["plumadas"], "head-muzzle": ["bico"], "colors": ["prateado", "marrom-terroso"] }
   },
   {
+    "image": "assets/species/mythical/esfinge.jpg",
     "id": "esfinge",
     "name": "Esfinge",
     "icon": "🦁",
@@ -145,6 +153,7 @@
     "rarity": "mitico"
   },
   {
+    "image": "assets/species/mythical/cerbero.jpg",
     "id": "cerbero",
     "name": "Cérbero",
     "icon": "🐺",
@@ -155,6 +164,7 @@
     "traits": { "locomotion": ["digitigrado"], "body-coverage": ["pelagem-curta"], "morphology": ["built", "hipertrofia-extrema"], "eye-color": ["vermelho"], "colors": ["vulcanico", "melanico"], "visual-effects": ["fumaca"], "styles": ["dark"] }
   },
   {
+    "image": "assets/species/mythical/quimera.jpg",
     "id": "quimera",
     "name": "Quimera",
     "icon": "🦁",
@@ -165,6 +175,7 @@
     "traits": { "horns": ["curvos"], "tail": ["fina-e-flexivel"], "morphology": ["built", "athletic"], "colors": ["vulcanico", "dourado"] }
   },
   {
+    "image": "assets/species/mythical/manticora.jpg",
     "id": "manticora",
     "name": "Mantícora",
     "icon": "🦁",
@@ -192,6 +203,7 @@
     "rarity": "mitico"
   },
   {
+    "image": "assets/species/mythical/kitsune-de-nove-caudas.jpg",
     "id": "kitsune-nove-caudas",
     "name": "Kitsune de Nove Caudas",
     "icon": "🦊",
@@ -211,6 +223,7 @@
     "rarity": "mitico"
   },
   {
+    "image": "assets/species/mythical/fenix.jpg",
     "id": "fenix",
     "name": "Fênix",
     "icon": "🔥",
@@ -230,6 +243,7 @@
     "rarity": "mitico"
   },
   {
+    "image": "assets/species/mythical/kirin-qilin.jpg",
     "id": "kirin",
     "name": "Kirin (Qilin)",
     "icon": "🦄",
@@ -257,6 +271,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mythical/lobisomem.jpg",
     "id": "lobisomem",
     "name": "Lobisomem",
     "icon": "🐺",
@@ -267,6 +282,7 @@
     "traits": { "morphology": ["built", "hipertrofia-extrema"], "height": ["muito-alto"], "locomotion": ["digitigrado", "bipede"], "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "head-muzzle": ["focinho-longo"], "eye-color": ["amarelo", "vermelho"], "colors": ["noturno", "prateado"], "habitats": ["noturno", "floresta", "fantasia"], "styles": ["dark"] }
   },
   {
+    "image": "assets/species/mythical/wendigo.jpg",
     "id": "wendigo",
     "name": "Wendigo",
     "icon": "🦌",
@@ -286,6 +302,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mythical/gargula.jpg",
     "id": "gargula",
     "name": "Gárgula",
     "icon": "🗿",
@@ -296,6 +313,7 @@
     "traits": { "wings": ["membranosas"], "horns": ["curvos"], "body-coverage": ["pele"], "morphology": ["built"], "colors": ["prateado", "noturno"], "habitats": ["urbano", "noturno", "fantasia"] }
   },
   {
+    "image": "assets/species/mythical/sereia-tritao.jpg",
     "id": "sereia-tritao",
     "name": "Sereia / Tritão",
     "icon": "🧜",
@@ -315,6 +333,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/mythical/unicornio.jpg",
     "id": "unicornio",
     "name": "Unicórnio",
     "icon": "🦄",
@@ -325,6 +344,7 @@
     "traits": { "locomotion": ["unguligrado"], "horns": ["retos"], "mane-hair": ["longo"], "colors": ["albino", "pastel"], "styles": ["pastel", "glow", "rainbow"] }
   },
   {
+    "image": "assets/species/mythical/pegaso.jpg",
     "id": "pegaso",
     "name": "Pégaso",
     "icon": "🪽",

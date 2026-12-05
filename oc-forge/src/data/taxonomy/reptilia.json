@@ -51,6 +51,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/jiboia-constritora.jpg",
     "id": "cobra-jiboia",
     "name": "Jiboia-Constritora",
     "scientificName": "Boa constrictor",
@@ -61,6 +62,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/sucuri-verde.jpg",
     "id": "sucuri-verde",
     "name": "Sucuri-Verde",
     "scientificName": "Eunectes murinus",
@@ -91,6 +93,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/pitao-real.jpg",
     "id": "pitao-real",
     "name": "Pitão-Real",
     "scientificName": "Python regius",
@@ -101,6 +104,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/pitao-albina.jpg",
     "id": "pitao-albina",
     "name": "Pitão Albina",
     "icon": "🐍",
@@ -130,6 +134,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/cobra-do-milho.jpg",
     "id": "cobra-do-milho",
     "name": "Cobra-do-Milho",
     "scientificName": "Pantherophis guttatus",
@@ -159,6 +164,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/cobra-real-naja.jpg",
     "id": "naja-real",
     "name": "Cobra-Real (Naja)",
     "scientificName": "Ophiophagus hannah",
@@ -170,6 +176,7 @@
     "traits": { "ornamental-structures": ["papadas"], "colors": ["dourado", "melanico"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/reptilia/cobra-coral-verdadeira.jpg",
     "id": "cobra-coral",
     "name": "Cobra-Coral-Verdadeira",
     "scientificName": "Micrurus frontalis",
@@ -181,6 +188,7 @@
     "traits": { "color-patterns": ["listrado"], "colors": ["vermelho", "tropical"], "habitats": ["floresta"] }
   },
   {
+    "image": "assets/species/reptilia/cascavel.jpg",
     "id": "cascavel",
     "name": "Cascavel",
     "scientificName": "Crotalus durissus",
@@ -228,6 +236,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/crocodilo-do-nilo.jpg",
     "id": "crocodilo-do-nilo",
     "name": "Crocodilo-do-Nilo",
     "scientificName": "Crocodylus niloticus",
@@ -256,6 +265,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/jacare-acu.jpg",
     "id": "jacare-acu",
     "name": "Jacaré-Açu",
     "scientificName": "Melanosuchus niger",
@@ -267,6 +277,7 @@
     "traits": { "colors": ["melanico", "verde"], "height": ["alto", "muito-alto"] }
   },
   {
+    "image": "assets/species/reptilia/jacare-de-papo-amarelo.jpg",
     "id": "jacare-papo-amarelo",
     "name": "Jacaré-de-Papo-Amarelo",
     "scientificName": "Caiman latirostris",
@@ -295,6 +306,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/reptilia/gavial-do-ganges.jpg",
     "id": "gavial",
     "name": "Gavial-do-Ganges",
     "scientificName": "Gavialis gangeticus",
@@ -334,6 +346,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/tartaruga-gigante-de-galapagos.jpg",
     "id": "tartaruga-gigante",
     "name": "Tartaruga-Gigante-de-Galápagos",
     "scientificName": "Chelonoidis niger",
@@ -363,6 +376,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/tartaruga-verde.jpg",
     "id": "tartaruga-marinha",
     "name": "Tartaruga-Verde",
     "scientificName": "Chelonia mydas",
@@ -402,6 +416,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/iguana-verde.jpg",
     "id": "iguana-verde",
     "name": "Iguana-Verde",
     "scientificName": "Iguana iguana",
@@ -431,6 +446,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/dragao-barbudo.jpg",
     "id": "dragao-barbudo",
     "name": "Dragão-Barbudo",
     "scientificName": "Pogona vitticeps",
@@ -442,6 +458,7 @@
     "traits": { "ornamental-structures": ["espinhos", "papadas"], "colors": ["dourado", "laranja"], "habitats": ["deserto"] }
   },
   {
+    "image": "assets/species/reptilia/lagarto-de-gola.jpg",
     "id": "lagarto-de-gola",
     "name": "Lagarto-de-Gola",
     "scientificName": "Chlamydosaurus kingii",
@@ -471,6 +488,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/reptilia/dragao-de-komodo.jpg",
     "id": "dragao-de-komodo",
     "name": "Dragão-de-Komodo",
     "scientificName": "Varanus komodoensis",
@@ -500,6 +518,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/reptilia/camaleao-velado.jpg",
     "id": "camaleao-velado",
     "name": "Camaleão-Velado",
     "scientificName": "Chamaeleo calyptratus",
@@ -529,6 +548,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/reptilia/gecko-leopardo.jpg",
     "id": "gecko-leopardo",
     "name": "Gecko-Leopardo",
     "scientificName": "Eublepharis macularius",
@@ -540,6 +560,7 @@
     "traits": { "morphology": ["skinny", "compacto"], "color-patterns": ["manchado"], "colors": ["dourado", "laranja"], "habitats": ["deserto", "noturno"] }
   },
   {
+    "image": "assets/species/reptilia/gecko-tokay.jpg",
     "id": "gecko-tokay",
     "name": "Gecko-Tokay",
     "scientificName": "Gekko gecko",

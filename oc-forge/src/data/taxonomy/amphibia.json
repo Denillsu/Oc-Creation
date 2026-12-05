@@ -55,6 +55,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/amphibia/sapo-comum.jpg",
     "id": "sapo-comum",
     "name": "Sapo-Comum",
     "scientificName": "Bufo bufo",
@@ -65,6 +66,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/amphibia/sapo-cururu.jpg",
     "id": "sapo-cururu",
     "name": "Sapo-Cururu",
     "scientificName": "Rhinella marina",
@@ -104,6 +106,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/amphibia/sapo-dardo-azul.jpg",
     "id": "sapo-dardo-azul",
     "name": "Sapo-Dardo Azul",
     "scientificName": "Dendrobates tinctorius azureus",
@@ -117,6 +120,7 @@
     }
   },
   {
+    "image": "assets/species/amphibia/sapo-dardo-dourado.jpg",
     "id": "sapo-dardo-dourado",
     "name": "Sapo-Dardo Dourado",
     "scientificName": "Phyllobates terribilis",
@@ -152,6 +156,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/amphibia/ra-verde.jpg",
     "id": "ra-verde",
     "name": "Rã-Verde",
     "scientificName": "Pelophylax esculentus",
@@ -162,6 +167,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/amphibia/ra-touro.jpg",
     "id": "ra-touro",
     "name": "Rã-Touro",
     "scientificName": "Lithobates catesbeianus",
@@ -199,6 +205,7 @@
     "rarity": "comum"
   },
   {
+    "image": "assets/species/amphibia/perereca-de-olhos-vermelhos.jpg",
     "id": "perereca-olhos-vermelhos",
     "name": "Perereca-de-Olhos-Vermelhos",
     "scientificName": "Agalychnis callidryas",
@@ -244,6 +251,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/amphibia/salamandra-de-fogo.jpg",
     "id": "salamandra-de-fogo",
     "name": "Salamandra-de-Fogo",
     "scientificName": "Salamandra salamandra",
@@ -258,6 +266,7 @@
     }
   },
   {
+    "image": "assets/species/amphibia/tritao-de-crista.jpg",
     "id": "tritao-comum",
     "name": "Tritão-de-Crista",
     "scientificName": "Triturus cristatus",
@@ -295,6 +304,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/amphibia/salamandra-gigante-japonesa.jpg",
     "id": "salamandra-gigante-japonesa",
     "name": "Salamandra-Gigante-Japonesa",
     "scientificName": "Andrias japonicus",
@@ -326,6 +336,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/amphibia/axolote.jpg",
     "id": "axolote",
     "name": "Axolote",
     "scientificName": "Ambystoma mexicanum",
@@ -341,6 +352,7 @@
     }
   },
   {
+    "image": "assets/species/amphibia/axolote-leucistico-rosa.jpg",
     "id": "axolote-albino",
     "name": "Axolote Leucístico / Rosa",
     "icon": "🦎",

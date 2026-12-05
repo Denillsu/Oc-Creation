@@ -40,6 +40,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/prehistoric/velociraptor.jpg",
     "id": "velociraptor",
     "name": "Velociraptor",
     "scientificName": "Velociraptor mongoliensis",
@@ -50,6 +51,7 @@
     "rarity": "incomum"
   },
   {
+    "image": "assets/species/prehistoric/utahraptor.jpg",
     "id": "utahraptor",
     "name": "Utahraptor",
     "scientificName": "Utahraptor ostrommaysi",
@@ -79,6 +81,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/tyrannosaurus-rex.jpg",
     "id": "t-rex",
     "name": "Tyrannosaurus rex",
     "scientificName": "Tyrannosaurus rex",
@@ -90,6 +93,7 @@
     "traits": { "body-coverage": ["escamas"], "morphology": ["built", "colossal"], "height": ["muito-alto"], "colors": ["marrom-terroso", "verde"] }
   },
   {
+    "image": "assets/species/prehistoric/carnotauro.jpg",
     "id": "carnotauro",
     "name": "Carnotauro",
     "scientificName": "Carnotaurus sastrei",
@@ -119,6 +123,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/spinosaurus-aegyptiacus.jpg",
     "id": "espinossauro",
     "name": "Spinosaurus aegyptiacus",
     "scientificName": "Spinosaurus aegyptiacus",
@@ -156,6 +161,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/triceraptops.jpg",
     "id": "triceratops",
     "name": "Tricerátops",
     "scientificName": "Triceratops horridus",
@@ -167,6 +173,7 @@
     "traits": { "horns": ["retos"], "ornamental-structures": ["cristas"], "body-coverage": ["escamas", "pele"], "morphology": ["built", "strong-fat"], "colors": ["marrom-terroso"] }
   },
   {
+    "image": "assets/species/prehistoric/estegossauro.jpg",
     "id": "estegossauro",
     "name": "Estegossauro",
     "scientificName": "Stegosaurus stenops",
@@ -178,6 +185,7 @@
     "traits": { "ornamental-structures": ["espinhos", "cristas"], "colors": ["verde", "laranja"] }
   },
   {
+    "image": "assets/species/prehistoric/anquilossauro.jpg",
     "id": "anquilossauro",
     "name": "Anquilossauro",
     "scientificName": "Ankylosaurus magniventris",
@@ -207,6 +215,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/pteranodon.jpg",
     "id": "pteranodonte",
     "name": "Pteranodon",
     "scientificName": "Pteranodon longiceps",
@@ -218,6 +227,7 @@
     "traits": { "wings": ["membranosas"], "head-muzzle": ["bico"], "ornamental-structures": ["cristas"], "morphology": ["skinny", "toned"] }
   },
   {
+    "image": "assets/species/prehistoric/quetzalcoatlus.jpg",
     "id": "quetzalcoatlus",
     "name": "Quetzalcoatlus",
     "scientificName": "Quetzalcoatlus northropi",
@@ -255,6 +265,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/mamute-lanoso.jpg",
     "id": "mamute-lanoso",
     "name": "Mamute-Lanoso",
     "scientificName": "Mammuthus primigenius",
@@ -266,6 +277,7 @@
     "traits": { "body-coverage": ["pelagem-longa"], "horns": ["curvos"], "morphology": ["colossal", "strong-fat"], "height": ["muito-alto"], "colors": ["marrom-terroso", "artico"], "habitats": ["pre-historico", "artico"] }
   },
   {
+    "image": "assets/species/prehistoric/preguica-gigante-megaterio.jpg",
     "id": "megaterio",
     "name": "Preguiça-Gigante (Megatério)",
     "scientificName": "Megatherium americanum",
@@ -295,6 +307,7 @@
     "rarity": "raro"
   },
   {
+    "image": "assets/species/prehistoric/smilodon.jpg",
     "id": "tigre-dente-de-sabre",
     "name": "Smilodon (Dente-de-Sabre)",
     "scientificName": "Smilodon fatalis",
@@ -306,6 +319,7 @@
     "traits": { "locomotion": ["digitigrado"], "morphology": ["built", "athletic"], "ears": ["arredondadas"], "tail": ["curta-e-arredondada"], "colors": ["dourado", "marrom-terroso"], "habitats": ["pre-historico", "savana"] }
   },
   {
+    "image": "assets/species/prehistoric/lobo-terrivel-dire-wolf.jpg",
     "id": "lobo-terrivel",
     "name": "Lobo-Terrível (Dire Wolf)",
     "scientificName": "Aenocyon dirus",
@@ -335,6 +349,7 @@
     "rarity": "mitico"
   },
   {
+    "image": "assets/species/prehistoric/megalodon.jpg",
     "id": "megalodon",
     "name": "Megalodon",
     "scientificName": "Otodus megalodon",
