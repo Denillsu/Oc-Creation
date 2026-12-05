@@ -1,0 +1,356 @@
+[
+  {
+    "id": "amphibia",
+    "name": "Anfíbios",
+    "scientificName": "Amphibia",
+    "icon": "🐸",
+    "color": "#76ff03",
+    "rank": "class",
+    "parent": null,
+    "rarity": "comum",
+    "traits": {
+      "body-coverage": ["pele"],
+      "ears": ["sem-orelhas"],
+      "eyes": ["redondos", "horizontais"],
+      "wings": ["sem-asas"],
+      "horns": ["sem-chifres"],
+      "habitats": ["agua-doce", "floresta"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "anura",
+    "name": "Anuros (Sapos, Rãs & Pererecas)",
+    "scientificName": "Anura",
+    "icon": "🐸",
+    "color": "#4caf50",
+    "rank": "order",
+    "parent": "amphibia",
+    "traits": {
+      "tail": ["sem-cauda"],
+      "locomotion": ["plantigrado", "digitigrado"],
+      "head-muzzle": ["arredondada"]
+    }
+  },
+  {
+    "id": "bufonidae",
+    "name": "Bufonídeos (Sapos)",
+    "scientificName": "Bufonidae",
+    "icon": "🐸",
+    "color": "#7cb342",
+    "rank": "family",
+    "parent": "anura",
+    "traits": {
+      "morphology": ["compacto", "strong-fat"],
+      "colors": ["marrom-terroso", "verde"]
+    }
+  },
+  {
+    "id": "sapo",
+    "name": "Sapo",
+    "icon": "🐸",
+    "color": "#7cb342",
+    "rank": "group",
+    "parent": "bufonidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "sapo-comum",
+    "name": "Sapo-Comum",
+    "scientificName": "Bufo bufo",
+    "icon": "🐸",
+    "color": "#7cb342",
+    "rank": "species",
+    "parent": "sapo",
+    "rarity": "comum"
+  },
+  {
+    "id": "sapo-cururu",
+    "name": "Sapo-Cururu",
+    "scientificName": "Rhinella marina",
+    "icon": "🐸",
+    "color": "#689f38",
+    "rank": "species",
+    "parent": "sapo",
+    "rarity": "comum",
+    "traits": {
+      "morphology": ["strong-fat", "colossal"],
+      "colors": ["marrom-terroso"]
+    }
+  },
+  {
+    "id": "dendrobatidae",
+    "name": "Dendrobatídeos (Sapos-Dardo Venenosos)",
+    "scientificName": "Dendrobatidae",
+    "icon": "🐸",
+    "color": "#00b0ff",
+    "rank": "family",
+    "parent": "anura",
+    "traits": {
+      "morphology": ["skinny", "compacto"],
+      "height": ["muito-baixo"],
+      "color-patterns": ["manchado", "contrastante"],
+      "habitats": ["floresta"],
+      "styles": ["neon", "natural"]
+    }
+  },
+  {
+    "id": "sapo-dardo",
+    "name": "Sapo-Dardo",
+    "icon": "🐸",
+    "color": "#00b0ff",
+    "rank": "group",
+    "parent": "dendrobatidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "sapo-dardo-azul",
+    "name": "Sapo-Dardo Azul",
+    "scientificName": "Dendrobates tinctorius azureus",
+    "icon": "🐸",
+    "color": "#2979ff",
+    "rank": "species",
+    "parent": "sapo-dardo",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["azul", "melanico"]
+    }
+  },
+  {
+    "id": "sapo-dardo-dourado",
+    "name": "Sapo-Dardo Dourado",
+    "scientificName": "Phyllobates terribilis",
+    "icon": "🐸",
+    "color": "#ffd600",
+    "rank": "species",
+    "parent": "sapo-dardo",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["dourado", "tropical"]
+    }
+  },
+  {
+    "id": "ranidae",
+    "name": "Ranídeos (Rãs)",
+    "scientificName": "Ranidae",
+    "icon": "🐸",
+    "color": "#4caf50",
+    "rank": "family",
+    "parent": "anura",
+    "traits": {
+      "morphology": ["fit", "toned"],
+      "colors": ["verde"]
+    }
+  },
+  {
+    "id": "ra",
+    "name": "Rã",
+    "icon": "🐸",
+    "color": "#4caf50",
+    "rank": "group",
+    "parent": "ranidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "ra-verde",
+    "name": "Rã-Verde",
+    "scientificName": "Pelophylax esculentus",
+    "icon": "🐸",
+    "color": "#4caf50",
+    "rank": "species",
+    "parent": "ra",
+    "rarity": "comum"
+  },
+  {
+    "id": "ra-touro",
+    "name": "Rã-Touro",
+    "scientificName": "Lithobates catesbeianus",
+    "icon": "🐸",
+    "color": "#388e3c",
+    "rank": "species",
+    "parent": "ra",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["built", "strong-fat"]
+    }
+  },
+  {
+    "id": "hylidae",
+    "name": "Hilídeos (Pererecas)",
+    "scientificName": "Hylidae",
+    "icon": "🐸",
+    "color": "#76ff03",
+    "rank": "family",
+    "parent": "anura",
+    "traits": {
+      "morphology": ["skinny", "compacto"],
+      "height": ["muito-baixo", "baixo"],
+      "colors": ["verde", "tropical"],
+      "habitats": ["floresta", "noturno"]
+    }
+  },
+  {
+    "id": "perereca",
+    "name": "Perereca",
+    "icon": "🐸",
+    "color": "#76ff03",
+    "rank": "group",
+    "parent": "hylidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "perereca-olhos-vermelhos",
+    "name": "Perereca-de-Olhos-Vermelhos",
+    "scientificName": "Agalychnis callidryas",
+    "icon": "🐸",
+    "color": "#76ff03",
+    "rank": "species",
+    "parent": "perereca",
+    "rarity": "incomum",
+    "traits": {
+      "eye-color": ["vermelho"],
+      "colors": ["verde", "tropical"]
+    }
+  },
+  {
+    "id": "caudata",
+    "name": "Urodelos (Salamandras & Axolotes)",
+    "scientificName": "Caudata",
+    "icon": "🦎",
+    "color": "#ff7043",
+    "rank": "order",
+    "parent": "amphibia",
+    "traits": {
+      "tail": ["fina-e-flexivel"],
+      "locomotion": ["plantigrado", "aquatico"]
+    }
+  },
+  {
+    "id": "salamandridae",
+    "name": "Salamandrídeos",
+    "scientificName": "Salamandridae",
+    "icon": "🦎",
+    "color": "#ff7043",
+    "rank": "family",
+    "parent": "caudata"
+  },
+  {
+    "id": "salamandra",
+    "name": "Salamandra",
+    "icon": "🦎",
+    "color": "#ff7043",
+    "rank": "group",
+    "parent": "salamandridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "salamandra-de-fogo",
+    "name": "Salamandra-de-Fogo",
+    "scientificName": "Salamandra salamandra",
+    "icon": "🦎",
+    "color": "#ff7043",
+    "rank": "species",
+    "parent": "salamandra",
+    "rarity": "incomum",
+    "traits": {
+      "color-patterns": ["manchado"],
+      "colors": ["vulcanico", "dourado", "melanico"]
+    }
+  },
+  {
+    "id": "tritao-comum",
+    "name": "Tritão-de-Crista",
+    "scientificName": "Triturus cristatus",
+    "icon": "🦎",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "salamandra",
+    "rarity": "incomum",
+    "traits": {
+      "ornamental-structures": ["cristas"],
+      "colors": ["laranja", "melanico"],
+      "habitats": ["agua-doce", "floresta"]
+    }
+  },
+  {
+    "id": "cryptobranchidae",
+    "name": "Criptobranquídeos (Salamandras Gigantes)",
+    "scientificName": "Cryptobranchidae",
+    "icon": "🦎",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "caudata",
+    "traits": {
+      "morphology": ["strong-fat", "colossal"],
+      "habitats": ["agua-doce"]
+    }
+  },
+  {
+    "id": "salamandra-gigante-grp",
+    "name": "Salamandra-Gigante",
+    "icon": "🦎",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "cryptobranchidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "salamandra-gigante-japonesa",
+    "name": "Salamandra-Gigante-Japonesa",
+    "scientificName": "Andrias japonicus",
+    "icon": "🦎",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "salamandra-gigante-grp",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["marrom-terroso", "melanico"]
+    }
+  },
+  {
+    "id": "ambystomatidae",
+    "name": "Ambistomatídeos",
+    "scientificName": "Ambystomatidae",
+    "icon": "🦎",
+    "color": "#f48fb1",
+    "rank": "family",
+    "parent": "caudata"
+  },
+  {
+    "id": "axolote-grp",
+    "name": "Axolote",
+    "icon": "🦎",
+    "color": "#f48fb1",
+    "rank": "group",
+    "parent": "ambystomatidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "axolote",
+    "name": "Axolote",
+    "scientificName": "Ambystoma mexicanum",
+    "icon": "🦎",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "axolote-grp",
+    "rarity": "raro",
+    "traits": {
+      "ornamental-structures": ["barbatanas", "cristas"],
+      "colors": ["rosa", "pastel"],
+      "habitats": ["agua-doce"]
+    }
+  },
+  {
+    "id": "axolote-albino",
+    "name": "Axolote Leucístico / Rosa",
+    "icon": "🦎",
+    "color": "#f8bbd0",
+    "rank": "variant",
+    "parent": "axolote",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["rosa", "albino"]
+    }
+  }
+]

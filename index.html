@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OC Forge — Criador de Personagens</title>
+  <meta name="description" content="Crie seus OCs girando roletas temáticas de aparência, personalidade, poderes, identidade e muito mais!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+
+  <div id="stars-container" aria-hidden="true"></div>
+  <div id="nebula-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon">✦</div>
+        <h1 class="logo-title">OC Forge</h1>
+        <span class="logo-subtitle">Criador de Personagens</span>
+      </div>
+      <nav class="header-nav" id="header-nav">
+        <button class="nav-btn active" id="nav-roulette" onclick="showSection('roulette')">🎡 Roletas</button>
+        <button class="nav-btn" id="nav-profile"  onclick="showSection('profile')">🧬 Perfil</button>
+        <button class="nav-btn" id="nav-wardrobe" onclick="showSection('wardrobe')">👗 Guarda-Roupa</button>
+        <button class="nav-btn" id="nav-furry"    onclick="showSection('furry')">🐾 Furry</button>
+        <button class="nav-btn" id="nav-myocs"    onclick="showSection('myocs')">🗂️ Meus OCs</button>
+        <button class="nav-btn" id="nav-manage"   onclick="showSection('manage')">⚙️ Gerenciar</button>
+      </nav>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ═══ ROULETTE ═══ -->
+    <section id="section-roulette" class="app-section active">
+      <div class="section-header">
+        <h2 class="section-title">Gire &amp; Descubra</h2>
+        <p class="section-desc">Escolha um grupo, selecione uma categoria e gire a roleta</p>
+      </div>
+
+      <div class="group-selector" id="group-selector" role="tablist"></div>
+
+      <!-- Configuração do OC -->
+      <div class="anatomy-settings-card">
+        <h3 class="anatomy-title">🧬 Configuração do OC</h3>
+        <p class="anatomy-sub">Defina a idade, corpo e identidade do seu personagem. Perfis infantis bloqueiam roletas e conteúdos adultos.</p>
+        
+        <div class="settings-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; align-items: start;">
+          
+          <!-- Faixa Etária -->
+          <div class="setting-block" id="block-age-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <span class="setting-label" style="font-weight:600; font-size:12px; color:var(--text-secondary);">👶 Faixa Etária:</span>
+              <div style="display:flex; gap:6px;">
+                <button class="config-lock-btn" id="lock-age-group" onclick="toggleConfigLock('ageGroup')" title="Bloquear Faixa Etária" style="width:24px; height:24px; font-size:11px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); cursor:pointer;">🔓</button>
+                <button class="tool-rand-btn" id="rand-age-group" onclick="randomizeAgeGroup()" title="Sorteia Faixa Etária" style="width:24px; height:24px; font-size:11px;">🎲</button>
+              </div>
+            </div>
+            <div class="age-radios-row" style="display:flex; flex-direction:column; gap:6px;">
+              <label class="anatomy-cb-label">
+                <input type="radio" name="age-group" id="radio-child" value="crianca" onchange="setAgeGroup(this.value)">
+                <span class="anatomy-cb-custom" style="border-radius:50%;"></span> Criança (Bloqueia Intimidade)
+              </label>
+              <label class="anatomy-cb-label">
+                <input type="radio" name="age-group" id="radio-teen" value="adolescente" onchange="setAgeGroup(this.value)">
+                <span class="anatomy-cb-custom" style="border-radius:50%;"></span> Adolescente
+              </label>
+              <label class="anatomy-cb-label">
+                <input type="radio" name="age-group" id="radio-young" value="jovem-adulto" onchange="setAgeGroup(this.value)" checked>
+                <span class="anatomy-cb-custom" style="border-radius:50%;"></span> Jovem Adulto
+              </label>
+              <label class="anatomy-cb-label">
+                <input type="radio" name="age-group" id="radio-adult" value="adulto" onchange="setAgeGroup(this.value)">
+                <span class="anatomy-cb-custom" style="border-radius:50%;"></span> Adulto
+              </label>
+              <label class="anatomy-cb-label">
+                <input type="radio" name="age-group" id="radio-elder" value="idoso" onchange="setAgeGroup(this.value)">
+                <span class="anatomy-cb-custom" style="border-radius:50%;"></span> Idoso
+              </label>
+            </div>
+          </div>
+
+          <!-- Anatomia Corporal -->
+          <div class="setting-block" id="anatomy-selection-block">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <span class="setting-label" style="font-weight:600; font-size:12px; color:var(--text-secondary);">🍒 Anatomia Íntima:</span>
+              <div style="display:flex; gap:6px;">
+                <button class="config-lock-btn" id="lock-anatomy" onclick="toggleConfigLock('anatomy')" title="Bloquear Anatomia" style="width:24px; height:24px; font-size:11px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); cursor:pointer;">🔓</button>
+                <button class="tool-rand-btn" id="btn-rand-anatomy" onclick="randomizeAnatomy()" title="Sorteia Anatomia" style="width:24px; height:24px; font-size:11px;">🎲</button>
+              </div>
+            </div>
+            <div class="anatomy-checkboxes" style="display:flex; flex-direction:column; gap:6px;">
+              <label class="anatomy-cb-label" id="lbl-has-breasts">
+                <input type="checkbox" id="cb-has-breasts" onchange="toggleAnatomy('breasts', this.checked)">
+                <span class="anatomy-cb-custom"></span> Possui Seios
+              </label>
+              <label class="anatomy-cb-label" id="lbl-has-penis">
+                <input type="checkbox" id="cb-has-penis" onchange="toggleAnatomy('penis', this.checked)">
+                <span class="anatomy-cb-custom"></span> Possui Pênis
+              </label>
+              <label class="anatomy-cb-label" id="lbl-has-vulva">
+                <input type="checkbox" id="cb-has-vulva" onchange="toggleAnatomy('vulva', this.checked)">
+                <span class="anatomy-cb-custom"></span> Possui Vulva
+              </label>
+            </div>
+          </div>
+
+          <!-- Gênero Base -->
+          <div class="setting-block" id="block-gender-base">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <span class="setting-label" style="font-weight:600; font-size:12px; color:var(--text-secondary);">⚧️ Gênero Base:</span>
+              <div style="display:flex; gap:6px;">
+                <button class="config-lock-btn" id="lock-gender" onclick="toggleConfigLock('gender')" title="Bloquear Gênero Base" style="width:24px; height:24px; font-size:11px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); cursor:pointer;">🔓</button>
+                <button class="tool-rand-btn" id="rand-gender" onclick="randomizeQuickGender()" title="Sorteia Gênero" style="width:24px; height:24px; font-size:11px;">🎲</button>
+              </div>
+            </div>
+            <select id="quick-gender-select" onchange="setQuickGender(this.value)" class="form-input form-select" style="width:100%; padding:7px 10px; font-size:13px; background:var(--bg-elevated); border-color:var(--border);">
+              <option value="">Sorteie na Roleta...</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Feminino">Feminino</option>
+              <option value="Não-Binário">Não-Binário</option>
+              <option value="Gênero Fluido">Gênero Fluido</option>
+              <option value="Agênero">Agênero</option>
+              <option value="Andrógino">Andrógino</option>
+              <option value="Transgênero">Transgênero</option>
+              <option value="Demigênero">Demigênero</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="autospin-progress" id="autospin-progress" hidden>
+        <div class="autospin-info">
+          <span class="autospin-spinner">🎡</span>
+          <div class="autospin-texts">
+            <span class="autospin-label" id="autospin-label">Girando roletas...</span>
+            <span class="autospin-sub"   id="autospin-sub">Preparando...</span>
+          </div>
+          <span class="autospin-fraction" id="autospin-fraction">0 / 0</span>
+        </div>
+        <div class="autospin-track"><div class="autospin-fill" id="autospin-fill" style="width:0%"></div></div>
+        <button class="autospin-cancel-btn" onclick="cancelAutoSpin()">✕ Parar</button>
+      </div>
+
+      <!-- Layout de duas colunas: Coluna Principal (Roleta e Controles) + Coluna Lateral (Perfil Atual) -->
+      <div class="roulette-workspace" style="display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; margin-bottom: 28px;">
+        
+        <!-- Coluna da Esquerda (Controles & Roleta) -->
+        <div class="roulette-main-col" style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="category-tabs" id="category-tabs" role="tablist"></div>
+
+          <div class="wheel-area" style="margin-bottom:0;">
+            <div class="wheel-container" id="wheel-container">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="wheel-canvas" width="420" height="420" role="img" aria-label="Roleta giratória"></canvas>
+              <div class="wheel-center-cap" aria-hidden="true"><span class="wheel-center-icon">✦</span></div>
+            </div>
+            <div class="wheel-controls">
+              <div class="result-display" id="result-display" aria-live="polite">
+                <div class="result-label">Último resultado</div>
+                <div class="result-value" id="result-value">—</div>
+                <div class="result-category" id="result-category"></div>
+              </div>
+              <button class="spin-btn" id="spin-btn" onclick="spinWheel()">
+                <span class="spin-btn-text">Girar!</span>
+                <span class="spin-btn-icon">🎡</span>
+              </button>
+              <button class="add-to-oc-btn" id="add-to-oc-btn" onclick="addResultToOC()" disabled>✦ Adicionar ao OC</button>
+              <div class="spin-hint" id="spin-hint"></div>
+            </div>
+          </div>
+
+          <div class="action-bar" id="action-bar" style="margin-bottom:0;">
+            <button class="action-btn spin-group-btn" id="spin-group-btn" onclick="spinGroup()">
+              <span class="action-btn-icon">🎯</span>
+              <div class="action-btn-texts">
+                <span class="action-btn-title" id="spin-group-label">Girar Grupo</span>
+                <span class="action-btn-sub"   id="spin-group-sub">Todas do grupo</span>
+              </div>
+            </button>
+            <button class="action-btn spin-all-btn" id="spin-all-btn" onclick="spinAllCategories()">
+              <span class="action-btn-icon">⚡</span>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">Girar Tudo</span>
+                <span class="action-btn-sub" id="spin-all-sub">Todas desbloqueadas</span>
+              </div>
+            </button>
+            <button class="action-btn undo-btn" id="btn-undo" onclick="popUndo()" disabled title="Nada para desfazer">
+              <span class="action-btn-icon">↩️</span>
+              <div class="action-btn-texts">
+                <span class="action-btn-title">Desfazer</span>
+                <span class="action-btn-sub">Último giro em lote</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna da Direita (Perfil Atual - Sidebar) -->
+        <div class="oc-preview-bar sidebar-preview" id="oc-preview-bar" style="display: flex; flex-direction: column; gap: 16px; min-height: 480px; align-items: stretch; justify-content: flex-start; padding: 24px; height: 100%; margin-bottom: 0; position: sticky; top: 88px;">
+          <div class="oc-preview-title" style="font-size: 13px; font-weight: 700; color: var(--accent-violet); border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 4px;">📜 Perfil Atual</div>
+          <div class="oc-preview-chips" id="oc-preview-chips" style="display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; max-height: 420px; padding-right: 4px; align-content: flex-start;">
+            <span class="oc-preview-empty">Nenhum atributo ainda — comece a girar!</span>
+          </div>
+          <button class="clear-oc-btn" onclick="clearOC()" style="width: 100%; padding: 10px; font-weight: 600;">🗑️ Novo OC</button>
+        </div>
+
+      </div>
+
+      <!-- ── Ferramentas ─────────────────────────────────────── -->
+      <div class="tools-section-header">
+        <span class="tools-section-line"></span>
+        <span class="tools-section-label">✦ Ferramentas</span>
+        <span class="tools-section-line"></span>
+      </div>
+      <div class="tools-row">
+
+        <!-- Paleta de Cores -->
+        <div class="tool-card palette-card">
+          <div class="tool-card-header">
+            <span class="tool-icon">🎨</span>
+            <div class="tool-titles">
+              <h3 class="tool-title">Paleta de Cores</h3>
+              <p class="tool-sub">Gere uma paleta harmoniosa para seu OC</p>
+            </div>
+            <button class="tool-rand-btn" onclick="randomizePalette()" title="Gerar hue aleatório">🎲</button>
+          </div>
+          <div class="palette-hue-row" style="display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:12px;">
+            <span class="hue-label" style="font-weight:600; font-size:12px; color:var(--text-secondary); letter-spacing:0.5px;">🎨 Círculo Cromático:</span>
+            <div style="position:relative; width:160px; height:160px; cursor:crosshair;">
+              <canvas id="color-wheel-canvas" width="160" height="160" style="border-radius:50%; box-shadow:0 4px 16px rgba(0,0,0,0.5);"></canvas>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="hue-label" style="font-size:11px; color:var(--text-muted);">Tom Selecionado:</span>
+              <div class="hue-bubble" id="hue-bubble" style="width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.25);"></div>
+            </div>
+          </div>
+          <div class="palette-swatches" id="palette-swatches"></div>
+          <button class="tool-save-btn" onclick="savePaletteToOC()">💾 Salvar Paleta no OC</button>
+        </div>
+
+        <!-- Gerador de Idade -->
+        <div class="tool-card age-card">
+          <div class="tool-card-header">
+            <span class="tool-icon">🎂</span>
+            <div class="tool-titles">
+              <h3 class="tool-title">Gerador de Idade</h3>
+              <p class="tool-sub">Idade &amp; aniversário compatíveis com o signo</p>
+            </div>
+            <button class="tool-rand-btn" onclick="generateAge()" title="Gerar nova idade">🎲</button>
+          </div>
+          <div class="age-display" id="age-display">
+            <p class="age-hint">Clique em <strong>🎲</strong> para gerar.<br>Gire o <strong>Signo</strong> primeiro para compatibilidade!</p>
+          </div>
+          <button class="tool-save-btn" id="save-age-btn" onclick="saveAgeToOC()" disabled>💾 Salvar Idade no OC</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ PROFILE ═══ -->
+    <section id="section-profile" class="app-section">
+      <div class="section-header">
+        <h2 class="section-title">Perfil do Personagem</h2>
+        <p class="section-desc">Veja e edite todos os atributos do seu OC</p>
+      </div>
+      <div class="profile-card" id="profile-card">
+        <div class="profile-header-area">
+          <div class="profile-avatar" id="profile-avatar" onclick="cycleAvatar()">
+            <span id="profile-avatar-emoji">🧙</span>
+            <div class="avatar-hint">clique para mudar</div>
+          </div>
+          <div class="profile-name-area">
+            <div class="name-input-row">
+              <input type="text" id="oc-name-input" class="oc-name-input" placeholder="Nome do Personagem..." maxlength="60" />
+              <button class="gen-name-btn" onclick="generateOCName()" title="Gerar nome aleatório">🎲</button>
+            </div>
+            <textarea id="oc-desc-input" class="oc-desc-input" placeholder="Escreva uma breve descrição, história ou notas sobre seu OC..." rows="3" maxlength="500"></textarea>
+          </div>
+        </div>
+
+
+
+        <div class="profile-groups" id="profile-groups">
+          <p class="no-attributes">Nenhum atributo ainda.<br>Vá para <strong>Roletas</strong> e gire para adicionar!</p>
+        </div>
+
+        <!-- AI Image Prompt Generator -->
+        <div class="ai-prompt-generator" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--border); border-radius: var(--radius-md);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 18px;">🔮</span>
+              <h4 style="margin: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px;">Gerador de Prompt &amp; Imagem (IA)</h4>
+              <span id="api-key-indicator" onclick="toggleAPIKeyConfig(document.getElementById('api-key-config').style.display !== 'flex')" style="font-size: 9px; padding: 2px 6px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; font-weight: 700; transition: var(--transition);">🔓 Sem Chave</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <select id="prompt-style-select" onchange="updateAIPrompt()" class="form-input form-select" style="width: auto; padding: 4px 8px; font-size: 12px; background: var(--bg-elevated); border-color: var(--border); margin: 0; cursor: pointer;">
+                <option value="semi-realista">Semi-realista / RPG Art</option>
+                <option value="anime">Anime / Mangá</option>
+                <option value="fotorrealista">Fotorrealista / Retrato Foto</option>
+                <option value="pixel-art">Pixel Art Retro</option>
+                <option value="aquarela">Aquarela de Fantasia</option>
+                <option value="cyberpunk">Cyberpunk Sintético</option>
+                <option value="concept-art">Concept Art / Esboço</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- API Key configuration panel -->
+          <div id="api-key-config" style="display: none; margin-bottom: 16px; padding: 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); flex-direction: column; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <label style="font-size: 11px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Configuração da Chave API IA</label>
+              <button onclick="toggleAPIKeyConfig(false)" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 11px;">fechar ✕</button>
+            </div>
+            
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
+              <label style="font-size: 11px; color: var(--text-secondary); font-weight: 700;">Provedor:</label>
+              <select id="api-provider-select" onchange="switchProvider(this.value)" class="form-input form-select" style="width: auto; padding: 3px 6px; font-size: 11px; margin: 0; background: var(--bg-card); height: auto; cursor: pointer; border-color: var(--border);">
+                <option value="gemini">Google Gemini (Imagen 3)</option>
+                <option value="openai">OpenAI (DALL-E 3)</option>
+              </select>
+            </div>
+
+            <p id="api-key-description" style="margin: 0; font-size: 10px; color: var(--text-muted); line-height: 1.3;">
+              Sua chave é salva estritamente no seu navegador (localStorage) e usada para realizar chamadas diretas para a API oficial do Google Gemini (Imagen 3) para gerar imagens do seu OC.
+            </p>
+            <div style="display: flex; gap: 8px; margin-top: 4px;">
+              <input type="password" id="api-key-input" class="form-input" style="flex: 1; font-size: 12px; padding: 6px 10px; background: var(--bg-card);" placeholder="Insira sua Chave API do Gemini..." />
+              <button onclick="saveAPIKey()" class="profile-action-btn primary" style="padding: 6px 12px; font-size: 11px; height: auto; width: auto; margin: 0; cursor: pointer;">Salvar Chave</button>
+            </div>
+          </div>
+
+          <p style="margin: 0 0 12px 0; font-size: 11.5px; color: var(--text-secondary); line-height: 1.4;">
+            Gera um prompt descritivo em inglês do seu OC na pose neutra de frente de corpo inteiro e permite desenhar o seu retrato diretamente usando Inteligência Artificial.
+          </p>
+          <div style="position: relative; display: flex; flex-direction: column; gap: 8px;">
+            <textarea id="ai-prompt-output" readonly class="form-input" style="width: 100%; height: 90px; padding: 12px; font-size: 12.5px; font-family: monospace; background: var(--bg-elevated); border-color: var(--border); resize: none; color: var(--text-secondary); line-height: 1.5; box-sizing: border-box; border-radius: var(--radius-sm);" placeholder="Adicione alguns atributos de aparência ao seu OC e clique em '🔮 Gerar Prompt'..."></textarea>
+            <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; flex-wrap: wrap;">
+              <button onclick="handleGenerateAIImageClick()" id="btn-generate-ai-image" class="profile-action-btn primary" style="padding: 6px 12px; font-size: 11px; display: flex; align-items: center; gap: 4px; height: auto; width: auto; cursor: pointer; background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%); border: none;">
+                <span>🎨</span> Gerar Imagem com IA
+              </button>
+              <button onclick="updateAIPrompt(true)" class="profile-action-btn secondary" style="padding: 6px 12px; font-size: 11px; display: flex; align-items: center; gap: 4px; height: auto; width: auto; cursor: pointer;">
+                <span>🔮</span> Gerar Prompt
+              </button>
+              <button onclick="copyAIPrompt()" class="profile-action-btn secondary" style="padding: 6px 12px; font-size: 11px; display: flex; align-items: center; gap: 4px; height: auto; width: auto; cursor: pointer;">
+                <span>📋</span> Copiar Prompt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="profile-action-btn save" id="btn-save-oc" onclick="saveCurrentOC()">💾 Salvar OC</button>
+          <button class="profile-action-btn save" id="btn-save-new" onclick="saveAsNewOC()" style="background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%); display: none;">➕ Salvar como Novo</button>
+          <button class="profile-action-btn primary" onclick="exportOC()">📋 Copiar Perfil</button>
+          <button class="profile-action-btn secondary" onclick="downloadOC()">⬇️ Baixar TXT</button>
+          <button class="profile-action-btn danger" onclick="clearOC()">🗑️ Limpar Tudo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ WARDROBE BUILDER (GUARDA-ROUPA MODULAR) ═══ -->
+    <section id="section-wardrobe" class="app-section">
+      <div class="section-header">
+        <h2 class="section-title">👗 Guarda-Roupa Modular</h2>
+        <p class="section-desc">Arquitetura de figurino por camadas técnicas: cortes, modelagens, tecidos nobres, ferragens funcionais e pátina de uso para Character Design.</p>
+      </div>
+
+      <!-- Quick Actions Toolbar -->
+      <div class="wardrobe-toolbar" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;">Categoria de Moda:</span>
+          <select id="wardrobe-cat-select" class="form-input form-select" style="padding:6px 10px;font-size:12px;background:var(--bg-elevated);border-color:var(--border);" onchange="wardrobeOnCategoryChange(this.value)">
+            <option value="">Selecione uma Categoria...</option>
+          </select>
+
+          <span style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-left:4px;">Sub-Estilo:</span>
+          <select id="wardrobe-substyle-select" class="form-input form-select" style="padding:6px 10px;font-size:12px;background:var(--bg-elevated);border-color:var(--border);" onchange="wardrobeApplySubstyle(this.value)">
+            <option value="">Selecione o Estilo...</option>
+          </select>
+        </div>
+
+        <!-- 4 Botões Especializados de Sorteio / Geração -->
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="profile-action-btn secondary" onclick="wardrobeRandomizeCategory()" title="Sorteia uma Macro-Categoria e atualiza os sub-estilos" style="height:auto;width:auto;padding:7px 11px;font-size:11.5px;color:var(--accent-teal);border-color:var(--accent-teal);">
+            🎲 Sortear Categoria
+          </button>
+
+          <button class="profile-action-btn secondary" onclick="wardrobeRandomizeSubstyle()" title="Sorteia um Sub-Estilo dentro da categoria atual (ou escolhe uma se não houver)" style="height:auto;width:auto;padding:7px 11px;font-size:11.5px;color:var(--accent-violet);border-color:var(--accent-violet);">
+            🎲 Sortear Sub-Estilo
+          </button>
+
+          <button class="profile-action-btn primary" onclick="wardrobeGenerateThemedLook()" title="Gera um look selecionando apenas peças e materiais que combinam estritamente com a Categoria/Sub-estilo escolhido" style="height:auto;width:auto;padding:7px 13px;font-size:12px;font-weight:700;">
+            ✨ Gerar Look no Estilo
+          </button>
+
+          <button class="profile-action-btn secondary" onclick="wardrobeGenerateWildLook()" title="Gera um look totalmente aleatório e livre, misturando qualquer peça do guarda-roupa" style="height:auto;width:auto;padding:7px 11px;font-size:11.5px;color:var(--accent-gold);border-color:var(--accent-gold);">
+            🌀 Look Totalmente Livre
+          </button>
+        </div>
+
+        <button class="profile-action-btn secondary" onclick="wardrobeApplyToOC()" style="height:auto;width:auto;padding:7px 12px;font-size:11.5px;color:var(--text-primary);">
+          ✦ Aplicar ao OC
+        </button>
+
+        <button class="profile-action-btn secondary" onclick="wardrobeCopyTechSpec()" style="height:auto;width:auto;padding:7px 12px;font-size:11.5px;">
+          📋 Copiar Ficha
+        </button>
+
+        <button class="profile-action-btn danger" onclick="wardrobeClearOutfit()" style="height:auto;width:auto;padding:8px 14px;font-size:12px;margin-left:auto;">
+          🗑️ Limpar Look
+        </button>
+      </div>
+
+      <!-- Main Wardrobe Grid: 3-Column Architecture: (1) Selectors, (2) Top-to-Bottom Lookbook, (3) Textures & Tech Spec -->
+      <div class="wardrobe-workspace" style="display:grid;grid-template-columns:360px 1fr 340px;gap:20px;align-items:start;">
+        
+        <!-- Coluna 1: Seletores de Camadas & Opções -->
+        <div class="wardrobe-layers-col" id="wardrobe-layers-container" style="display:flex;flex-direction:column;gap:14px;">
+          <!-- Dynamically populated by renderWardrobe() -->
+        </div>
+
+        <!-- Coluna 2: Provador Virtual (Colagem de Moda / Outfit Collage) -->
+        <div class="wardrobe-mannequin-col" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:var(--radius-lg);padding:24px 28px;box-shadow:0 8px 32px rgba(0,0,0,0.35);position:relative;overflow:hidden;">
+            <!-- Collage Header Overlay -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid #f0f0f0;padding-bottom:14px;">
+              <div>
+                <span id="collage-style-badge" style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#888;">LOOKBOOK</span>
+                <h3 id="collage-outfit-title" style="margin:2px 0 0 0;font-size:18px;font-weight:800;color:#111111;font-family:var(--font-display);">Street Goth</h3>
+              </div>
+
+              <span id="mannequin-piece-count" style="font-size:11px;background:#f5f5f5;color:#444;padding:6px 12px;border-radius:20px;font-weight:700;border:1px solid #eaeaea;">0 peças equipadas</span>
+            </div>
+
+            <!-- Authentic Outfit Collage Canvas -->
+            <div id="wardrobe-mannequin-display" style="min-height:480px;display:flex;flex-direction:column;gap:12px;position:relative;">
+              <!-- Dynamically populated by renderMannequinDisplay() -->
+            </div>
+
+            <!-- Caption / Footer de Estilo na base da colagem -->
+            <div id="collage-caption-box" style="margin-top:20px;padding-top:14px;border-top:1px solid #f0f0f0;font-size:11.5px;color:#333;line-height:1.45;font-weight:500;">
+              <!-- Textual caption populated by renderMannequinDisplay() -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna 3: Amostras de Tecidos, Ferragens & Ficha Técnica -->
+        <div class="wardrobe-summary-col" style="position:sticky;top:20px;display:flex;flex-direction:column;gap:16px;">
+          <!-- Card de Amostras Visuais Macro -->
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+            <h4 style="font-size:13px;font-weight:700;color:var(--text-primary);margin:0 0 12px 0;display:flex;align-items:center;gap:6px;">
+              <span>🔬</span> Amostras de Textura &amp; Metais
+            </h4>
+            <div id="wardrobe-swatches-display" style="display:flex;flex-direction:column;gap:12px;">
+              <!-- Swatches populated by renderSwatchesDisplay() -->
+            </div>
+          </div>
+
+          <!-- Card da Ficha Técnica -->
+          <div class="profile-card" style="margin-bottom:0;padding:18px;">
+            <div class="profile-card-header" style="margin-bottom:10px;">
+              <div class="profile-avatar" style="font-size:22px;">📜</div>
+              <div>
+                <h3 class="profile-name" style="font-size:15px;">Ficha Técnica do Traje</h3>
+                <span class="profile-origin" id="wardrobe-summary-style" style="font-size:11px;color:var(--accent-pink);">Personalizado / Custom</span>
+              </div>
+            </div>
+
+            <div id="wardrobe-spec-content" style="display:flex;flex-direction:column;gap:8px;font-size:11.5px;color:var(--text-secondary);max-height:360px;overflow-y:auto;padding-right:4px;">
+              <!-- Spec items populated by renderWardrobeSpec() -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ FURRY / ANTRO ═══ -->
+    <section id="section-furry" class="app-section">
+      <div class="section-header">
+        <h2 class="section-title">Criador de Fursona</h2>
+        <p class="section-desc">Monte seu personagem antropomórfico em 7 etapas: Classe → Família → Grupo → Espécie → Subespécie → Características → Estilo &amp; Cor</p>
+      </div>
+
+      <div class="furry-wizard-card">
+        <div class="furry-step-dots" id="furry-step-dots"></div>
+        <div class="furry-step-body" id="furry-step-body"></div>
+        <div class="furry-step-nav" id="furry-step-nav"></div>
+        <div class="furry-wizard-footer">
+          <button class="profile-action-btn secondary" onclick="furryRandomizeAll()">🎲 Sortear Fursona Completa</button>
+          <button class="profile-action-btn secondary furry-mgr-btn" onclick="openFurryManager()">⚙️ Gerenciar Categorias &amp; Itens</button>
+          <button class="profile-action-btn danger" onclick="furryClearWizard()">🗑️ Reiniciar Assistente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MEUS OCS ═══ -->
+    <section id="section-myocs" class="app-section">
+      <div class="section-header">
+        <h2 class="section-title">Meus OCs</h2>
+        <p class="section-desc">Seus personagens salvos. Carregue um para continuar editando.</p>
+      </div>
+      <div class="myocs-toolbar" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <button class="save-cur-btn" onclick="saveCurrentOC()">✦ Salvar OC Atual</button>
+        <button class="new-oc-btn" onclick="createNewOCFromTab()" style="background: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%); color: #fff; border: none; padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: 0.2s;">✨ Criar Novo OC</button>
+        <span class="oc-count-label" id="oc-count-label" style="margin-left: auto;">0 OCs salvos</span>
+      </div>
+      <div class="saved-ocs-grid" id="saved-ocs-grid"></div>
+      <div class="no-ocs-msg" id="no-ocs-msg" hidden>
+        <div class="no-ocs-icon">📭</div>
+        <p class="no-ocs-title">Nenhum OC salvo ainda</p>
+        <p class="no-ocs-sub">Crie um personagem, vá para o <strong>Perfil</strong> e clique em <strong>Salvar OC</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ═══ MANAGE ═══ -->
+    <section id="section-manage" class="app-section">
+      <div class="section-header">
+        <h2 class="section-title">Gerenciar Roletas</h2>
+        <p class="section-desc">Crie, edite e personalize suas categorias</p>
+      </div>
+      <!-- Furry Quick Banner in Manage Section -->
+      <div class="furry-manage-banner" style="background: linear-gradient(135deg, rgba(255,138,92,0.12) 0%, rgba(160,120,255,0.08) 100%); border: 1px solid rgba(255,138,92,0.3); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 16px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 28px;">🐾</span>
+          <div>
+            <div style="font-size: 14px; font-weight: 700; color: #ff8a5c;">Categorias &amp; Itens Furry / Antro</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Personalize a taxonomia de espécies, características físicas e estilos do criador de fursona.</div>
+          </div>
+        </div>
+        <button class="profile-action-btn secondary" onclick="openFurryManager()" style="height: auto; width: auto; padding: 8px 16px; font-size: 12px; border-color: #ff8a5c; color: #ff8a5c;">
+          ⚙️ Abrir Gerenciador Furry
+        </button>
+      </div>
+
+      <div class="manage-layout">
+        <div class="manage-sidebar">
+          <h3 class="sidebar-title">Categorias</h3>
+          <div class="category-list" id="manage-category-list"></div>
+          <button class="add-category-btn" onclick="openNewCategoryModal()">+ Nova Categoria</button>
+        </div>
+        <div class="manage-editor" id="manage-editor">
+          <div class="editor-placeholder">
+            <span class="placeholder-icon">👈</span>
+            <p>Selecione uma categoria para editar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Category (Roletas Gerais) -->
+  <div class="modal-overlay" id="modal-category" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Nova Categoria</h3>
+        <button class="modal-close" onclick="closeModal('modal-category')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="cat-name-input">Nome da Categoria</label>
+        <input type="text" id="cat-name-input" class="form-input" placeholder="Ex: Cor dos Olhos" maxlength="40" />
+        <div class="form-row">
+          <div class="form-col">
+            <label class="form-label" for="cat-icon-input">Ícone</label>
+            <input type="text" id="cat-icon-input" class="form-input form-input-small" placeholder="🎨" maxlength="4" />
+          </div>
+          <div class="form-col">
+            <label class="form-label" for="cat-group-input">Grupo</label>
+            <select id="cat-group-input" class="form-input form-select"></select>
+          </div>
+        </div>
+        <label class="form-label">Itens da Roleta</label>
+        <div class="items-editor" id="items-editor"></div>
+        <button class="add-item-btn" onclick="addItemRow()">+ Adicionar Item</button>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('modal-category')">Cancelar</button>
+        <button class="modal-btn primary" onclick="saveCategory()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Furry Manager (Gerenciador Completo Furry) -->
+  <div class="modal-overlay" id="modal-furry-manager" role="dialog" aria-modal="true" aria-labelledby="furry-mgr-title">
+    <div class="modal-box furry-mgr-box" style="max-width: 960px; max-height: 90vh;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 20px;">🐾</span>
+          <div>
+            <h3 class="modal-title" id="furry-mgr-title" style="margin: 0;">Gerenciador Furry / Antro</h3>
+            <p style="font-size: 11px; color: var(--text-secondary); margin: 2px 0 0 0;">Edite, adicione ou remova classes, espécies, características físicas e estilos</p>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModal('modal-furry-manager')">✕</button>
+      </div>
+      <div class="furry-mgr-nav">
+        <button type="button" class="furry-mgr-tab-btn active" id="furry-tab-tax" onclick="switchFurryMgrTab('taxonomy')">🧬 Taxonomia &amp; Espécies</button>
+        <button type="button" class="furry-mgr-tab-btn" id="furry-tab-traits" onclick="switchFurryMgrTab('traits')">🧶 Características Físicas</button>
+        <button type="button" class="furry-mgr-tab-btn" id="furry-tab-styles" onclick="switchFurryMgrTab('styles')">🎨 Estilos &amp; Paletas</button>
+        <button type="button" class="furry-mgr-tab-btn" id="furry-tab-reset" onclick="switchFurryMgrTab('reset')">🔄 Restaurar Padrões</button>
+      </div>
+      <div class="modal-body furry-mgr-body" id="furry-mgr-content" style="padding: 20px 24px; min-height: 420px;">
+        <!-- Conteúdo dinâmico das abas -->
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; align-items: center;">
+        <span style="font-size: 11px; color: var(--text-muted);">💾 Todas as alterações são salvas automaticamente no navegador.</span>
+        <button class="modal-btn primary" onclick="closeModal('modal-furry-manager')">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Prompt Genérico Furry (Adicionar/Editar Nós de Taxonomia / Estilos / Opções) -->
+  <div class="modal-overlay" id="modal-furry-prompt" role="dialog" aria-modal="true" aria-labelledby="furry-prompt-title" style="z-index: 250;">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="furry-prompt-title">Editar</h3>
+        <button class="modal-close" onclick="closeModal('modal-furry-prompt')">✕</button>
+      </div>
+      <div class="modal-body" id="furry-prompt-body">
+        <label class="form-label" id="furry-prompt-label" for="furry-prompt-input">Nome</label>
+        <input type="text" id="furry-prompt-input" class="form-input" maxlength="60" />
+        <div id="furry-prompt-extra" style="display: none; margin-top: 10px;">
+          <label class="form-label" for="furry-prompt-icon">Ícone / Emoji</label>
+          <input type="text" id="furry-prompt-icon" class="form-input form-input-small" placeholder="🐾" maxlength="4" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('modal-furry-prompt')">Cancelar</button>
+        <button class="modal-btn primary" id="furry-prompt-submit">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Furry Trait Category Editor (Adicionar / Editar Categoria de Características Físicas) -->
+  <div class="modal-overlay" id="modal-furry-trait-editor" role="dialog" aria-modal="true" aria-labelledby="furry-trait-editor-title" style="z-index: 250;">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="furry-trait-editor-title">Nova Categoria de Características</h3>
+        <button class="modal-close" onclick="closeModal('modal-furry-trait-editor')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-col" style="flex: 3;">
+            <label class="form-label" for="furry-trait-name-input">Nome da Categoria</label>
+            <input type="text" id="furry-trait-name-input" class="form-input" placeholder="Ex: Focinho / Nariz" maxlength="40" />
+          </div>
+          <div class="form-col" style="flex: 1;">
+            <label class="form-label" for="furry-trait-icon-input">Ícone</label>
+            <input type="text" id="furry-trait-icon-input" class="form-input form-input-small" placeholder="🐽" maxlength="4" />
+          </div>
+        </div>
+        <label class="form-label">Opções da Característica</label>
+        <div class="items-editor" id="furry-trait-options-editor" style="max-height: 220px;"></div>
+        <button type="button" class="add-item-btn" onclick="addFurryTraitOptionRow()">+ Adicionar Opção</button>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn secondary" onclick="closeModal('modal-furry-trait-editor')">Cancelar</button>
+        <button class="modal-btn primary" onclick="saveFurryTraitCategory()">Salvar Categoria</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Inspecionar Peça do Guarda-Roupa Ampliada com Detalhes Técnicos -->
+  <div class="modal-overlay" id="modal-wardrobe-inspector" role="dialog" aria-modal="true" aria-labelledby="wardrobe-inspector-title" style="z-index: 300;">
+    <div class="modal-box" style="max-width: 760px; padding: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border);">
+      <div class="modal-header" style="padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--bg-elevated); margin: 0;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span id="wardrobe-inspector-icon" style="font-size: 20px;">👗</span>
+          <h3 class="modal-title" id="wardrobe-inspector-title" style="margin: 0; font-size: 16px;">Detalhes da Peça</h3>
+        </div>
+        <button class="modal-close" onclick="closeModal('modal-wardrobe-inspector')">✕</button>
+      </div>
+      <div class="modal-body" id="wardrobe-inspector-body" style="padding: 24px; max-height: 80vh; overflow-y: auto;">
+        <!-- Preenchido dinamicamente por openWardrobeInspector(itemName) -->
+      </div>
+      <div class="modal-footer" style="padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg-elevated); margin: 0; display: flex; justify-content: flex-end;">
+        <button class="modal-btn primary" onclick="closeModal('modal-wardrobe-inspector')">Fechar Visualizador</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="wardrobe-db.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "osteichthyes",
+    "name": "Peixes Ósseos",
+    "scientificName": "Actinopterygii",
+    "icon": "🐠",
+    "color": "#00acc1",
+    "rank": "class",
+    "parent": null,
+    "rarity": "comum",
+    "traits": {
+      "locomotion": ["aquatico"],
+      "body-coverage": ["escamas"],
+      "ears": ["sem-orelhas"],
+      "ornamental-structures": ["barbatanas"],
+      "wings": ["sem-asas"],
+      "horns": ["sem-chifres"],
+      "tail": ["fina-e-flexivel"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "scombridae",
+    "name": "Escombrídeos (Atuns)",
+    "scientificName": "Scombridae",
+    "icon": "🐟",
+    "color": "#0277bd",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "morphology": ["athletic", "fit"],
+      "colors": ["marinho", "prateado"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "atum",
+    "name": "Atum",
+    "icon": "🐟",
+    "color": "#0277bd",
+    "rank": "group",
+    "parent": "scombridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "atum-rabilho",
+    "name": "Atum-Rabilho",
+    "scientificName": "Thunnus thynnus",
+    "icon": "🐟",
+    "color": "#0277bd",
+    "rank": "species",
+    "parent": "atum",
+    "rarity": "comum"
+  },
+  {
+    "id": "pomacentridae",
+    "name": "Peixes de Recife (Palhaço & Papagaio)",
+    "scientificName": "Pomacentridae / Labridae",
+    "icon": "🐠",
+    "color": "#ff7043",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "morphology": ["compacto", "toned"],
+      "colors": ["tropical", "laranja"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "peixe-recife",
+    "name": "Peixe-Palhaço & Papagaio",
+    "icon": "🐠",
+    "color": "#ff7043",
+    "rank": "group",
+    "parent": "pomacentridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "peixe-palhaco",
+    "name": "Peixe-Palhaço",
+    "scientificName": "Amphiprion ocellaris",
+    "icon": "🐠",
+    "color": "#ff7043",
+    "rank": "species",
+    "parent": "peixe-recife",
+    "rarity": "comum",
+    "traits": {
+      "color-patterns": ["listrado"],
+      "colors": ["laranja"]
+    }
+  },
+  {
+    "id": "peixe-papagaio-comum",
+    "name": "Peixe-Papagaio",
+    "scientificName": "Scarus vetula",
+    "icon": "🐠",
+    "color": "#26a69a",
+    "rank": "species",
+    "parent": "peixe-recife",
+    "rarity": "incomum",
+    "traits": {
+      "colors": ["tropical", "azul", "verde"]
+    }
+  },
+  {
+    "id": "syngnathidae",
+    "name": "Singnatídeos (Cavalos-Marinhos)",
+    "scientificName": "Syngnathidae",
+    "icon": "🐡",
+    "color": "#4dd0e1",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "morphology": ["skinny"],
+      "head-muzzle": ["focinho-longo"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "cavalo-marinho",
+    "name": "Cavalo-Marinho",
+    "icon": "🐡",
+    "color": "#4dd0e1",
+    "rank": "group",
+    "parent": "syngnathidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "cavalo-marinho-comum",
+    "name": "Cavalo-Marinho-Comum",
+    "scientificName": "Hippocampus hippocampus",
+    "icon": "🐡",
+    "color": "#4dd0e1",
+    "rank": "species",
+    "parent": "cavalo-marinho",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["dourado", "marinho"]
+    }
+  },
+  {
+    "id": "cyprinidae",
+    "name": "Ciprinídeos & Betas",
+    "scientificName": "Cyprinidae / Osphronemidae",
+    "icon": "🐟",
+    "color": "#e53935",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "habitats": ["agua-doce"]
+    }
+  },
+  {
+    "id": "carpa-betta",
+    "name": "Carpa Koi & Betta",
+    "icon": "🐟",
+    "color": "#e53935",
+    "rank": "group",
+    "parent": "cyprinidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "carpa-koi",
+    "name": "Carpa Koi",
+    "scientificName": "Cyprinus rubrofuscus",
+    "icon": "🐟",
+    "color": "#ff7043",
+    "rank": "species",
+    "parent": "carpa-betta",
+    "rarity": "incomum",
+    "traits": {
+      "color-patterns": ["manchado"],
+      "colors": ["vermelho", "laranja", "albino"]
+    }
+  },
+  {
+    "id": "peixe-betta",
+    "name": "Peixe Betta",
+    "scientificName": "Betta splendens",
+    "icon": "🐟",
+    "color": "#7b1fa2",
+    "rank": "species",
+    "parent": "carpa-betta",
+    "rarity": "incomum",
+    "traits": {
+      "colors": ["roxo", "azul", "vermelho"],
+      "color-patterns": ["gradiente"]
+    }
+  },
+  {
+    "id": "salmonidae",
+    "name": "Salmonídeos (Salmões & Trutas)",
+    "scientificName": "Salmonidae",
+    "icon": "🐟",
+    "color": "#ff8a65",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "morphology": ["athletic", "fit"],
+      "colors": ["prateado", "rosa"],
+      "habitats": ["agua-doce", "mar"]
+    }
+  },
+  {
+    "id": "salmao-grp",
+    "name": "Salmão",
+    "icon": "🐟",
+    "color": "#ff8a65",
+    "rank": "group",
+    "parent": "salmonidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "salmao",
+    "name": "Salmão-do-Atlântico",
+    "scientificName": "Salmo salar",
+    "icon": "🐟",
+    "color": "#ff8a65",
+    "rank": "species",
+    "parent": "salmao-grp",
+    "rarity": "comum"
+  },
+  {
+    "id": "xiphiidae",
+    "name": "Xifiídeos (Peixes-Espada & Marlins)",
+    "scientificName": "Xiphiidae / Istiophoridae",
+    "icon": "🐟",
+    "color": "#1976d2",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "morphology": ["athletic", "built"],
+      "head-muzzle": ["focinho-longo"],
+      "colors": ["marinho", "prateado"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "peixe-espada-grp",
+    "name": "Peixe-Espada",
+    "icon": "🐟",
+    "color": "#1976d2",
+    "rank": "group",
+    "parent": "xiphiidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "peixe-espada",
+    "name": "Peixe-Espada",
+    "scientificName": "Xiphias gladius",
+    "icon": "🐟",
+    "color": "#1976d2",
+    "rank": "species",
+    "parent": "peixe-espada-grp",
+    "rarity": "incomum"
+  },
+  {
+    "id": "scorpaenidae",
+    "name": "Escorpenídeos & Baiacus",
+    "scientificName": "Scorpaenidae / Tetraodontidae",
+    "icon": "🐡",
+    "color": "#ef5350",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "ornamental-structures": ["espinhos", "barbatanas"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "exoticos-mar",
+    "name": "Peixe-Leão & Baiacu",
+    "icon": "🐡",
+    "color": "#ef5350",
+    "rank": "group",
+    "parent": "scorpaenidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "peixe-leao",
+    "name": "Peixe-Leão",
+    "scientificName": "Pterois volitans",
+    "icon": "🐡",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "exoticos-mar",
+    "rarity": "incomum",
+    "traits": {
+      "color-patterns": ["listrado", "contrastante"],
+      "colors": ["vermelho", "laranja", "albino"]
+    }
+  },
+  {
+    "id": "baiacu",
+    "name": "Baiacu-de-Espinhos",
+    "scientificName": "Diodon holocanthus",
+    "icon": "🐡",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "exoticos-mar",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["compacto", "strong-fat"],
+      "colors": ["dourado", "marrom-terroso"]
+    }
+  },
+  {
+    "id": "lophiiformes",
+    "name": "Peixes Abissais",
+    "scientificName": "Lophiiformes",
+    "icon": "🐟",
+    "color": "#311b92",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "visual-effects": ["bioluminescencia"],
+      "colors": ["melanico", "roxo", "azul"],
+      "habitats": ["mar", "noturno"],
+      "styles": ["dark", "glow", "neon"]
+    }
+  },
+  {
+    "id": "abissal-grp",
+    "name": "Tamboril Abissal",
+    "icon": "🐟",
+    "color": "#311b92",
+    "rank": "group",
+    "parent": "lophiiformes",
+    "rarity": "raro"
+  },
+  {
+    "id": "tamboril-abissal",
+    "name": "Tamboril Abissal (Peixe-Pesca)",
+    "scientificName": "Melanocetus johnsonii",
+    "icon": "🐟",
+    "color": "#311b92",
+    "rank": "species",
+    "parent": "abissal-grp",
+    "rarity": "raro",
+    "traits": {
+      "ornamental-structures": ["antenas", "barbatanas"]
+    }
+  },
+  {
+    "id": "characiformes-gymnotiformes",
+    "name": "Peixes de Rio Tropicais",
+    "scientificName": "Serrasalmidae / Gymnotidae",
+    "icon": "🐟",
+    "color": "#d84315",
+    "rank": "family",
+    "parent": "osteichthyes",
+    "traits": {
+      "habitats": ["agua-doce", "floresta"]
+    }
+  },
+  {
+    "id": "rio-tropical-grp",
+    "name": "Piranha & Enguia-Elétrica",
+    "icon": "🐟",
+    "color": "#d84315",
+    "rank": "group",
+    "parent": "characiformes-gymnotiformes",
+    "rarity": "incomum"
+  },
+  {
+    "id": "piranha",
+    "name": "Piranha-Vermelha",
+    "scientificName": "Pygocentrus nattereri",
+    "icon": "🐟",
+    "color": "#c62828",
+    "rank": "species",
+    "parent": "rio-tropical-grp",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["compacto", "athletic"],
+      "colors": ["vermelho", "prateado"]
+    }
+  },
+  {
+    "id": "enguia-eletrica",
+    "name": "Enguia-Elétrica (Poraquê)",
+    "scientificName": "Electrophorus electricus",
+    "icon": "⚡",
+    "color": "#ffb300",
+    "rank": "species",
+    "parent": "rio-tropical-grp",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["skinny", "toned"],
+      "colors": ["melanico", "dourado"],
+      "styles": ["neon", "natural"]
+    }
+  }
+]

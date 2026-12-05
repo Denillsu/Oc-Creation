@@ -1,0 +1,318 @@
+[
+  {
+    "id": "chondrichthyes",
+    "name": "Tubarões & Raias",
+    "scientificName": "Chondrichthyes",
+    "icon": "🦈",
+    "color": "#0288d1",
+    "rank": "class",
+    "parent": null,
+    "rarity": "incomum",
+    "traits": {
+      "locomotion": ["aquatico", "bipede"],
+      "body-coverage": ["pele"],
+      "ears": ["sem-orelhas"],
+      "ornamental-structures": ["barbatanas"],
+      "eyes": ["verticais", "redondos"],
+      "tail": ["fina-e-flexivel"],
+      "colors": ["marinho", "prateado"],
+      "habitats": ["mar"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "lamnidae",
+    "name": "Lamnídeos (Tubarões)",
+    "scientificName": "Lamnidae",
+    "icon": "🦈",
+    "color": "#0288d1",
+    "rank": "family",
+    "parent": "chondrichthyes",
+    "traits": {
+      "morphology": ["athletic", "built"],
+      "head-muzzle": ["alongada"],
+      "color-patterns": ["contrastante"]
+    }
+  },
+  {
+    "id": "tubarao",
+    "name": "Tubarão",
+    "icon": "🦈",
+    "color": "#0288d1",
+    "rank": "group",
+    "parent": "lamnidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tubarao-branco",
+    "name": "Tubarão-Branco",
+    "scientificName": "Carcharodon carcharias",
+    "icon": "🦈",
+    "color": "#607d8b",
+    "rank": "species",
+    "parent": "tubarao",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tubarao-mako",
+    "name": "Tubarão-Mako",
+    "scientificName": "Isurus oxyrinchus",
+    "icon": "🦈",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "tubarao",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["fit", "athletic"],
+      "colors": ["azul", "marinho"]
+    }
+  },
+  {
+    "id": "sphyrnidae",
+    "name": "Esfirnídeos (Tubarões-Martelo)",
+    "scientificName": "Sphyrnidae",
+    "icon": "🦈",
+    "color": "#546e7a",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "tubarao-martelo-grp",
+    "name": "Tubarão-Martelo",
+    "icon": "🦈",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "sphyrnidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "tubarao-martelo",
+    "name": "Tubarão-Martelo",
+    "scientificName": "Sphyrna mokarran",
+    "icon": "🦈",
+    "color": "#546e7a",
+    "rank": "species",
+    "parent": "tubarao-martelo-grp",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["athletic", "fit"]
+    }
+  },
+  {
+    "id": "rhincodontidae",
+    "name": "Rincodontídeos (Tubarão-Baleia)",
+    "scientificName": "Rhincodontidae",
+    "icon": "🦈",
+    "color": "#00838f",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "tubarao-baleia-grp",
+    "name": "Tubarão-Baleia",
+    "icon": "🦈",
+    "color": "#00838f",
+    "rank": "group",
+    "parent": "rhincodontidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "tubarao-baleia",
+    "name": "Tubarão-Baleia",
+    "scientificName": "Rhincodon typus",
+    "icon": "🦈",
+    "color": "#00838f",
+    "rank": "species",
+    "parent": "tubarao-baleia-grp",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["colossal", "strong-fat"],
+      "color-patterns": ["manchado"],
+      "colors": ["marinho"]
+    }
+  },
+  {
+    "id": "mobulidae",
+    "name": "Mobulídeos (Raias & Mantas)",
+    "scientificName": "Mobulidae",
+    "icon": "🪸",
+    "color": "#283593",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "arraia",
+    "name": "Arraia",
+    "icon": "🪸",
+    "color": "#283593",
+    "rank": "group",
+    "parent": "mobulidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "arraia-manta",
+    "name": "Arraia-Manta Gigante",
+    "scientificName": "Mobula birostris",
+    "icon": "🪸",
+    "color": "#283593",
+    "rank": "species",
+    "parent": "arraia",
+    "rarity": "incomum",
+    "traits": {
+      "wings": ["membranosas"],
+      "color-patterns": ["contrastante"],
+      "colors": ["marinho", "melanico"]
+    }
+  },
+  {
+    "id": "raia-pintada",
+    "name": "Raia-Pintada (Chita)",
+    "scientificName": "Aetobatus narinari",
+    "icon": "🪸",
+    "color": "#1e88e5",
+    "rank": "species",
+    "parent": "arraia",
+    "rarity": "incomum",
+    "traits": {
+      "wings": ["membranosas"],
+      "color-patterns": ["manchado"],
+      "colors": ["marinho", "albino"]
+    }
+  },
+  {
+    "id": "carcharhinidae",
+    "name": "Carcarinídeos (Tubarão-Tigre & Cabeça-Chata)",
+    "scientificName": "Carcharhinidae",
+    "icon": "🦈",
+    "color": "#455a64",
+    "rank": "family",
+    "parent": "chondrichthyes",
+    "traits": {
+      "morphology": ["athletic", "built"],
+      "color-patterns": ["listrado"]
+    }
+  },
+  {
+    "id": "tubarao-tigre-grp",
+    "name": "Tubarão-Tigre",
+    "icon": "🦈",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "carcharhinidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tubarao-tigre",
+    "name": "Tubarão-Tigre",
+    "scientificName": "Galeocerdo cuvier",
+    "icon": "🦈",
+    "color": "#455a64",
+    "rank": "species",
+    "parent": "tubarao-tigre-grp",
+    "rarity": "incomum",
+    "traits": {
+      "color-patterns": ["listrado"],
+      "colors": ["prateado", "marinho"]
+    }
+  },
+  {
+    "id": "alopiidae",
+    "name": "Alopiídeos (Tubarões-Raposa)",
+    "scientificName": "Alopiidae",
+    "icon": "🦈",
+    "color": "#0277bd",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "tubarao-raposa-grp",
+    "name": "Tubarão-Raposa",
+    "icon": "🦈",
+    "color": "#0277bd",
+    "rank": "group",
+    "parent": "alopiidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "tubarao-raposa",
+    "name": "Tubarão-Raposa",
+    "scientificName": "Alopias vulpinus",
+    "icon": "🦈",
+    "color": "#0277bd",
+    "rank": "species",
+    "parent": "tubarao-raposa-grp",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["fit", "toned"],
+      "tail": ["longa-e-peluda", "fina-e-flexivel"],
+      "colors": ["azul", "prateado"]
+    }
+  },
+  {
+    "id": "mitsukurinidae",
+    "name": "Mitsukurinídeos (Tubarão-Duende)",
+    "scientificName": "Mitsukurinidae",
+    "icon": "🦈",
+    "color": "#ec407a",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "tubarao-duende-grp",
+    "name": "Tubarão-Duende",
+    "icon": "🦈",
+    "color": "#ec407a",
+    "rank": "group",
+    "parent": "mitsukurinidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "tubarao-duende",
+    "name": "Tubarão-Duende",
+    "scientificName": "Mitsukurina owstoni",
+    "icon": "🦈",
+    "color": "#ec407a",
+    "rank": "species",
+    "parent": "tubarao-duende-grp",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["skinny", "toned"],
+      "head-muzzle": ["focinho-longo"],
+      "colors": ["rosa", "pastel"],
+      "habitats": ["mar", "noturno"]
+    }
+  },
+  {
+    "id": "pristidae",
+    "name": "Pristídeos (Peixe-Serra)",
+    "scientificName": "Pristidae",
+    "icon": "🦈",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "chondrichthyes"
+  },
+  {
+    "id": "peixe-serra-grp",
+    "name": "Peixe-Serra",
+    "icon": "🦈",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "pristidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "peixe-serra",
+    "name": "Peixe-Serra",
+    "scientificName": "Pristis pristis",
+    "icon": "🦈",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "peixe-serra-grp",
+    "rarity": "raro",
+    "traits": {
+      "head-muzzle": ["focinho-longo"],
+      "ornamental-structures": ["espinhos", "barbatanas"],
+      "colors": ["marrom-terroso", "prateado"]
+    }
+  }
+]

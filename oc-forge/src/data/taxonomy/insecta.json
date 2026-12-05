@@ -1,0 +1,628 @@
+[
+  {
+    "id": "insecta",
+    "name": "Insetos",
+    "scientificName": "Insecta",
+    "icon": "🦋",
+    "color": "#ffd700",
+    "rank": "class",
+    "parent": null,
+    "rarity": "incomum",
+    "traits": {
+      "body-coverage": ["quitina"],
+      "ears": ["sem-orelhas"],
+      "head-muzzle": ["sem-focinho"],
+      "eyes": ["compostos"],
+      "ornamental-structures": ["antenas"],
+      "wings": ["membranosas"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "hymenoptera",
+    "name": "Himenópteros (Abelhas, Vespas & Formigas)",
+    "scientificName": "Hymenoptera",
+    "icon": "🐝",
+    "color": "#fdd835",
+    "rank": "order",
+    "parent": "insecta"
+  },
+  {
+    "id": "apidae",
+    "name": "Apídeos (Abelhas & Mamangavas)",
+    "scientificName": "Apidae",
+    "icon": "🐝",
+    "color": "#fdd835",
+    "rank": "family",
+    "parent": "hymenoptera",
+    "traits": { "color-patterns": ["listrado"], "colors": ["dourado", "melanico"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "abelha",
+    "name": "Abelha",
+    "icon": "🐝",
+    "color": "#fdd835",
+    "rank": "group",
+    "parent": "apidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "abelha-europeia",
+    "name": "Abelha-Europeia",
+    "scientificName": "Apis mellifera",
+    "icon": "🐝",
+    "color": "#fdd835",
+    "rank": "species",
+    "parent": "abelha",
+    "rarity": "comum",
+    "traits": { "morphology": ["fit", "toned"] }
+  },
+  {
+    "id": "mamangava",
+    "name": "Mamangava",
+    "scientificName": "Bombus terrestris",
+    "icon": "🐝",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "abelha",
+    "rarity": "incomum",
+    "traits": { "morphology": ["compacto", "strong-fat"], "body-coverage": ["pelagem-curta"] }
+  },
+  {
+    "id": "vespidae",
+    "name": "Vespídeos (Vespas & Marimbondos)",
+    "scientificName": "Vespidae",
+    "icon": "🐝",
+    "color": "#ff8f00",
+    "rank": "family",
+    "parent": "hymenoptera",
+    "traits": { "morphology": ["skinny", "toned"], "color-patterns": ["listrado"], "colors": ["dourado", "laranja"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "vespa",
+    "name": "Vespa",
+    "icon": "🐝",
+    "color": "#ff8f00",
+    "rank": "group",
+    "parent": "vespidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "vespa-comum",
+    "name": "Vespa-Comum",
+    "scientificName": "Vespula vulgaris",
+    "icon": "🐝",
+    "color": "#ff8f00",
+    "rank": "species",
+    "parent": "vespa",
+    "rarity": "comum"
+  },
+  {
+    "id": "vespa-mandarina",
+    "name": "Vespa-Gigante-Asiática",
+    "scientificName": "Vespa mandarinia",
+    "icon": "🐝",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "vespa",
+    "rarity": "raro",
+    "traits": { "morphology": ["athletic", "built"], "colors": ["laranja", "vulcanico"] }
+  },
+  {
+    "id": "formicidae",
+    "name": "Formicídeos (Formigas)",
+    "scientificName": "Formicidae",
+    "icon": "🐜",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "hymenoptera",
+    "traits": { "wings": ["sem-asas"], "morphology": ["fit", "athletic"], "colors": ["marrom-terroso", "vermelho"], "habitats": ["floresta", "deserto"] }
+  },
+  {
+    "id": "formiga",
+    "name": "Formiga",
+    "icon": "🐜",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "formicidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "formiga-cortadeira",
+    "name": "Formiga-Cortadeira (Saúva)",
+    "scientificName": "Atta sexdens",
+    "icon": "🐜",
+    "color": "#a1887f",
+    "rank": "species",
+    "parent": "formiga",
+    "rarity": "comum"
+  },
+  {
+    "id": "formiga-bala",
+    "name": "Formiga-Tucandeira (Bala)",
+    "scientificName": "Paraponera clavata",
+    "icon": "🐜",
+    "color": "#4e342e",
+    "rank": "species",
+    "parent": "formiga",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "athletic"], "colors": ["melanico", "vermelho"] }
+  },
+  {
+    "id": "lepidoptera",
+    "name": "Lepidópteros (Borboletas & Mariposas)",
+    "scientificName": "Lepidoptera",
+    "icon": "🦋",
+    "color": "#e91e63",
+    "rank": "order",
+    "parent": "insecta",
+    "traits": { "wings": ["plumadas", "membranosas"], "morphology": ["skinny", "toned"] }
+  },
+  {
+    "id": "nymphalidae",
+    "name": "Ninfalídeos & Papilionídeos (Borboletas)",
+    "scientificName": "Nymphalidae / Papilionidae",
+    "icon": "🦋",
+    "color": "#e91e63",
+    "rank": "family",
+    "parent": "lepidoptera"
+  },
+  {
+    "id": "borboleta",
+    "name": "Borboleta",
+    "icon": "🦋",
+    "color": "#e91e63",
+    "rank": "group",
+    "parent": "nymphalidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "borboleta-monarca",
+    "name": "Borboleta-Monarca",
+    "scientificName": "Danaus plexippus",
+    "icon": "🦋",
+    "color": "#fb8c00",
+    "rank": "species",
+    "parent": "borboleta",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["manchado", "gradiente"], "colors": ["laranja"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "borboleta-morpho",
+    "name": "Borboleta-Morpho-Azul",
+    "scientificName": "Morpho menelaus",
+    "icon": "🦋",
+    "color": "#1e88e5",
+    "rank": "species",
+    "parent": "borboleta",
+    "rarity": "incomum",
+    "traits": { "colors": ["azul"], "styles": ["metallic", "glow"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "borboleta-asa-vidro",
+    "name": "Borboleta-Asa-de-Vidro",
+    "scientificName": "Greta oto",
+    "icon": "🦋",
+    "color": "#b2dfdb",
+    "rank": "species",
+    "parent": "borboleta",
+    "rarity": "raro",
+    "traits": { "colors": ["pastel", "artico"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "saturniidae",
+    "name": "Saturnídeos & Erebídeos (Mariposas)",
+    "scientificName": "Saturniidae / Erebidae",
+    "icon": "🦋",
+    "color": "#80cbc4",
+    "rank": "family",
+    "parent": "lepidoptera",
+    "traits": { "habitats": ["noturno", "floresta"] }
+  },
+  {
+    "id": "mariposa",
+    "name": "Mariposa",
+    "icon": "🦋",
+    "color": "#80cbc4",
+    "rank": "group",
+    "parent": "saturniidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "mariposa-luna",
+    "name": "Mariposa-Luna",
+    "scientificName": "Actias luna",
+    "icon": "🦋",
+    "color": "#a5d6a7",
+    "rank": "species",
+    "parent": "mariposa",
+    "rarity": "raro",
+    "traits": { "colors": ["verde", "pastel"], "visual-effects": ["bioluminescencia"], "styles": ["pastel", "glow"] }
+  },
+  {
+    "id": "mariposa-atlas",
+    "name": "Mariposa-Atlas",
+    "scientificName": "Attacus atlas",
+    "icon": "🦋",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "mariposa",
+    "rarity": "raro",
+    "traits": { "colors": ["laranja", "marrom-terroso"] }
+  },
+  {
+    "id": "mariposa-poodle",
+    "name": "Mariposa-Poodle-Venezuelana",
+    "icon": "🦋",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "mariposa",
+    "rarity": "raro",
+    "traits": { "body-coverage": ["pelagem-longa"], "colors": ["albino", "pastel"], "morphology": ["compacto"] }
+  },
+  {
+    "id": "mariposa-beija-flor",
+    "name": "Mariposa-Beija-Flor",
+    "scientificName": "Macroglossum stellatarum",
+    "icon": "🦋",
+    "color": "#bcaaa4",
+    "rank": "species",
+    "parent": "mariposa",
+    "rarity": "incomum",
+    "traits": { "colors": ["marrom-terroso", "laranja"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "coleoptera",
+    "name": "Coleópteros (Besouros, Joaninhas & Vaga-lumes)",
+    "scientificName": "Coleoptera",
+    "icon": "🪲",
+    "color": "#795548",
+    "rank": "order",
+    "parent": "insecta"
+  },
+  {
+    "id": "coccinellidae",
+    "name": "Coccinelídeos (Joaninhas)",
+    "scientificName": "Coccinellidae",
+    "icon": "🐞",
+    "color": "#e53935",
+    "rank": "family",
+    "parent": "coleoptera"
+  },
+  {
+    "id": "joaninha",
+    "name": "Joaninha",
+    "icon": "🐞",
+    "color": "#e53935",
+    "rank": "group",
+    "parent": "coccinellidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "joaninha-sete-pintas",
+    "name": "Joaninha-de-Sete-Pintas",
+    "scientificName": "Coccinella septempunctata",
+    "icon": "🐞",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "joaninha",
+    "rarity": "comum",
+    "traits": { "morphology": ["compacto"], "color-patterns": ["manchado"], "colors": ["vermelho", "melanico"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "scarabaeidae",
+    "name": "Escarabeídeos & Lucanídeos (Besouros)",
+    "scientificName": "Scarabaeidae / Lucanidae",
+    "icon": "🪲",
+    "color": "#455a64",
+    "rank": "family",
+    "parent": "coleoptera"
+  },
+  {
+    "id": "besouro",
+    "name": "Besouro",
+    "icon": "🪲",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "scarabaeidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "besouro-rinoceronte",
+    "name": "Besouro-Rinoceronte",
+    "scientificName": "Oryctes nasicornis",
+    "icon": "🪲",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "besouro",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "athletic"], "horns": ["curvos"], "colors": ["marrom-terroso", "melanico"], "styles": ["metallic"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "besouro-hercules",
+    "name": "Besouro-Hércules",
+    "scientificName": "Dynastes hercules",
+    "icon": "🪲",
+    "color": "#9e9d24",
+    "rank": "species",
+    "parent": "besouro",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "hipertrofia-extrema"], "horns": ["curvos"], "colors": ["dourado", "melanico"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "besouro-cervo",
+    "name": "Besouro-Cervo (Lucano)",
+    "scientificName": "Lucanus cervus",
+    "icon": "🪲",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "besouro",
+    "rarity": "raro",
+    "traits": { "horns": ["ramificados"], "colors": ["marrom-terroso", "vermelho"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "escaravelho-dourado",
+    "name": "Escaravelho-Dourado",
+    "scientificName": "Chrysina resplendens",
+    "icon": "🪲",
+    "color": "#ffd700",
+    "rank": "species",
+    "parent": "besouro",
+    "rarity": "raro",
+    "traits": { "colors": ["dourado"], "styles": ["metallic"], "habitats": ["deserto", "floresta"] }
+  },
+  {
+    "id": "lampyridae",
+    "name": "Lampirídeos (Vaga-lumes)",
+    "scientificName": "Lampyridae",
+    "icon": "✨",
+    "color": "#cddc39",
+    "rank": "family",
+    "parent": "coleoptera"
+  },
+  {
+    "id": "vagalume-grp",
+    "name": "Vaga-lume",
+    "icon": "✨",
+    "color": "#cddc39",
+    "rank": "group",
+    "parent": "lampyridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "vagalume",
+    "name": "Vaga-lume",
+    "scientificName": "Photinus pyralis",
+    "icon": "✨",
+    "color": "#cddc39",
+    "rank": "species",
+    "parent": "vagalume-grp",
+    "rarity": "incomum",
+    "traits": { "visual-effects": ["bioluminescencia"], "colors": ["verde", "dourado"], "styles": ["glow"], "habitats": ["noturno", "floresta"] }
+  },
+  {
+    "id": "mantodea",
+    "name": "Mantódeos (Louva-a-deus)",
+    "scientificName": "Mantodea",
+    "icon": "🦗",
+    "color": "#66bb6a",
+    "rank": "order",
+    "parent": "insecta"
+  },
+  {
+    "id": "mantidae",
+    "name": "Mantídeos",
+    "scientificName": "Mantidae",
+    "icon": "🦗",
+    "color": "#66bb6a",
+    "rank": "family",
+    "parent": "mantodea"
+  },
+  {
+    "id": "louva-a-deus",
+    "name": "Louva-a-deus",
+    "icon": "🦗",
+    "color": "#66bb6a",
+    "rank": "group",
+    "parent": "mantidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "louva-a-deus-orquidea",
+    "name": "Louva-a-deus-Orquídea",
+    "scientificName": "Hymenopus coronatus",
+    "icon": "🦗",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "louva-a-deus",
+    "rarity": "raro",
+    "traits": { "morphology": ["skinny", "toned"], "colors": ["rosa", "pastel"], "visual-effects": ["camuflagem"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "louva-a-deus-fantasma",
+    "name": "Louva-a-deus-Fantasma",
+    "scientificName": "Phyllocrania paradoxa",
+    "icon": "🦗",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "louva-a-deus",
+    "rarity": "raro",
+    "traits": { "colors": ["marrom-terroso", "noturno"], "visual-effects": ["camuflagem"], "styles": ["dark"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "odonata",
+    "name": "Odonatos (Libélulas & Donzelinhas)",
+    "scientificName": "Odonata",
+    "icon": "🪰",
+    "color": "#00acc1",
+    "rank": "order",
+    "parent": "insecta",
+    "traits": { "wings": ["membranosas"], "morphology": ["skinny", "toned"], "habitats": ["agua-doce", "floresta"] }
+  },
+  {
+    "id": "aeshnidae",
+    "name": "Libélulas & Donzelinhas",
+    "scientificName": "Aeshnidae / Calopterygidae",
+    "icon": "🪰",
+    "color": "#00acc1",
+    "rank": "family",
+    "parent": "odonata"
+  },
+  {
+    "id": "libelula-grp",
+    "name": "Libélula",
+    "icon": "🪰",
+    "color": "#00acc1",
+    "rank": "group",
+    "parent": "aeshnidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "libelula-imperador",
+    "name": "Libélula-Imperador",
+    "scientificName": "Anax imperator",
+    "icon": "🪰",
+    "color": "#00acc1",
+    "rank": "species",
+    "parent": "libelula-grp",
+    "rarity": "comum",
+    "traits": { "colors": ["azul", "verde"], "styles": ["metallic"] }
+  },
+  {
+    "id": "donzelinha-metalica",
+    "name": "Donzelinha-Metálica",
+    "scientificName": "Calopteryx splendens",
+    "icon": "🪰",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "libelula-grp",
+    "rarity": "incomum",
+    "traits": { "colors": ["azul", "roxo"], "styles": ["metallic", "glow"] }
+  },
+  {
+    "id": "orthoptera",
+    "name": "Ortópteros (Grilos, Gafanhotos & Esperanças)",
+    "scientificName": "Orthoptera",
+    "icon": "🦗",
+    "color": "#7cb342",
+    "rank": "order",
+    "parent": "insecta"
+  },
+  {
+    "id": "gryllidae",
+    "name": "Grilos, Gafanhotos & Esperanças",
+    "scientificName": "Gryllidae / Acrididae / Tettigoniidae",
+    "icon": "🦗",
+    "color": "#7cb342",
+    "rank": "family",
+    "parent": "orthoptera"
+  },
+  {
+    "id": "grilo-gafanhoto",
+    "name": "Grilo & Gafanhoto",
+    "icon": "🦗",
+    "color": "#7cb342",
+    "rank": "group",
+    "parent": "gryllidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "grilo-campo",
+    "name": "Grilo-do-Campo",
+    "scientificName": "Gryllus campestris",
+    "icon": "🦗",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "grilo-gafanhoto",
+    "rarity": "comum",
+    "traits": { "colors": ["marrom-terroso", "melanico"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "esperanca-folha",
+    "name": "Esperança-Folha",
+    "scientificName": "Pterophylla camellifolia",
+    "icon": "🦗",
+    "color": "#66bb6a",
+    "rank": "species",
+    "parent": "grilo-gafanhoto",
+    "rarity": "incomum",
+    "traits": { "colors": ["verde"], "visual-effects": ["camuflagem"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "hemiptera-phasmatodea",
+    "name": "Cigarras & Bichos-Pau",
+    "icon": "🪲",
+    "color": "#8bc34a",
+    "rank": "order",
+    "parent": "insecta"
+  },
+  {
+    "id": "cicadidae",
+    "name": "Cicadídeos (Cigarras)",
+    "scientificName": "Cicadidae",
+    "icon": "🪲",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "hemiptera-phasmatodea"
+  },
+  {
+    "id": "cigarra-grp",
+    "name": "Cigarra",
+    "icon": "🪲",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "cicadidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "cigarra-periodica",
+    "name": "Cigarra-Periódica",
+    "scientificName": "Magicicada septendecim",
+    "icon": "🪲",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "cigarra-grp",
+    "rarity": "incomum",
+    "traits": { "eye-color": ["vermelho"], "colors": ["melanico", "laranja"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "phasmatidae",
+    "name": "Fasmatídeos (Bichos-Pau & Insetos-Folha)",
+    "scientificName": "Phasmatidae",
+    "icon": "🌿",
+    "color": "#689f38",
+    "rank": "family",
+    "parent": "hemiptera-phasmatodea"
+  },
+  {
+    "id": "bicho-pau-grp",
+    "name": "Bicho-Pau & Inseto-Folha",
+    "icon": "🌿",
+    "color": "#689f38",
+    "rank": "group",
+    "parent": "phasmatidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "bicho-pau",
+    "name": "Bicho-Pau",
+    "scientificName": "Carausius morosus",
+    "icon": "🌿",
+    "color": "#795548",
+    "rank": "species",
+    "parent": "bicho-pau-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny"], "height": ["alto"], "visual-effects": ["camuflagem"], "colors": ["marrom-terroso", "verde"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "inseto-folha",
+    "name": "Inseto-Folha",
+    "scientificName": "Phyllium giganteum",
+    "icon": "🌿",
+    "color": "#4caf50",
+    "rank": "species",
+    "parent": "bicho-pau-grp",
+    "rarity": "raro",
+    "traits": { "visual-effects": ["camuflagem"], "colors": ["verde"], "habitats": ["floresta"] }
+  }
+]

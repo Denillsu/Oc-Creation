@@ -1,0 +1,229 @@
+[
+  {
+    "id": "cephalopoda",
+    "name": "Cefalópodes",
+    "scientificName": "Cephalopoda",
+    "icon": "🐙",
+    "color": "#ab47bc",
+    "rank": "class",
+    "parent": null,
+    "rarity": "raro",
+    "traits": {
+      "locomotion": ["aquatico", "bipede"],
+      "body-coverage": ["pele"],
+      "ears": ["sem-orelhas"],
+      "head-muzzle": ["sem-focinho"],
+      "eyes": ["horizontais"],
+      "ornamental-structures": ["tentaculos"],
+      "tail": ["sem-cauda"],
+      "visual-effects": ["camuflagem"],
+      "colors": ["roxo", "marinho"],
+      "habitats": ["mar", "noturno"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "octopodidae",
+    "name": "Octopodídeos (Polvos)",
+    "scientificName": "Octopodidae",
+    "icon": "🐙",
+    "color": "#e91e63",
+    "rank": "family",
+    "parent": "cephalopoda"
+  },
+  {
+    "id": "polvo",
+    "name": "Polvo",
+    "icon": "🐙",
+    "color": "#e91e63",
+    "rank": "group",
+    "parent": "octopodidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "polvo-comum",
+    "name": "Polvo-Comum",
+    "scientificName": "Octopus vulgaris",
+    "icon": "🐙",
+    "color": "#e91e63",
+    "rank": "species",
+    "parent": "polvo",
+    "rarity": "incomum",
+    "traits": {
+      "colors": ["rosa", "vermelho"]
+    }
+  },
+  {
+    "id": "polvo-aneis-azuis",
+    "name": "Polvo-de-Anéis-Azuis",
+    "scientificName": "Hapalochlaena lunulata",
+    "icon": "🐙",
+    "color": "#00e5ff",
+    "rank": "species",
+    "parent": "polvo",
+    "rarity": "raro",
+    "traits": {
+      "color-patterns": ["manchado"],
+      "visual-effects": ["bioluminescencia"],
+      "colors": ["azul", "dourado"],
+      "styles": ["neon", "glow"]
+    }
+  },
+  {
+    "id": "polvo-mimico",
+    "name": "Polvo-Mímico",
+    "scientificName": "Thaumoctopus mimicus",
+    "icon": "🐙",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "polvo",
+    "rarity": "raro",
+    "traits": {
+      "color-patterns": ["listrado", "contrastante"],
+      "visual-effects": ["camuflagem"],
+      "colors": ["marrom-terroso", "albino"]
+    }
+  },
+  {
+    "id": "polvo-dumbo",
+    "name": "Polvo-Dumbo",
+    "scientificName": "Grimpoteuthis",
+    "icon": "🐙",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "polvo",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["compacto"],
+      "height": ["baixo", "muito-baixo"],
+      "ornamental-structures": ["barbatanas", "tentaculos"],
+      "colors": ["rosa", "pastel", "laranja"],
+      "styles": ["pastel", "natural"]
+    }
+  },
+  {
+    "id": "loliginidae",
+    "name": "Lulas (Loliginidae / Architeuthidae)",
+    "scientificName": "Teuthida",
+    "icon": "🦑",
+    "color": "#7b1fa2",
+    "rank": "family",
+    "parent": "cephalopoda"
+  },
+  {
+    "id": "lula",
+    "name": "Lula",
+    "icon": "🦑",
+    "color": "#7b1fa2",
+    "rank": "group",
+    "parent": "loliginidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "lula-comum",
+    "name": "Lula-Comum",
+    "scientificName": "Loligo vulgaris",
+    "icon": "🦑",
+    "color": "#9c27b0",
+    "rank": "species",
+    "parent": "lula",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["skinny", "toned"]
+    }
+  },
+  {
+    "id": "lula-gigante",
+    "name": "Lula-Gigante",
+    "scientificName": "Architeuthis dux",
+    "icon": "🦑",
+    "color": "#4a148c",
+    "rank": "species",
+    "parent": "lula",
+    "rarity": "raro",
+    "traits": {
+      "height": ["muito-alto"],
+      "morphology": ["athletic", "colossal"],
+      "visual-effects": ["bioluminescencia"],
+      "colors": ["vermelho", "roxo"]
+    }
+  },
+  {
+    "id": "lula-vampiro",
+    "name": "Lula-Vampiro-do-Inferno",
+    "scientificName": "Vampyroteuthis infernalis",
+    "icon": "🦑",
+    "color": "#880e4f",
+    "rank": "species",
+    "parent": "lula",
+    "rarity": "raro",
+    "traits": {
+      "wings": ["membranosas"],
+      "visual-effects": ["bioluminescencia"],
+      "colors": ["vermelho", "melanico"],
+      "styles": ["dark", "glow"]
+    }
+  },
+  {
+    "id": "lula-vagalume",
+    "name": "Lula-Vagalume",
+    "scientificName": "Watasenia scintillans",
+    "icon": "🦑",
+    "color": "#00e5ff",
+    "rank": "species",
+    "parent": "lula",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["skinny", "compacto"],
+      "height": ["muito-baixo"],
+      "visual-effects": ["bioluminescencia"],
+      "colors": ["azul", "marinho"],
+      "styles": ["neon", "glow"]
+    }
+  },
+  {
+    "id": "sepiidae",
+    "name": "Sépias & Náutilos",
+    "scientificName": "Sepiida / Nautilida",
+    "icon": "🐚",
+    "color": "#26a69a",
+    "rank": "family",
+    "parent": "cephalopoda"
+  },
+  {
+    "id": "sepia-nautilo",
+    "name": "Sépia & Náutilo",
+    "icon": "🐚",
+    "color": "#26a69a",
+    "rank": "group",
+    "parent": "sepiidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "sepia-comum",
+    "name": "Sépia-Comum",
+    "scientificName": "Sepia officinalis",
+    "icon": "🐚",
+    "color": "#26a69a",
+    "rank": "species",
+    "parent": "sepia-nautilo",
+    "rarity": "raro",
+    "traits": {
+      "color-patterns": ["listrado", "gradiente"],
+      "visual-effects": ["camuflagem"]
+    }
+  },
+  {
+    "id": "nautilo",
+    "name": "Náutilo",
+    "scientificName": "Nautilus pompilius",
+    "icon": "🐚",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "sepia-nautilo",
+    "rarity": "raro",
+    "traits": {
+      "colors": ["laranja", "albino"]
+    }
+  }
+]

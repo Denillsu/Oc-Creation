@@ -1,0 +1,3100 @@
+[
+  {
+    "id": "mammalia",
+    "name": "Mamíferos",
+    "scientificName": "Mammalia",
+    "icon": "🐾",
+    "color": "#ff8a5c",
+    "rank": "class",
+    "parent": null,
+    "rarity": "comum",
+    "traits": {
+      "body-coverage": ["pelagem-curta", "pelagem-longa"],
+      "ears": ["pontudas", "arredondadas", "caidas"],
+      "wings": ["sem-asas"],
+      "horns": ["sem-chifres"],
+      "ornamental-structures": ["sem-estruturas"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "carnivora",
+    "name": "Carnívoros",
+    "scientificName": "Carnivora",
+    "icon": "🦴",
+    "color": "#ff7043",
+    "rank": "order",
+    "parent": "mammalia",
+    "traits": {
+      "locomotion": ["digitigrado"],
+      "head-muzzle": ["focinho-longo", "focinho-curto"],
+      "tail": ["longa-e-peluda"]
+    }
+  },
+  {
+    "id": "canidae",
+    "name": "Canídeos",
+    "scientificName": "Canidae",
+    "icon": "🐺",
+    "color": "#546e7a",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["digitigrado"],
+      "head-muzzle": ["focinho-longo"],
+      "ears": ["pontudas"],
+      "tail": ["longa-e-peluda"],
+      "morphology": ["fit", "athletic"],
+      "colors": ["prateado", "marrom-terroso", "laranja"],
+      "habitats": ["floresta", "montanha"]
+    }
+  },
+  {
+    "id": "lobo",
+    "name": "Lobo & Canídeos Selvagens",
+    "icon": "🐺",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "canidae",
+    "rarity": "comum",
+    "traits": {
+      "eyes": ["verticais", "redondos"],
+      "eye-color": ["amarelo", "azul"],
+      "morphology": ["athletic", "fit"],
+      "habitats": ["floresta", "montanha", "artico"]
+    }
+  },
+  {
+    "id": "lobo-cinzento",
+    "name": "Lobo Cinzento",
+    "scientificName": "Canis lupus",
+    "icon": "🐺",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "comum",
+    "traits": {
+      "body-coverage": ["pelagem-longa", "pelagem-curta"],
+      "color-patterns": ["contrastante", "gradiente"],
+      "colors": ["prateado", "melanico"],
+      "habitats": ["floresta", "montanha", "artico"]
+    }
+  },
+  {
+    "id": "lobo-artico",
+    "name": "Lobo do Ártico",
+    "scientificName": "Canis lupus arctos",
+    "icon": "🐺",
+    "color": "#eceff1",
+    "rank": "variant",
+    "parent": "lobo-cinzento",
+    "variantType": "subspecies",
+    "rarity": "raro",
+    "traits": {
+      "body-coverage": ["pelagem-longa"],
+      "color-patterns": ["uniforme"],
+      "colors": ["albino", "artico"],
+      "eye-color": ["azul", "amarelo"],
+      "habitats": ["artico"]
+    }
+  },
+  {
+    "id": "lobo-vermelho",
+    "name": "Lobo Vermelho",
+    "scientificName": "Canis rufus",
+    "icon": "🐺",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "incomum",
+    "traits": { "colors": ["laranja", "vermelho"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "lobo-guara",
+    "name": "Lobo-Guará",
+    "scientificName": "Chrysocyon brachyurus",
+    "icon": "🦊",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "incomum",
+    "traits": {
+      "proportions": ["pernas-longas"],
+      "morphology": ["skinny", "toned"],
+      "height": ["alto"],
+      "colors": ["laranja", "vermelho"],
+      "habitats": ["savana"]
+    }
+  },
+  {
+    "id": "coiote",
+    "name": "Coiote",
+    "scientificName": "Canis latrans",
+    "icon": "🐺",
+    "color": "#a1887f",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "comum",
+    "traits": { "morphology": ["toned", "skinny"], "colors": ["marrom-terroso"], "habitats": ["deserto", "floresta", "urbano"] }
+  },
+  {
+    "id": "mabeco",
+    "name": "Mabeco (Cão-Selvagem-Africano)",
+    "scientificName": "Lycaon pictus",
+    "icon": "🐺",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "raro",
+    "traits": {
+      "ears": ["arredondadas"],
+      "color-patterns": ["manchado"],
+      "colors": ["dourado", "marrom-terroso", "melanico"],
+      "habitats": ["savana"]
+    }
+  },
+  {
+    "id": "chacal-dourado",
+    "name": "Chacal-Dourado",
+    "scientificName": "Canis aureus",
+    "icon": "🐺",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "lobo",
+    "rarity": "incomum",
+    "traits": { "colors": ["dourado"], "habitats": ["savana", "deserto"] }
+  },
+  {
+    "id": "raposa",
+    "name": "Raposa & Tanuki",
+    "icon": "🦊",
+    "color": "#e65100",
+    "rank": "group",
+    "parent": "canidae",
+    "rarity": "comum",
+    "traits": {
+      "morphology": ["toned", "skinny"],
+      "height": ["baixo", "medio"],
+      "eyes": ["verticais"],
+      "color-patterns": ["contrastante"],
+      "colors": ["laranja"]
+    }
+  },
+  {
+    "id": "raposa-vermelha",
+    "name": "Raposa Vermelha",
+    "scientificName": "Vulpes vulpes",
+    "icon": "🦊",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "raposa",
+    "rarity": "comum",
+    "traits": { "colors": ["laranja", "vermelho"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "raposa-prateada",
+    "name": "Raposa Prateada",
+    "icon": "🦊",
+    "color": "#90a4ae",
+    "rank": "variant",
+    "parent": "raposa-vermelha",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": { "colors": ["prateado", "melanico"] }
+  },
+  {
+    "id": "raposa-do-artico",
+    "name": "Raposa do Ártico",
+    "scientificName": "Vulpes lagopus",
+    "icon": "🦊",
+    "color": "#e0f7fa",
+    "rank": "species",
+    "parent": "raposa",
+    "rarity": "incomum",
+    "traits": {
+      "ears": ["arredondadas", "pontudas"],
+      "body-coverage": ["pelagem-longa"],
+      "color-patterns": ["uniforme"],
+      "colors": ["albino", "artico"],
+      "eye-color": ["azul", "amarelo"],
+      "habitats": ["artico"]
+    }
+  },
+  {
+    "id": "raposa-fennec",
+    "name": "Raposa Fennec",
+    "scientificName": "Vulpes zerda",
+    "icon": "🦊",
+    "color": "#ffe0b2",
+    "rank": "species",
+    "parent": "raposa",
+    "rarity": "incomum",
+    "traits": {
+      "morphology": ["compacto", "skinny"],
+      "height": ["muito-baixo", "baixo"],
+      "ears": ["pontudas"],
+      "proportions": ["cabeca-grande"],
+      "colors": ["dourado", "marrom-terroso"],
+      "habitats": ["deserto", "noturno"]
+    }
+  },
+  {
+    "id": "tanuki",
+    "name": "Cão-Guaxinim (Tanuki)",
+    "scientificName": "Nyctereutes procyonoides",
+    "icon": "🦝",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "raposa",
+    "rarity": "raro",
+    "traits": {
+      "morphology": ["compacto", "strong-fat"],
+      "color-patterns": ["mascara"],
+      "ears": ["arredondadas"],
+      "colors": ["marrom-terroso"],
+      "habitats": ["floresta", "noturno"]
+    }
+  },
+  {
+    "id": "cachorro",
+    "name": "Cachorro",
+    "icon": "🐶",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "canidae",
+    "rarity": "comum",
+    "traits": { "ears": ["pontudas", "caidas"], "habitats": ["urbano", "floresta"] }
+  },
+  {
+    "id": "cao-domestico",
+    "name": "Cão Doméstico",
+    "scientificName": "Canis familiaris",
+    "icon": "🐶",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "cachorro",
+    "rarity": "comum",
+    "traits": { "colors": ["marrom-terroso", "dourado", "prateado"], "habitats": ["urbano"] }
+  },
+  {
+    "id": "pastor-alemao",
+    "name": "Pastor Alemão",
+    "icon": "🐕",
+    "color": "#795548",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["pontudas"], "morphology": ["athletic", "fit"], "color-patterns": ["contrastante", "mascara"], "colors": ["marrom-terroso", "melanico"] }
+  },
+  {
+    "id": "husky-siberiano",
+    "name": "Husky Siberiano",
+    "icon": "🐺",
+    "color": "#90a4ae",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["pontudas"], "body-coverage": ["pelagem-longa"], "eye-color": ["azul", "heterocromia"], "color-patterns": ["mascara", "contrastante"], "colors": ["artico", "prateado"], "habitats": ["artico", "urbano"] }
+  },
+  {
+    "id": "golden-retriever",
+    "name": "Golden Retriever",
+    "icon": "🐕",
+    "color": "#ffd54f",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["caidas"], "body-coverage": ["pelagem-longa"], "colors": ["dourado"] }
+  },
+  {
+    "id": "labrador",
+    "name": "Labrador Retriever",
+    "icon": "🐕",
+    "color": "#d7ccc8",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["caidas"], "morphology": ["fit", "athletic"], "colors": ["dourado", "melanico", "marrom-terroso"] }
+  },
+  {
+    "id": "bulldog",
+    "name": "Bulldog",
+    "icon": "🐶",
+    "color": "#a1887f",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["compacto", "strong-fat"], "height": ["baixo"], "head-muzzle": ["focinho-curto"], "ears": ["caidas"], "tail": ["curta-e-arredondada"] }
+  },
+  {
+    "id": "shiba-inu",
+    "name": "Shiba Inu",
+    "icon": "🐕",
+    "color": "#fb8c00",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "ears": ["pontudas"], "morphology": ["fit", "compacto"], "color-patterns": ["contrastante"], "colors": ["laranja"] }
+  },
+  {
+    "id": "akita-inu",
+    "name": "Akita Inu",
+    "icon": "🐕",
+    "color": "#ef6c00",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "ears": ["pontudas"], "morphology": ["athletic", "built"], "body-coverage": ["pelagem-longa"], "colors": ["laranja", "albino"] }
+  },
+  {
+    "id": "border-collie",
+    "name": "Border Collie",
+    "icon": "🐕",
+    "color": "#37474f",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["toned", "fit"], "body-coverage": ["pelagem-longa"], "color-patterns": ["contrastante"], "colors": ["melanico", "albino"] }
+  },
+  {
+    "id": "pastor-australiano",
+    "name": "Pastor Australiano",
+    "icon": "🐕",
+    "color": "#78909c",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"], "eye-color": ["heterocromia", "azul"], "tail": ["curta-e-arredondada"] }
+  },
+  {
+    "id": "poodle",
+    "name": "Poodle",
+    "icon": "🐩",
+    "color": "#f8bbd0",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "body-coverage": ["pelagem-longa"], "ears": ["caidas"], "morphology": ["toned", "skinny"], "colors": ["albino", "pastel", "melanico"] }
+  },
+  {
+    "id": "dalmata",
+    "name": "Dálmata",
+    "icon": "🐕",
+    "color": "#eceff1",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["caidas"], "morphology": ["toned", "fit"], "color-patterns": ["manchado"], "colors": ["albino", "melanico"] }
+  },
+  {
+    "id": "doberman",
+    "name": "Doberman",
+    "icon": "🐕",
+    "color": "#263238",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "ears": ["pontudas"], "morphology": ["athletic", "fit"], "tail": ["curta-e-arredondada"], "color-patterns": ["contrastante"], "colors": ["melanico", "marrom-terroso"] }
+  },
+  {
+    "id": "rottweiler",
+    "name": "Rottweiler",
+    "icon": "🐕",
+    "color": "#3e2723",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["built", "athletic"], "ears": ["caidas"], "head-muzzle": ["focinho-curto"], "colors": ["melanico", "marrom-terroso"] }
+  },
+  {
+    "id": "pit-bull",
+    "name": "American Pit Bull / Bully",
+    "icon": "🐶",
+    "color": "#78909c",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["built", "athletic"], "head-muzzle": ["focinho-curto"], "colors": ["prateado", "marrom-terroso"] }
+  },
+  {
+    "id": "corgi",
+    "name": "Welsh Corgi",
+    "icon": "🐶",
+    "color": "#ffa726",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["compacto"], "height": ["muito-baixo", "baixo"], "ears": ["pontudas"], "tail": ["curta-e-arredondada"], "colors": ["laranja", "dourado"] }
+  },
+  {
+    "id": "dachshund",
+    "name": "Dachshund (Salsicha)",
+    "icon": "🐶",
+    "color": "#6d4c41",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "height": ["muito-baixo"], "ears": ["caidas"], "morphology": ["compacto"], "colors": ["marrom-terroso", "melanico"] }
+  },
+  {
+    "id": "pug",
+    "name": "Pug",
+    "icon": "🐶",
+    "color": "#d7ccc8",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "height": ["baixo"], "head-muzzle": ["focinho-curto"], "ears": ["caidas"], "color-patterns": ["mascara"], "morphology": ["compacto", "strong-fat"] }
+  },
+  {
+    "id": "chihuahua",
+    "name": "Chihuahua",
+    "icon": "🐶",
+    "color": "#ffe0b2",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "height": ["muito-baixo"], "morphology": ["skinny"], "ears": ["pontudas"], "proportions": ["cabeca-grande"] }
+  },
+  {
+    "id": "beagle",
+    "name": "Beagle",
+    "icon": "🐶",
+    "color": "#a1887f",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["caidas"], "color-patterns": ["manchado"], "colors": ["marrom-terroso", "albino"] }
+  },
+  {
+    "id": "samoieda",
+    "name": "Samoieda",
+    "icon": "🐕",
+    "color": "#ffffff",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "colors": ["albino", "artico"], "habitats": ["artico", "urbano"] }
+  },
+  {
+    "id": "malamute",
+    "name": "Malamute-do-Alasca",
+    "icon": "🐺",
+    "color": "#78909c",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "athletic"], "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "colors": ["artico", "prateado"], "habitats": ["artico"] }
+  },
+  {
+    "id": "sao-bernardo",
+    "name": "São-Bernardo",
+    "icon": "🐕",
+    "color": "#8d6e63",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["strong-fat", "built"], "height": ["muito-alto"], "ears": ["caidas"], "habitats": ["montanha", "artico"] }
+  },
+  {
+    "id": "chow-chow",
+    "name": "Chow-Chow",
+    "icon": "🐶",
+    "color": "#d84315",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "mane-hair": ["longo"], "morphology": ["strong-fat", "compacto"], "colors": ["laranja"] }
+  },
+  {
+    "id": "borzoi",
+    "name": "Borzoi",
+    "icon": "🐕",
+    "color": "#e0e0e0",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "raro",
+    "traits": { "head-muzzle": ["focinho-longo", "alongada"], "morphology": ["skinny", "toned"], "height": ["alto"], "body-coverage": ["pelagem-longa"] }
+  },
+  {
+    "id": "galgo",
+    "name": "Galgo (Greyhound)",
+    "icon": "🐕",
+    "color": "#90a4ae",
+    "rank": "variant",
+    "parent": "cao-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "height": ["alto"], "ears": ["caidas"], "colors": ["prateado", "marrom-terroso"] }
+  },
+  {
+    "id": "felidae",
+    "name": "Felídeos",
+    "scientificName": "Felidae",
+    "icon": "🐱",
+    "color": "#ff9800",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["digitigrado"],
+      "head-muzzle": ["focinho-curto", "arredondada"],
+      "ears": ["pontudas", "tufted"],
+      "eyes": ["verticais"],
+      "tail": ["fina-e-flexivel", "longa-e-peluda"],
+      "morphology": ["toned", "fit"],
+      "habitats": ["savana", "floresta", "noturno"]
+    }
+  },
+  {
+    "id": "leao",
+    "name": "Leão & Puma",
+    "icon": "🦁",
+    "color": "#f9a825",
+    "rank": "group",
+    "parent": "felidae",
+    "rarity": "comum",
+    "traits": { "morphology": ["athletic", "built"], "colors": ["dourado"] }
+  },
+  {
+    "id": "leao-africano",
+    "name": "Leão Africano",
+    "scientificName": "Panthera leo",
+    "icon": "🦁",
+    "color": "#f9a825",
+    "rank": "species",
+    "parent": "leao",
+    "rarity": "comum",
+    "traits": { "mane-hair": ["longo"], "color-patterns": ["uniforme"], "eye-color": ["amarelo"], "habitats": ["savana"] }
+  },
+  {
+    "id": "puma",
+    "name": "Puma / Onça-Parda",
+    "scientificName": "Puma concolor",
+    "icon": "🦁",
+    "color": "#bcaaa4",
+    "rank": "species",
+    "parent": "leao",
+    "rarity": "incomum",
+    "traits": { "morphology": ["fit", "athletic"], "colors": ["marrom-terroso"], "habitats": ["montanha", "floresta"] }
+  },
+  {
+    "id": "tigre",
+    "name": "Tigre",
+    "icon": "🐯",
+    "color": "#e65100",
+    "rank": "group",
+    "parent": "felidae",
+    "rarity": "comum",
+    "traits": { "morphology": ["athletic", "built"], "color-patterns": ["listrado"], "colors": ["laranja"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "tigre-bengala",
+    "name": "Tigre de Bengala",
+    "scientificName": "Panthera tigris tigris",
+    "icon": "🐯",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "tigre",
+    "rarity": "comum"
+  },
+  {
+    "id": "tigre-siberiano",
+    "name": "Tigre Siberiano",
+    "scientificName": "Panthera tigris altaica",
+    "icon": "🐯",
+    "color": "#ef6c00",
+    "rank": "variant",
+    "parent": "tigre-bengala",
+    "variantType": "subspecies",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "height": ["alto", "muito-alto"], "habitats": ["artico", "floresta"] }
+  },
+  {
+    "id": "tigre-branco",
+    "name": "Tigre Branco",
+    "icon": "🐯",
+    "color": "#eceff1",
+    "rank": "variant",
+    "parent": "tigre-bengala",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": { "colors": ["albino", "artico"], "eye-color": ["azul"] }
+  },
+  {
+    "id": "onca",
+    "name": "Grandes Felinos Pintados",
+    "icon": "🐆",
+    "color": "#ffb300",
+    "rank": "group",
+    "parent": "felidae",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"], "colors": ["dourado", "marrom-terroso"] }
+  },
+  {
+    "id": "onca-pintada",
+    "name": "Onça-Pintada",
+    "scientificName": "Panthera onca",
+    "icon": "🐆",
+    "color": "#ffb300",
+    "rank": "species",
+    "parent": "onca",
+    "rarity": "incomum",
+    "traits": { "morphology": ["athletic", "built"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "pantera-negra",
+    "name": "Pantera Negra",
+    "icon": "🐈‍⬛",
+    "color": "#263238",
+    "rank": "variant",
+    "parent": "onca-pintada",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": { "color-patterns": ["uniforme"], "colors": ["melanico", "noturno"], "eye-color": ["verde", "amarelo"], "habitats": ["noturno", "floresta"] }
+  },
+  {
+    "id": "guepardo",
+    "name": "Guepardo / Chita",
+    "scientificName": "Acinonyx jubatus",
+    "icon": "🐆",
+    "color": "#fdd835",
+    "rank": "species",
+    "parent": "onca",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "proportions": ["pernas-longas"], "habitats": ["savana"] }
+  },
+  {
+    "id": "leopardo-das-neves",
+    "name": "Leopardo-das-Neves",
+    "scientificName": "Panthera uncia",
+    "icon": "🐆",
+    "color": "#cfd8dc",
+    "rank": "species",
+    "parent": "onca",
+    "rarity": "raro",
+    "traits": { "body-coverage": ["pelagem-longa"], "tail": ["longa-e-peluda"], "colors": ["artico", "prateado"], "habitats": ["montanha", "artico"] }
+  },
+  {
+    "id": "felinos-medios",
+    "name": "Lince, Caracal & Ocelote",
+    "icon": "🐱",
+    "color": "#d88c51",
+    "rank": "group",
+    "parent": "felidae",
+    "rarity": "incomum",
+    "traits": { "ears": ["tufted"], "morphology": ["toned", "fit"] }
+  },
+  {
+    "id": "lince-euroasiatico",
+    "name": "Lince",
+    "scientificName": "Lynx lynx",
+    "icon": "🐱",
+    "color": "#bcaaa4",
+    "rank": "species",
+    "parent": "felinos-medios",
+    "rarity": "incomum",
+    "traits": { "tail": ["curta-e-arredondada"], "habitats": ["floresta", "artico"] }
+  },
+  {
+    "id": "caracal",
+    "name": "Caracal",
+    "scientificName": "Caracal caracal",
+    "icon": "🐱",
+    "color": "#d88c51",
+    "rank": "species",
+    "parent": "felinos-medios",
+    "rarity": "raro",
+    "traits": { "ears": ["tufted"], "color-patterns": ["uniforme"], "colors": ["laranja", "marrom-terroso"], "habitats": ["savana", "deserto"] }
+  },
+  {
+    "id": "serval",
+    "name": "Serval",
+    "scientificName": "Leptailurus serval",
+    "icon": "🐆",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "felinos-medios",
+    "rarity": "raro",
+    "traits": { "proportions": ["pernas-longas"], "ears": ["pontudas"], "color-patterns": ["manchado"], "habitats": ["savana"] }
+  },
+  {
+    "id": "ocelote",
+    "name": "Jaguatirica (Ocelote)",
+    "scientificName": "Leopardus pardalis",
+    "icon": "🐆",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "felinos-medios",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "gato",
+    "name": "Gato",
+    "icon": "🐱",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "felidae",
+    "rarity": "comum",
+    "traits": { "morphology": ["skinny", "toned", "fit"], "height": ["baixo", "medio"], "habitats": ["urbano", "noturno"] }
+  },
+  {
+    "id": "gato-domestico",
+    "name": "Gato Doméstico",
+    "scientificName": "Felis catus",
+    "icon": "🐱",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "gato",
+    "rarity": "comum"
+  },
+  {
+    "id": "gato-siames",
+    "name": "Siamês",
+    "icon": "🐱",
+    "color": "#d7ccc8",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["skinny", "toned"], "color-patterns": ["mascara", "gradiente"], "eye-color": ["azul"], "colors": ["marrom-terroso"] }
+  },
+  {
+    "id": "gato-maine-coon",
+    "name": "Maine Coon",
+    "icon": "🐱",
+    "color": "#8d6e63",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "ears": ["tufted"], "tail": ["longa-e-peluda"], "height": ["alto"] }
+  },
+  {
+    "id": "gato-persa",
+    "name": "Persa",
+    "icon": "🐱",
+    "color": "#e0e0e0",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "head-muzzle": ["focinho-curto", "arredondada"], "body-coverage": ["pelagem-longa"], "colors": ["albino", "prateado"] }
+  },
+  {
+    "id": "gato-sphynx",
+    "name": "Sphynx",
+    "icon": "🐱",
+    "color": "#f8bbd0",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "raro",
+    "traits": { "body-coverage": ["pele"], "ears": ["pontudas"], "morphology": ["skinny"], "colors": ["rosa", "pastel"] }
+  },
+  {
+    "id": "gato-bengal",
+    "name": "Bengal",
+    "icon": "🐆",
+    "color": "#ffb300",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"], "morphology": ["fit", "athletic"], "colors": ["dourado", "laranja"] }
+  },
+  {
+    "id": "gato-ragdoll",
+    "name": "Ragdoll",
+    "icon": "🐱",
+    "color": "#eceff1",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "eye-color": ["azul"], "color-patterns": ["mascara", "contrastante"], "colors": ["albino", "pastel"] }
+  },
+  {
+    "id": "gato-british",
+    "name": "British Shorthair",
+    "icon": "🐱",
+    "color": "#78909c",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "morphology": ["compacto", "strong-fat"], "head-muzzle": ["arredondada"], "colors": ["prateado"] }
+  },
+  {
+    "id": "gato-scottish-fold",
+    "name": "Scottish Fold",
+    "icon": "🐱",
+    "color": "#b0bec5",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "ears": ["caidas"], "head-muzzle": ["arredondada"], "morphology": ["compacto"] }
+  },
+  {
+    "id": "gato-abissinio",
+    "name": "Abissínio",
+    "icon": "🐱",
+    "color": "#d84315",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "ears": ["pontudas"], "colors": ["laranja", "marrom-terroso"] }
+  },
+  {
+    "id": "gato-noruegues",
+    "name": "Norueguês da Floresta",
+    "icon": "🐱",
+    "color": "#8d6e63",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "ears": ["tufted"], "tail": ["longa-e-peluda"], "habitats": ["floresta", "artico"] }
+  },
+  {
+    "id": "gato-azul-russo",
+    "name": "Azul Russo (Russian Blue)",
+    "icon": "🐱",
+    "color": "#607d8b",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["uniforme"], "eye-color": ["verde"], "colors": ["prateado", "azul"] }
+  },
+  {
+    "id": "gato-savannah",
+    "name": "Savannah",
+    "icon": "🐆",
+    "color": "#fbc02d",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "raro",
+    "traits": { "height": ["alto"], "proportions": ["pernas-longas"], "color-patterns": ["manchado"], "ears": ["pontudas"] }
+  },
+  {
+    "id": "gato-munchkin",
+    "name": "Munchkin",
+    "icon": "🐱",
+    "color": "#ffb74d",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "height": ["muito-baixo"], "morphology": ["compacto"] }
+  },
+  {
+    "id": "gato-bombay",
+    "name": "Bombay (Gato Preto)",
+    "icon": "🐈‍⬛",
+    "color": "#212121",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["uniforme"], "colors": ["melanico"], "eye-color": ["amarelo"], "habitats": ["noturno", "urbano"] }
+  },
+  {
+    "id": "gato-calico",
+    "name": "Gato Calico (Tricolor)",
+    "icon": "🐱",
+    "color": "#ffb74d",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "color-morph",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["manchado"], "colors": ["laranja", "albino"] }
+  },
+  {
+    "id": "gato-tuxedo",
+    "name": "Gato Frajola (Tuxedo)",
+    "icon": "🐱",
+    "color": "#37474f",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "color-morph",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["contrastante"], "colors": ["melanico", "albino"] }
+  },
+  {
+    "id": "gato-tabby-laranja",
+    "name": "Gato Laranja (Tabby)",
+    "icon": "🐈",
+    "color": "#fb8c00",
+    "rank": "variant",
+    "parent": "gato-domestico",
+    "variantType": "color-morph",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["listrado"], "colors": ["laranja"] }
+  },
+  {
+    "id": "hyaenidae",
+    "name": "Hienídeos",
+    "scientificName": "Hyaenidae",
+    "icon": "🦴",
+    "color": "#a1887f",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["digitigrado"],
+      "ears": ["arredondadas"],
+      "head-muzzle": ["focinho-curto"],
+      "mane-hair": ["espigado"],
+      "morphology": ["athletic", "fit"],
+      "color-patterns": ["manchado", "listrado"],
+      "colors": ["marrom-terroso", "dourado"],
+      "habitats": ["savana", "noturno"]
+    }
+  },
+  {
+    "id": "hiena",
+    "name": "Hiena",
+    "icon": "🦴",
+    "color": "#a1887f",
+    "rank": "group",
+    "parent": "hyaenidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "hiena-malhada",
+    "name": "Hiena-Malhada",
+    "scientificName": "Crocuta crocuta",
+    "icon": "🦴",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "hiena",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"] }
+  },
+  {
+    "id": "hiena-listrada",
+    "name": "Hiena-Listrada",
+    "scientificName": "Hyaena hyaena",
+    "icon": "🦴",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "hiena",
+    "rarity": "raro",
+    "traits": { "color-patterns": ["listrado"], "colors": ["prateado"] }
+  },
+  {
+    "id": "herpestidae",
+    "name": "Herpestídeos (Suricatos & Mangustos)",
+    "scientificName": "Herpestidae",
+    "icon": "🐾",
+    "color": "#d7ccc8",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "morphology": ["skinny", "compacto"],
+      "height": ["baixo"],
+      "ears": ["arredondadas"],
+      "color-patterns": ["mascara"],
+      "colors": ["marrom-terroso", "dourado"],
+      "habitats": ["savana", "deserto"]
+    }
+  },
+  {
+    "id": "suricato-grp",
+    "name": "Suricato & Mangusto",
+    "icon": "🐾",
+    "color": "#d7ccc8",
+    "rank": "group",
+    "parent": "herpestidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "suricato",
+    "name": "Suricato",
+    "scientificName": "Suricata suricatta",
+    "icon": "🐾",
+    "color": "#d7ccc8",
+    "rank": "species",
+    "parent": "suricato-grp",
+    "rarity": "incomum"
+  },
+  {
+    "id": "ursidae",
+    "name": "Ursídeos",
+    "scientificName": "Ursidae",
+    "icon": "🐻",
+    "color": "#795548",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "morphology": ["strong-fat", "built"],
+      "height": ["alto", "muito-alto"],
+      "ears": ["arredondadas"],
+      "tail": ["curta-e-arredondada"],
+      "head-muzzle": ["focinho-curto"],
+      "body-coverage": ["pelagem-longa", "pelagem-curta"],
+      "habitats": ["floresta", "montanha"]
+    }
+  },
+  {
+    "id": "urso-pardo-grp",
+    "name": "Urso Pardo",
+    "icon": "🐻",
+    "color": "#795548",
+    "rank": "group",
+    "parent": "ursidae",
+    "rarity": "comum",
+    "traits": { "colors": ["marrom-terroso"] }
+  },
+  {
+    "id": "urso-pardo",
+    "name": "Urso Pardo",
+    "scientificName": "Ursus arctos",
+    "icon": "🐻",
+    "color": "#795548",
+    "rank": "species",
+    "parent": "urso-pardo-grp",
+    "rarity": "comum"
+  },
+  {
+    "id": "urso-pardo-europeu",
+    "name": "Urso Pardo Europeu",
+    "scientificName": "Ursus arctos arctos",
+    "icon": "🐻",
+    "color": "#8d6e63",
+    "rank": "variant",
+    "parent": "urso-pardo",
+    "variantType": "subspecies",
+    "rarity": "comum"
+  },
+  {
+    "id": "urso-grizzly",
+    "name": "Urso Grizzly",
+    "scientificName": "Ursus arctos horribilis",
+    "icon": "🐻",
+    "color": "#5d4037",
+    "rank": "variant",
+    "parent": "urso-pardo",
+    "variantType": "subspecies",
+    "rarity": "incomum",
+    "traits": { "morphology": ["strong-fat", "colossal"], "height": ["muito-alto"] }
+  },
+  {
+    "id": "urso-polar-grp",
+    "name": "Urso Polar",
+    "icon": "🐻‍❄️",
+    "color": "#eceff1",
+    "rank": "group",
+    "parent": "ursidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "urso-polar",
+    "name": "Urso Polar",
+    "scientificName": "Ursus maritimus",
+    "icon": "🐻‍❄️",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "urso-polar-grp",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["uniforme"], "colors": ["albino", "artico"], "habitats": ["artico", "mar"] }
+  },
+  {
+    "id": "urso-preto-grp",
+    "name": "Urso Preto & de Óculos",
+    "icon": "🐻",
+    "color": "#37474f",
+    "rank": "group",
+    "parent": "ursidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "urso-preto-americano",
+    "name": "Urso Negro Americano",
+    "scientificName": "Ursus americanus",
+    "icon": "🐻",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "urso-preto-grp",
+    "rarity": "comum",
+    "traits": { "colors": ["melanico"] }
+  },
+  {
+    "id": "urso-oculos",
+    "name": "Urso-de-Óculos",
+    "scientificName": "Tremarctos ornatus",
+    "icon": "🐻",
+    "color": "#455a64",
+    "rank": "species",
+    "parent": "urso-preto-grp",
+    "rarity": "raro",
+    "traits": { "color-patterns": ["mascara"], "habitats": ["montanha", "floresta"] }
+  },
+  {
+    "id": "panda-grp",
+    "name": "Panda",
+    "icon": "🐼",
+    "color": "#e0e0e0",
+    "rank": "group",
+    "parent": "ursidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "panda-gigante",
+    "name": "Panda Gigante",
+    "scientificName": "Ailuropoda melanoleuca",
+    "icon": "🐼",
+    "color": "#e0e0e0",
+    "rank": "species",
+    "parent": "panda-grp",
+    "rarity": "raro",
+    "traits": { "color-patterns": ["contrastante", "mascara"], "colors": ["albino", "melanico"], "habitats": ["floresta", "montanha"] }
+  },
+  {
+    "id": "ailuridae",
+    "name": "Ailurídeos (Panda-Vermelho)",
+    "scientificName": "Ailuridae",
+    "icon": "🦊",
+    "color": "#d84315",
+    "rank": "family",
+    "parent": "carnivora"
+  },
+  {
+    "id": "panda-vermelho-grp",
+    "name": "Panda-Vermelho",
+    "icon": "🦊",
+    "color": "#d84315",
+    "rank": "group",
+    "parent": "ailuridae",
+    "rarity": "raro"
+  },
+  {
+    "id": "panda-vermelho",
+    "name": "Panda-Vermelho",
+    "scientificName": "Ailurus fulgens",
+    "icon": "🦊",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "panda-vermelho-grp",
+    "rarity": "raro",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "morphology": ["compacto"],
+      "tail": ["longa-e-peluda"],
+      "color-patterns": ["mascara", "listrado"],
+      "colors": ["vermelho", "laranja"],
+      "habitats": ["floresta", "montanha"]
+    }
+  },
+  {
+    "id": "mustelidae",
+    "name": "Mustelídeos",
+    "scientificName": "Mustelidae",
+    "icon": "🦦",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "morphology": ["toned", "skinny"],
+      "height": ["baixo", "medio"],
+      "ears": ["arredondadas"],
+      "tail": ["fina-e-flexivel", "longa-e-peluda"]
+    }
+  },
+  {
+    "id": "lontra",
+    "name": "Lontra",
+    "icon": "🦦",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "mustelidae",
+    "rarity": "comum",
+    "traits": { "body-coverage": ["pelagem-curta"], "colors": ["marrom-terroso"], "habitats": ["agua-doce", "mar"] }
+  },
+  {
+    "id": "lontra-gigante",
+    "name": "Ariranha / Lontra Gigante",
+    "scientificName": "Pteronura brasiliensis",
+    "icon": "🦦",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "lontra",
+    "rarity": "incomum",
+    "traits": { "habitats": ["agua-doce", "floresta"] }
+  },
+  {
+    "id": "lontra-marinha",
+    "name": "Lontra Marinha",
+    "scientificName": "Enhydra lutris",
+    "icon": "🦦",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "lontra",
+    "rarity": "incomum",
+    "traits": { "habitats": ["mar"] }
+  },
+  {
+    "id": "furao",
+    "name": "Furão, Marta & Doninha",
+    "icon": "🦡",
+    "color": "#bcaaa4",
+    "rank": "group",
+    "parent": "mustelidae",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["mascara", "contrastante"], "habitats": ["urbano", "floresta"] }
+  },
+  {
+    "id": "furao-domestico",
+    "name": "Furão Doméstico",
+    "scientificName": "Mustela putorius furo",
+    "icon": "🦡",
+    "color": "#d7ccc8",
+    "rank": "species",
+    "parent": "furao",
+    "rarity": "comum"
+  },
+  {
+    "id": "doninha-comum",
+    "name": "Doninha-Anã",
+    "scientificName": "Mustela nivalis",
+    "icon": "🦡",
+    "color": "#a1887f",
+    "rank": "species",
+    "parent": "furao",
+    "rarity": "incomum"
+  },
+  {
+    "id": "marta",
+    "name": "Marta-dos-Pinheiros",
+    "scientificName": "Martes martes",
+    "icon": "🦡",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "furao",
+    "rarity": "incomum"
+  },
+  {
+    "id": "texugo-carcaju",
+    "name": "Texugo & Carcaju",
+    "icon": "🦡",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "mustelidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "texugo-europeu",
+    "name": "Texugo-Europeu",
+    "scientificName": "Meles meles",
+    "icon": "🦡",
+    "color": "#455a64",
+    "rank": "species",
+    "parent": "texugo-carcaju",
+    "rarity": "comum",
+    "traits": { "morphology": ["compacto", "strong-fat"], "color-patterns": ["listrado", "mascara"], "colors": ["prateado", "melanico"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "ratel",
+    "name": "Texugo-do-Mel (Ratel)",
+    "scientificName": "Mellivora capensis",
+    "icon": "🦡",
+    "color": "#37474f",
+    "rank": "species",
+    "parent": "texugo-carcaju",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "compacto"], "color-patterns": ["contrastante"], "colors": ["melanico", "prateado"], "habitats": ["savana"] }
+  },
+  {
+    "id": "carcaju",
+    "name": "Carcaju (Wolverine)",
+    "scientificName": "Gulo gulo",
+    "icon": "🦡",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "texugo-carcaju",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "athletic"], "body-coverage": ["pelagem-longa"], "habitats": ["artico", "montanha"] }
+  },
+  {
+    "id": "procyonidae",
+    "name": "Procionídeos",
+    "scientificName": "Procyonidae",
+    "icon": "🦝",
+    "color": "#607d8b",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "ears": ["pontudas", "arredondadas"],
+      "tail": ["longa-e-peluda"],
+      "color-patterns": ["mascara", "listrado"],
+      "colors": ["prateado", "marrom-terroso"],
+      "habitats": ["floresta", "urbano", "noturno"]
+    }
+  },
+  {
+    "id": "guaxinim",
+    "name": "Guaxinim",
+    "icon": "🦝",
+    "color": "#607d8b",
+    "rank": "group",
+    "parent": "procyonidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "guaxinim-comum",
+    "name": "Guaxinim Comum",
+    "scientificName": "Procyon lotor",
+    "icon": "🦝",
+    "color": "#607d8b",
+    "rank": "species",
+    "parent": "guaxinim",
+    "rarity": "comum"
+  },
+  {
+    "id": "coati",
+    "name": "Quati",
+    "icon": "🦝",
+    "color": "#795548",
+    "rank": "group",
+    "parent": "procyonidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "coati-de-nariz-branco",
+    "name": "Quati-de-Nariz-Branco",
+    "scientificName": "Nasua narica",
+    "icon": "🦝",
+    "color": "#795548",
+    "rank": "species",
+    "parent": "coati",
+    "rarity": "incomum"
+  },
+  {
+    "id": "mephitidae",
+    "name": "Mephitidae (Cangambás)",
+    "scientificName": "Mephitidae",
+    "icon": "🦨",
+    "color": "#455a64",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "tail": ["longa-e-peluda"],
+      "color-patterns": ["contrastante"],
+      "colors": ["melanico", "albino"],
+      "habitats": ["floresta", "noturno"]
+    }
+  },
+  {
+    "id": "skunk",
+    "name": "Skunk / Cangambá",
+    "icon": "🦨",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "mephitidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "skunk-listrado",
+    "name": "Skunk Listrado",
+    "scientificName": "Mephitis mephitis",
+    "icon": "🦨",
+    "color": "#455a64",
+    "rank": "species",
+    "parent": "skunk",
+    "rarity": "comum"
+  },
+  {
+    "id": "otariidae",
+    "name": "Otarídeos (Pinípedes)",
+    "scientificName": "Otariidae",
+    "icon": "🦭",
+    "color": "#546e7a",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["aquatico", "plantigrado"],
+      "body-coverage": ["pelagem-curta"],
+      "ornamental-structures": ["barbatanas"],
+      "ears": ["arredondadas"],
+      "tail": ["curta-e-arredondada"],
+      "colors": ["marinho", "marrom-terroso"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "pinipedes-marinhos",
+    "name": "Leão-Marinho & Lobo-Marinho",
+    "icon": "🦭",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "otariidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "leao-marinho",
+    "name": "Leão-Marinho-da-Califórnia",
+    "scientificName": "Zalophus californianus",
+    "icon": "🦭",
+    "color": "#546e7a",
+    "rank": "species",
+    "parent": "pinipedes-marinhos",
+    "rarity": "incomum",
+    "traits": { "morphology": ["athletic", "strong-fat"] }
+  },
+  {
+    "id": "lobo-marinho",
+    "name": "Lobo-Marinho",
+    "scientificName": "Arctocephalus australis",
+    "icon": "🦭",
+    "color": "#607d8b",
+    "rank": "species",
+    "parent": "pinipedes-marinhos",
+    "rarity": "incomum"
+  },
+  {
+    "id": "phocidae",
+    "name": "Focídeos (Focas)",
+    "scientificName": "Phocidae",
+    "icon": "🦭",
+    "color": "#78909c",
+    "rank": "family",
+    "parent": "carnivora",
+    "traits": {
+      "locomotion": ["aquatico"],
+      "ears": ["sem-orelhas"],
+      "ornamental-structures": ["barbatanas"],
+      "morphology": ["strong-fat", "compacto"],
+      "colors": ["marinho", "artico"],
+      "habitats": ["mar", "artico"]
+    }
+  },
+  {
+    "id": "foca",
+    "name": "Foca",
+    "icon": "🦭",
+    "color": "#78909c",
+    "rank": "group",
+    "parent": "phocidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "foca-comum",
+    "name": "Foca-Comum",
+    "scientificName": "Phoca vitulina",
+    "icon": "🦭",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "foca",
+    "rarity": "incomum"
+  },
+  {
+    "id": "foca-harpa",
+    "name": "Foca-da-Groenlândia",
+    "scientificName": "Pagophilus groenlandicus",
+    "icon": "🦭",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "foca",
+    "rarity": "incomum",
+    "traits": { "colors": ["artico", "albino"], "habitats": ["artico", "mar"] }
+  },
+  {
+    "id": "cetacea",
+    "name": "Cetáceos (Baleias, Golfinhos & Botos)",
+    "scientificName": "Cetacea",
+    "icon": "🐋",
+    "color": "#0288d1",
+    "rank": "order",
+    "parent": "mammalia",
+    "traits": {
+      "locomotion": ["aquatico"],
+      "body-coverage": ["pele"],
+      "ears": ["sem-orelhas"],
+      "ornamental-structures": ["barbatanas"],
+      "tail": ["fina-e-flexivel"]
+    }
+  },
+  {
+    "id": "delphinidae",
+    "name": "Delfinídeos (Golfinhos & Orcas)",
+    "scientificName": "Delphinidae",
+    "icon": "🐬",
+    "color": "#00acc1",
+    "rank": "family",
+    "parent": "cetacea",
+    "traits": {
+      "morphology": ["fit", "athletic"],
+      "colors": ["marinho", "azul"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "golfinho",
+    "name": "Golfinho & Orca",
+    "icon": "🐬",
+    "color": "#00acc1",
+    "rank": "group",
+    "parent": "delphinidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "golfinho-nariz-garrafa",
+    "name": "Golfinho-Nariz-de-Garrafa",
+    "scientificName": "Tursiops truncatus",
+    "icon": "🐬",
+    "color": "#00acc1",
+    "rank": "species",
+    "parent": "golfinho",
+    "rarity": "comum"
+  },
+  {
+    "id": "golfinho-rotador",
+    "name": "Golfinho-Rotador",
+    "scientificName": "Stenella longirostris",
+    "icon": "🐬",
+    "color": "#4dd0e1",
+    "rank": "species",
+    "parent": "golfinho",
+    "rarity": "incomum"
+  },
+  {
+    "id": "orca",
+    "name": "Orca",
+    "scientificName": "Orcinus orca",
+    "icon": "🐋",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "golfinho",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "athletic"], "color-patterns": ["contrastante"], "colors": ["melanico", "marinho"] }
+  },
+  {
+    "id": "iniidae",
+    "name": "Iniídeos (Botos de Água Doce)",
+    "scientificName": "Iniidae",
+    "icon": "🐬",
+    "color": "#f48fb1",
+    "rank": "family",
+    "parent": "cetacea"
+  },
+  {
+    "id": "boto",
+    "name": "Boto",
+    "icon": "🐬",
+    "color": "#f48fb1",
+    "rank": "group",
+    "parent": "iniidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "boto-cor-de-rosa",
+    "name": "Boto-Cor-de-Rosa",
+    "scientificName": "Inia geoffrensis",
+    "icon": "🐬",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "boto",
+    "rarity": "raro",
+    "traits": { "colors": ["rosa", "pastel"], "habitats": ["agua-doce", "floresta"] }
+  },
+  {
+    "id": "balaenopteridae",
+    "name": "Balaenopterídeos (Baleias)",
+    "scientificName": "Balaenopteridae",
+    "icon": "🐳",
+    "color": "#1565c0",
+    "rank": "family",
+    "parent": "cetacea",
+    "traits": {
+      "morphology": ["colossal", "strong-fat"],
+      "height": ["muito-alto"],
+      "colors": ["marinho", "azul"],
+      "habitats": ["mar"]
+    }
+  },
+  {
+    "id": "baleia",
+    "name": "Baleia",
+    "icon": "🐳",
+    "color": "#1565c0",
+    "rank": "group",
+    "parent": "balaenopteridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "baleia-jubarte",
+    "name": "Baleia-Jubarte",
+    "scientificName": "Megaptera novaeangliae",
+    "icon": "🐳",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "baleia",
+    "rarity": "incomum"
+  },
+  {
+    "id": "baleia-azul",
+    "name": "Baleia-Azul",
+    "scientificName": "Balaenoptera musculus",
+    "icon": "🐋",
+    "color": "#0d47a1",
+    "rank": "species",
+    "parent": "baleia",
+    "rarity": "raro",
+    "traits": { "morphology": ["colossal"] }
+  },
+  {
+    "id": "physeteridae",
+    "name": "Fiseterídeos (Cachalotes)",
+    "scientificName": "Physeteridae",
+    "icon": "🐋",
+    "color": "#37474f",
+    "rank": "family",
+    "parent": "cetacea"
+  },
+  {
+    "id": "cachalote-grp",
+    "name": "Cachalote",
+    "icon": "🐋",
+    "color": "#37474f",
+    "rank": "group",
+    "parent": "physeteridae",
+    "rarity": "raro"
+  },
+  {
+    "id": "cachalote",
+    "name": "Cachalote",
+    "scientificName": "Physeter macrocephalus",
+    "icon": "🐋",
+    "color": "#37474f",
+    "rank": "species",
+    "parent": "cachalote-grp",
+    "rarity": "raro",
+    "traits": { "morphology": ["colossal", "built"], "colors": ["marinho", "prateado"], "habitats": ["mar"] }
+  },
+  {
+    "id": "monodontidae",
+    "name": "Monodontídeos (Narval & Beluga)",
+    "scientificName": "Monodontidae",
+    "icon": "🐳",
+    "color": "#b3e5fc",
+    "rank": "family",
+    "parent": "cetacea"
+  },
+  {
+    "id": "narval-beluga",
+    "name": "Narval & Beluga",
+    "icon": "🐳",
+    "color": "#b3e5fc",
+    "rank": "group",
+    "parent": "monodontidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "narval",
+    "name": "Narval",
+    "scientificName": "Monodon monoceros",
+    "icon": "🐳",
+    "color": "#81d4fa",
+    "rank": "species",
+    "parent": "narval-beluga",
+    "rarity": "raro",
+    "traits": { "horns": ["retos"], "colors": ["artico", "marinho"], "habitats": ["artico", "mar"] }
+  },
+  {
+    "id": "beluga",
+    "name": "Baleia Beluga",
+    "scientificName": "Delphinapterus leucas",
+    "icon": "🐳",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "narval-beluga",
+    "rarity": "raro",
+    "traits": { "colors": ["albino", "artico"], "habitats": ["artico", "mar"] }
+  },
+  {
+    "id": "chiroptera",
+    "name": "Quirópteros (Morcegos)",
+    "scientificName": "Chiroptera",
+    "icon": "🦇",
+    "color": "#4a148c",
+    "rank": "order",
+    "parent": "mammalia",
+    "traits": {
+      "wings": ["membranosas"],
+      "ears": ["pontudas"],
+      "locomotion": ["digitigrado", "bipede"],
+      "morphology": ["skinny", "toned"],
+      "colors": ["noturno", "melanico"],
+      "habitats": ["noturno", "floresta"]
+    }
+  },
+  {
+    "id": "pteropodidae",
+    "name": "Pteropodídeos (Morcegos Frugívoros)",
+    "scientificName": "Pteropodidae",
+    "icon": "🦇",
+    "color": "#6a1b9a",
+    "rank": "family",
+    "parent": "chiroptera"
+  },
+  {
+    "id": "morcego-fruta",
+    "name": "Raposa-Voadora",
+    "icon": "🦇",
+    "color": "#6a1b9a",
+    "rank": "group",
+    "parent": "pteropodidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "morcego-frugivoro",
+    "name": "Raposa-Voadora Gigante",
+    "scientificName": "Pteropus vampyrus",
+    "icon": "🦇",
+    "color": "#6a1b9a",
+    "rank": "species",
+    "parent": "morcego-fruta",
+    "rarity": "incomum",
+    "traits": { "head-muzzle": ["focinho-longo"], "colors": ["laranja", "melanico"] }
+  },
+  {
+    "id": "morcego-branco-honduras",
+    "name": "Morcego-Branco-de-Honduras",
+    "scientificName": "Ectophylla alba",
+    "icon": "🦇",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "morcego-fruta",
+    "rarity": "raro",
+    "traits": { "colors": ["albino", "pastel"], "morphology": ["compacto"] }
+  },
+  {
+    "id": "phyllostomidae",
+    "name": "Filostomídeos",
+    "scientificName": "Phyllostomidae",
+    "icon": "🦇",
+    "color": "#311b92",
+    "rank": "family",
+    "parent": "chiroptera"
+  },
+  {
+    "id": "morcego-vampiro-grp",
+    "name": "Morcego Vampiro",
+    "icon": "🦇",
+    "color": "#311b92",
+    "rank": "group",
+    "parent": "phyllostomidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "morcego-vampiro",
+    "name": "Morcego-Vampiro-Comum",
+    "scientificName": "Desmodus rotundus",
+    "icon": "🦇",
+    "color": "#311b92",
+    "rank": "species",
+    "parent": "morcego-vampiro-grp",
+    "rarity": "incomum",
+    "traits": { "head-muzzle": ["focinho-curto"], "eye-color": ["vermelho", "castanho"] }
+  },
+  {
+    "id": "artiodactyla",
+    "name": "Artiodáctilos (Cascos Fendidos)",
+    "scientificName": "Artiodactyla",
+    "icon": "🦌",
+    "color": "#8d6e63",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "cervidae",
+    "name": "Cervídeos",
+    "scientificName": "Cervidae",
+    "icon": "🦌",
+    "color": "#a1887f",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "horns": ["galhadas"],
+      "ears": ["pontudas"],
+      "tail": ["curta-e-arredondada"],
+      "morphology": ["toned", "fit"],
+      "colors": ["marrom-terroso"],
+      "habitats": ["floresta", "montanha"]
+    }
+  },
+  {
+    "id": "cervo",
+    "name": "Cervo & Rena",
+    "icon": "🦌",
+    "color": "#a1887f",
+    "rank": "group",
+    "parent": "cervidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "cervo-vermelho",
+    "name": "Cervo-Vermelho",
+    "scientificName": "Cervus elaphus",
+    "icon": "🦌",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "cervo",
+    "rarity": "comum"
+  },
+  {
+    "id": "rena",
+    "name": "Rena / Caribu",
+    "scientificName": "Rangifer tarandus",
+    "icon": "🦌",
+    "color": "#b0bec5",
+    "rank": "species",
+    "parent": "cervo",
+    "rarity": "incomum",
+    "traits": { "colors": ["artico", "marrom-terroso"], "habitats": ["artico"] }
+  },
+  {
+    "id": "alce",
+    "name": "Alce",
+    "icon": "🫎",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "cervidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "alce-gigante",
+    "name": "Alce-Euroasiático",
+    "scientificName": "Alces alces",
+    "icon": "🫎",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "alce",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "strong-fat"], "height": ["muito-alto"], "habitats": ["floresta", "artico"] }
+  },
+  {
+    "id": "bovidae",
+    "name": "Bovídeos (Bois, Cabras, Ovelhas & Antílopes)",
+    "scientificName": "Bovidae",
+    "icon": "🐮",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "horns": ["curvos"],
+      "ears": ["caidas", "arredondadas"],
+      "tail": ["fina-e-flexivel"],
+      "eyes": ["horizontais"]
+    }
+  },
+  {
+    "id": "boi",
+    "name": "Boi & Bisão",
+    "icon": "🐮",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "bovidae",
+    "rarity": "comum",
+    "traits": { "morphology": ["built", "strong-fat"], "habitats": ["urbano", "savana"] }
+  },
+  {
+    "id": "boi-domestico",
+    "name": "Boi Doméstico",
+    "scientificName": "Bos taurus",
+    "icon": "🐮",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "boi",
+    "rarity": "comum"
+  },
+  {
+    "id": "boi-zebu",
+    "name": "Boi Zebu",
+    "scientificName": "Bos taurus indicus",
+    "icon": "🐂",
+    "color": "#8d6e63",
+    "rank": "variant",
+    "parent": "boi-domestico",
+    "variantType": "subspecies",
+    "rarity": "incomum"
+  },
+  {
+    "id": "boi-highland",
+    "name": "Boi Highland (Peludo)",
+    "icon": "🐂",
+    "color": "#d84315",
+    "rank": "variant",
+    "parent": "boi-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "colors": ["laranja", "marrom-terroso"] }
+  },
+  {
+    "id": "bisao-americano",
+    "name": "Bisão-Americano",
+    "scientificName": "Bison bison",
+    "icon": "🦬",
+    "color": "#4e342e",
+    "rank": "species",
+    "parent": "boi",
+    "rarity": "incomum",
+    "traits": { "morphology": ["colossal", "built"], "colors": ["marrom-terroso"], "habitats": ["savana", "montanha"] }
+  },
+  {
+    "id": "cabra",
+    "name": "Cabra & Antílope",
+    "icon": "🐐",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "bovidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "cabra-das-montanhas",
+    "name": "Cabra-Montês",
+    "scientificName": "Capra ibex",
+    "icon": "🐐",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "cabra",
+    "rarity": "comum",
+    "traits": { "morphology": ["fit", "athletic"], "habitats": ["montanha"] }
+  },
+  {
+    "id": "gazela-thomson",
+    "name": "Gazela-de-Thomson",
+    "scientificName": "Eudorcas thomsonii",
+    "icon": "🦌",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "cabra",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "habitats": ["savana"], "colors": ["dourado"] }
+  },
+  {
+    "id": "ovelha",
+    "name": "Ovelha",
+    "icon": "🐑",
+    "color": "#e0e0e0",
+    "rank": "group",
+    "parent": "bovidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "ovelha-merino",
+    "name": "Ovelha Merino",
+    "scientificName": "Ovis aries",
+    "icon": "🐑",
+    "color": "#e0e0e0",
+    "rank": "species",
+    "parent": "ovelha",
+    "rarity": "comum",
+    "traits": { "body-coverage": ["pelagem-longa"], "colors": ["albino", "pastel"], "habitats": ["montanha", "urbano"] }
+  },
+  {
+    "id": "suidae",
+    "name": "Suídeos (Porcos & Javalis)",
+    "scientificName": "Suidae",
+    "icon": "🐗",
+    "color": "#f48fb1",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "morphology": ["strong-fat", "compacto"],
+      "head-muzzle": ["focinho-curto"],
+      "ears": ["pontudas", "caidas"],
+      "tail": ["curta-e-arredondada"],
+      "habitats": ["floresta", "urbano"]
+    }
+  },
+  {
+    "id": "porco",
+    "name": "Porco & Javali",
+    "icon": "🐗",
+    "color": "#f48fb1",
+    "rank": "group",
+    "parent": "suidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "javali-europeu",
+    "name": "Javali-Europeu",
+    "scientificName": "Sus scrofa",
+    "icon": "🐗",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "porco",
+    "rarity": "incomum",
+    "traits": { "colors": ["marrom-terroso", "melanico"] }
+  },
+  {
+    "id": "porco-domestico",
+    "name": "Porco Doméstico",
+    "scientificName": "Sus domesticus",
+    "icon": "🐷",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "porco",
+    "rarity": "comum",
+    "traits": { "colors": ["rosa", "pastel"], "habitats": ["urbano"] }
+  },
+  {
+    "id": "giraffidae",
+    "name": "Girafídeos",
+    "scientificName": "Giraffidae",
+    "icon": "🦒",
+    "color": "#fbc02d",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "height": ["muito-alto"],
+      "morphology": ["toned", "skinny"],
+      "horns": ["retos"],
+      "color-patterns": ["manchado"],
+      "colors": ["dourado"],
+      "habitats": ["savana"]
+    }
+  },
+  {
+    "id": "girafa",
+    "name": "Girafa & Okapi",
+    "icon": "🦒",
+    "color": "#fbc02d",
+    "rank": "group",
+    "parent": "giraffidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "girafa-reticulada",
+    "name": "Girafa-Reticulada",
+    "scientificName": "Giraffa reticulata",
+    "icon": "🦒",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "girafa",
+    "rarity": "incomum"
+  },
+  {
+    "id": "okapi",
+    "name": "Ocapi",
+    "scientificName": "Okapia johnstoni",
+    "icon": "🦒",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "girafa",
+    "rarity": "raro",
+    "traits": { "color-patterns": ["listrado"], "colors": ["marrom-terroso"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "hippopotamidae",
+    "name": "Hipopotamídeos",
+    "scientificName": "Hippopotamidae",
+    "icon": "🦛",
+    "color": "#78909c",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["plantigrado", "aquatico"],
+      "morphology": ["strong-fat", "colossal"],
+      "body-coverage": ["pele"],
+      "ears": ["arredondadas"],
+      "colors": ["prateado"],
+      "habitats": ["agua-doce", "savana"]
+    }
+  },
+  {
+    "id": "hipopotamo",
+    "name": "Hipopótamo",
+    "icon": "🦛",
+    "color": "#78909c",
+    "rank": "group",
+    "parent": "hippopotamidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "hipopotamo-comum",
+    "name": "Hipopótamo-Comum",
+    "scientificName": "Hippopotamus amphibius",
+    "icon": "🦛",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "hipopotamo",
+    "rarity": "incomum"
+  },
+  {
+    "id": "camelidae",
+    "name": "Camelídeos",
+    "scientificName": "Camelidae",
+    "icon": "🐫",
+    "color": "#d7ccc8",
+    "rank": "family",
+    "parent": "artiodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "height": ["alto"],
+      "colors": ["dourado", "marrom-terroso"],
+      "habitats": ["deserto", "montanha"]
+    }
+  },
+  {
+    "id": "camelo-lhama",
+    "name": "Camelo, Lhama & Alpaca",
+    "icon": "🐫",
+    "color": "#d7ccc8",
+    "rank": "group",
+    "parent": "camelidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "camelo-bactriano",
+    "name": "Camelo-Bactriano",
+    "scientificName": "Camelus bactrianus",
+    "icon": "🐫",
+    "color": "#c5a880",
+    "rank": "species",
+    "parent": "camelo-lhama",
+    "rarity": "incomum",
+    "traits": { "habitats": ["deserto"] }
+  },
+  {
+    "id": "lhama",
+    "name": "Lhama",
+    "scientificName": "Lama glama",
+    "icon": "🦙",
+    "color": "#e0e0e0",
+    "rank": "species",
+    "parent": "camelo-lhama",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "habitats": ["montanha"] }
+  },
+  {
+    "id": "perissodactyla",
+    "name": "Perissodáctilos (Cascos Ímpares)",
+    "scientificName": "Perissodactyla",
+    "icon": "🐴",
+    "color": "#8d6e63",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "equidae",
+    "name": "Equídeos",
+    "scientificName": "Equidae",
+    "icon": "🐴",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "perissodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "mane-hair": ["longo"],
+      "ears": ["pontudas"],
+      "head-muzzle": ["alongada"],
+      "morphology": ["athletic", "fit"],
+      "height": ["alto"]
+    }
+  },
+  {
+    "id": "cavalo",
+    "name": "Cavalo & Burro",
+    "icon": "🐴",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "equidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "cavalo-domestico",
+    "name": "Cavalo",
+    "scientificName": "Equus ferus caballus",
+    "icon": "🐴",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "cavalo",
+    "rarity": "comum",
+    "traits": { "colors": ["marrom-terroso", "melanico", "albino"], "habitats": ["savana", "urbano"] }
+  },
+  {
+    "id": "cavalo-mustang",
+    "name": "Cavalo Mustang",
+    "icon": "🐎",
+    "color": "#6d4c41",
+    "rank": "variant",
+    "parent": "cavalo-domestico",
+    "variantType": "breed",
+    "rarity": "comum"
+  },
+  {
+    "id": "cavalo-arabe",
+    "name": "Cavalo Árabe",
+    "icon": "🐎",
+    "color": "#d7ccc8",
+    "rank": "variant",
+    "parent": "cavalo-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "habitats": ["deserto"] }
+  },
+  {
+    "id": "cavalo-friesian",
+    "name": "Cavalo Friesian",
+    "icon": "🐎",
+    "color": "#212121",
+    "rank": "variant",
+    "parent": "cavalo-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "colors": ["melanico"], "morphology": ["built", "athletic"] }
+  },
+  {
+    "id": "cavalo-clydesdale",
+    "name": "Cavalo Clydesdale",
+    "icon": "🐎",
+    "color": "#795548",
+    "rank": "variant",
+    "parent": "cavalo-domestico",
+    "variantType": "breed",
+    "rarity": "incomum",
+    "traits": { "morphology": ["colossal", "built"], "height": ["muito-alto"] }
+  },
+  {
+    "id": "zebra",
+    "name": "Zebra",
+    "icon": "🦓",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "equidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "zebra-das-planicies",
+    "name": "Zebra-das-Planícies",
+    "scientificName": "Equus quagga",
+    "icon": "🦓",
+    "color": "#455a64",
+    "rank": "species",
+    "parent": "zebra",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["listrado"], "colors": ["albino", "melanico"], "habitats": ["savana"] }
+  },
+  {
+    "id": "rhinocerotidae",
+    "name": "Rinocerontídeos",
+    "scientificName": "Rhinocerotidae",
+    "icon": "🦏",
+    "color": "#78909c",
+    "rank": "family",
+    "parent": "perissodactyla",
+    "traits": {
+      "locomotion": ["unguligrado"],
+      "morphology": ["built", "strong-fat", "colossal"],
+      "body-coverage": ["pele"],
+      "horns": ["retos"],
+      "colors": ["prateado"],
+      "habitats": ["savana"]
+    }
+  },
+  {
+    "id": "rinoceronte",
+    "name": "Rinoceronte",
+    "icon": "🦏",
+    "color": "#78909c",
+    "rank": "group",
+    "parent": "rhinocerotidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "rinoceronte-branco",
+    "name": "Rinoceronte-Branco",
+    "scientificName": "Ceratotherium simum",
+    "icon": "🦏",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "rinoceronte",
+    "rarity": "raro"
+  },
+  {
+    "id": "tapiridae",
+    "name": "Tapirídeos (Antas)",
+    "scientificName": "Tapiridae",
+    "icon": "🐽",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "perissodactyla"
+  },
+  {
+    "id": "anta-grp",
+    "name": "Anta",
+    "icon": "🐽",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "tapiridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "anta-brasileira",
+    "name": "Anta-Brasileira",
+    "scientificName": "Tapirus terrestris",
+    "icon": "🐽",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "anta-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["strong-fat", "compacto"], "habitats": ["floresta", "agua-doce"] }
+  },
+  {
+    "id": "proboscidea",
+    "name": "Proboscídeos",
+    "scientificName": "Proboscidea",
+    "icon": "🐘",
+    "color": "#78909c",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "elephantidae",
+    "name": "Elefantídeos",
+    "scientificName": "Elephantidae",
+    "icon": "🐘",
+    "color": "#78909c",
+    "rank": "family",
+    "parent": "proboscidea",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "morphology": ["colossal", "strong-fat"],
+      "height": ["muito-alto"],
+      "ears": ["arredondadas", "caidas"],
+      "body-coverage": ["pele"],
+      "colors": ["prateado"],
+      "habitats": ["savana", "floresta"]
+    }
+  },
+  {
+    "id": "elefante",
+    "name": "Elefante",
+    "icon": "🐘",
+    "color": "#78909c",
+    "rank": "group",
+    "parent": "elephantidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "elefante-africano",
+    "name": "Elefante-Africano",
+    "scientificName": "Loxodonta africana",
+    "icon": "🐘",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "elefante",
+    "rarity": "incomum",
+    "traits": { "habitats": ["savana"] }
+  },
+  {
+    "id": "elefante-asiatico",
+    "name": "Elefante-Asiático",
+    "scientificName": "Elephas maximus",
+    "icon": "🐘",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "elefante",
+    "rarity": "incomum",
+    "traits": { "habitats": ["floresta"] }
+  },
+  {
+    "id": "lagomorpha",
+    "name": "Lagomorfos",
+    "scientificName": "Lagomorpha",
+    "icon": "🐰",
+    "color": "#f8bbd0",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "leporidae",
+    "name": "Leporídeos",
+    "scientificName": "Leporidae",
+    "icon": "🐰",
+    "color": "#f8bbd0",
+    "rank": "family",
+    "parent": "lagomorpha",
+    "traits": {
+      "locomotion": ["digitigrado"],
+      "ears": ["pontudas", "caidas"],
+      "tail": ["curta-e-arredondada"],
+      "morphology": ["skinny", "toned", "compacto"],
+      "height": ["baixo"],
+      "colors": ["pastel", "albino", "marrom-terroso"]
+    }
+  },
+  {
+    "id": "coelho",
+    "name": "Coelho",
+    "icon": "🐰",
+    "color": "#f8bbd0",
+    "rank": "group",
+    "parent": "leporidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "coelho-europeu",
+    "name": "Coelho-Europeu",
+    "scientificName": "Oryctolagus cuniculus",
+    "icon": "🐰",
+    "color": "#f8bbd0",
+    "rank": "species",
+    "parent": "coelho",
+    "rarity": "comum",
+    "traits": { "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "coelho-lop",
+    "name": "Coelho Holland Lop",
+    "icon": "🐰",
+    "color": "#ffe0b2",
+    "rank": "variant",
+    "parent": "coelho-europeu",
+    "variantType": "breed",
+    "rarity": "comum",
+    "traits": { "ears": ["caidas"], "morphology": ["compacto"] }
+  },
+  {
+    "id": "coelho-do-deserto",
+    "name": "Coelho-do-Deserto",
+    "scientificName": "Sylvilagus audubonii",
+    "icon": "🐰",
+    "color": "#ffe0b2",
+    "rank": "species",
+    "parent": "coelho",
+    "rarity": "incomum",
+    "traits": { "habitats": ["deserto"] }
+  },
+  {
+    "id": "lebre",
+    "name": "Lebre",
+    "icon": "🐇",
+    "color": "#d7ccc8",
+    "rank": "group",
+    "parent": "leporidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "lebre-europeia",
+    "name": "Lebre-Europeia",
+    "scientificName": "Lepus europaeus",
+    "icon": "🐇",
+    "color": "#bcaaa4",
+    "rank": "species",
+    "parent": "lebre",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "habitats": ["floresta", "savana"] }
+  },
+  {
+    "id": "lebre-artica",
+    "name": "Lebre-Ártica",
+    "scientificName": "Lepus arcticus",
+    "icon": "🐇",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "lebre",
+    "rarity": "raro",
+    "traits": { "colors": ["albino", "artico"], "habitats": ["artico"] }
+  },
+  {
+    "id": "rodentia",
+    "name": "Roedores",
+    "scientificName": "Rodentia",
+    "icon": "🐭",
+    "color": "#bcaaa4",
+    "rank": "order",
+    "parent": "mammalia",
+    "traits": {
+      "locomotion": ["plantigrado"],
+      "ears": ["arredondadas"],
+      "head-muzzle": ["focinho-curto"]
+    }
+  },
+  {
+    "id": "muridae",
+    "name": "Murídeos & Cricetídeos (Ratos & Hamsters)",
+    "scientificName": "Muridae / Cricetidae",
+    "icon": "🐭",
+    "color": "#90a4ae",
+    "rank": "family",
+    "parent": "rodentia",
+    "traits": {
+      "morphology": ["skinny", "compacto"],
+      "height": ["muito-baixo", "baixo"],
+      "tail": ["fina-e-flexivel"],
+      "habitats": ["urbano", "noturno"]
+    }
+  },
+  {
+    "id": "rato",
+    "name": "Rato, Camundongo & Hamster",
+    "icon": "🐭",
+    "color": "#90a4ae",
+    "rank": "group",
+    "parent": "muridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "rato-domestico",
+    "name": "Rato Doméstico",
+    "scientificName": "Rattus norvegicus",
+    "icon": "🐀",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "rato",
+    "rarity": "comum"
+  },
+  {
+    "id": "camundongo",
+    "name": "Camundongo",
+    "scientificName": "Mus musculus",
+    "icon": "🐭",
+    "color": "#cfd8dc",
+    "rank": "species",
+    "parent": "rato",
+    "rarity": "comum"
+  },
+  {
+    "id": "hamster-sirio",
+    "name": "Hamster-Sírio",
+    "scientificName": "Mesocricetus auratus",
+    "icon": "🐹",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "rato",
+    "rarity": "comum",
+    "traits": { "tail": ["curta-e-arredondada"], "colors": ["dourado", "laranja"] }
+  },
+  {
+    "id": "sciuridae",
+    "name": "Esquilos & Marmotas (Sciuridae)",
+    "scientificName": "Sciuridae",
+    "icon": "🐿️",
+    "color": "#d84315",
+    "rank": "family",
+    "parent": "rodentia",
+    "traits": {
+      "tail": ["longa-e-peluda"],
+      "morphology": ["skinny", "toned"],
+      "height": ["baixo"],
+      "colors": ["laranja", "marrom-terroso"],
+      "habitats": ["floresta", "urbano"]
+    }
+  },
+  {
+    "id": "esquilo",
+    "name": "Esquilo & Marmota",
+    "icon": "🐿️",
+    "color": "#d84315",
+    "rank": "group",
+    "parent": "sciuridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "esquilo-vermelho",
+    "name": "Esquilo-Vermelho",
+    "scientificName": "Sciurus vulgaris",
+    "icon": "🐿️",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "esquilo",
+    "rarity": "comum",
+    "traits": { "ears": ["tufted"] }
+  },
+  {
+    "id": "marmota-alpina",
+    "name": "Marmota-Alpina",
+    "scientificName": "Marmota marmota",
+    "icon": "🐿️",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "esquilo",
+    "rarity": "incomum",
+    "traits": { "morphology": ["compacto", "strong-fat"], "habitats": ["montanha"] }
+  },
+  {
+    "id": "castoridae",
+    "name": "Castorídeos",
+    "scientificName": "Castoridae",
+    "icon": "🦫",
+    "color": "#6d4c41",
+    "rank": "family",
+    "parent": "rodentia",
+    "traits": {
+      "morphology": ["strong-fat", "compacto"],
+      "tail": ["curta-e-arredondada"],
+      "colors": ["marrom-terroso"],
+      "habitats": ["agua-doce", "floresta"]
+    }
+  },
+  {
+    "id": "castor",
+    "name": "Castor",
+    "icon": "🦫",
+    "color": "#6d4c41",
+    "rank": "group",
+    "parent": "castoridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "castor-americano",
+    "name": "Castor-Americano",
+    "scientificName": "Castor canadensis",
+    "icon": "🦫",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "castor",
+    "rarity": "incomum"
+  },
+  {
+    "id": "caviidae",
+    "name": "Caviídeos & Chinchilas",
+    "scientificName": "Caviidae / Chinchillidae",
+    "icon": "🦫",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "rodentia",
+    "traits": { "morphology": ["compacto", "strong-fat"], "colors": ["marrom-terroso", "prateado"] }
+  },
+  {
+    "id": "capivara-grp",
+    "name": "Capivara & Chinchila",
+    "icon": "🦫",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "caviidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "capivara",
+    "name": "Capivara",
+    "scientificName": "Hydrochoerus hydrochaeris",
+    "icon": "🦫",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "capivara-grp",
+    "rarity": "incomum",
+    "traits": { "tail": ["sem-cauda"], "habitats": ["agua-doce", "floresta"] }
+  },
+  {
+    "id": "chinchila",
+    "name": "Chinchila",
+    "scientificName": "Chinchilla lanigera",
+    "icon": "🐭",
+    "color": "#b0bec5",
+    "rank": "species",
+    "parent": "capivara-grp",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "colors": ["prateado"], "habitats": ["montanha", "noturno"] }
+  },
+  {
+    "id": "hystricidae",
+    "name": "Porcos-Espinhos",
+    "scientificName": "Hystricidae",
+    "icon": "🦔",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "rodentia"
+  },
+  {
+    "id": "porco-espinho-grp",
+    "name": "Porco-Espinho",
+    "icon": "🦔",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "hystricidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "porco-espinho",
+    "name": "Porco-Espinho-Comum",
+    "scientificName": "Hystrix cristata",
+    "icon": "🦔",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "porco-espinho-grp",
+    "rarity": "incomum",
+    "traits": { "ornamental-structures": ["espinhos"], "colors": ["marrom-terroso", "albino"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "primates",
+    "name": "Primatas",
+    "scientificName": "Primates",
+    "icon": "🐒",
+    "color": "#8d6e63",
+    "rank": "order",
+    "parent": "mammalia",
+    "traits": {
+      "locomotion": ["plantigrado", "bipede"],
+      "ears": ["arredondadas"],
+      "head-muzzle": ["arredondada", "focinho-curto"]
+    }
+  },
+  {
+    "id": "cebidae",
+    "name": "Macacos, Lêmures & Babuínos",
+    "scientificName": "Cebidae / Lemuridae / Cercopithecidae",
+    "icon": "🐒",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "primates",
+    "traits": { "tail": ["fina-e-flexivel", "longa-e-peluda"], "morphology": ["toned", "fit"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "macaco-lemure",
+    "name": "Macaco & Lêmure",
+    "icon": "🐒",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "cebidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "macaco-prego",
+    "name": "Macaco-Prego",
+    "scientificName": "Sapajus apella",
+    "icon": "🐒",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "macaco-lemure",
+    "rarity": "comum"
+  },
+  {
+    "id": "lemure-cauda-anelada",
+    "name": "Lêmure-de-Cauda-Anelada",
+    "scientificName": "Lemur catta",
+    "icon": "🐒",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "macaco-lemure",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["listrado", "mascara"], "colors": ["prateado"] }
+  },
+  {
+    "id": "mandril",
+    "name": "Mandril",
+    "scientificName": "Mandrillus sphinx",
+    "icon": "🐒",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "macaco-lemure",
+    "rarity": "raro",
+    "traits": { "morphology": ["athletic", "built"], "colors": ["tropical", "azul", "vermelho"] }
+  },
+  {
+    "id": "hominidae",
+    "name": "Hominídeos (Grandes Símios)",
+    "scientificName": "Hominidae",
+    "icon": "🦍",
+    "color": "#455a64",
+    "rank": "family",
+    "parent": "primates"
+  },
+  {
+    "id": "gorila-grp",
+    "name": "Gorila, Chimpanzé & Orangotango",
+    "icon": "🦍",
+    "color": "#455a64",
+    "rank": "group",
+    "parent": "hominidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "gorila",
+    "name": "Gorila-das-Montanhas",
+    "scientificName": "Gorilla beringei",
+    "icon": "🦍",
+    "color": "#37474f",
+    "rank": "species",
+    "parent": "gorila-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "hipertrofia-extrema"], "tail": ["sem-cauda"], "colors": ["melanico", "prateado"], "habitats": ["floresta", "montanha"] }
+  },
+  {
+    "id": "orangotango",
+    "name": "Orangotango",
+    "scientificName": "Pongo pygmaeus",
+    "icon": "🦧",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "gorila-grp",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "tail": ["sem-cauda"], "colors": ["laranja"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "marsupialia",
+    "name": "Marsupiais",
+    "scientificName": "Marsupialia",
+    "icon": "🦘",
+    "color": "#d88c51",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "macropodidae",
+    "name": "Macropodídeos (Cangurus)",
+    "scientificName": "Macropodidae",
+    "icon": "🦘",
+    "color": "#d88c51",
+    "rank": "family",
+    "parent": "marsupialia",
+    "traits": {
+      "locomotion": ["digitigrado", "bipede"],
+      "ears": ["pontudas"],
+      "tail": ["fina-e-flexivel"],
+      "morphology": ["athletic", "fit"],
+      "colors": ["laranja", "marrom-terroso"],
+      "habitats": ["savana", "deserto"]
+    }
+  },
+  {
+    "id": "canguru",
+    "name": "Canguru",
+    "icon": "🦘",
+    "color": "#d88c51",
+    "rank": "group",
+    "parent": "macropodidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "canguru-vermelho",
+    "name": "Canguru-Vermelho",
+    "scientificName": "Osphranter rufus",
+    "icon": "🦘",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "canguru",
+    "rarity": "incomum"
+  },
+  {
+    "id": "phascolarctidae",
+    "name": "Fascolarctídeos (Coalas)",
+    "scientificName": "Phascolarctidae",
+    "icon": "🐨",
+    "color": "#90a4ae",
+    "rank": "family",
+    "parent": "marsupialia"
+  },
+  {
+    "id": "coala-grp",
+    "name": "Coala",
+    "icon": "🐨",
+    "color": "#90a4ae",
+    "rank": "group",
+    "parent": "phascolarctidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "coala",
+    "name": "Coala",
+    "scientificName": "Phascolarctos cinereus",
+    "icon": "🐨",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "coala-grp",
+    "rarity": "incomum",
+    "traits": { "ears": ["arredondadas", "tufted"], "tail": ["sem-cauda"], "morphology": ["compacto"], "colors": ["prateado"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "didelphidae",
+    "name": "Didelfídeos (Gambás-Opossum)",
+    "scientificName": "Didelphidae",
+    "icon": "🐭",
+    "color": "#b0bec5",
+    "rank": "family",
+    "parent": "marsupialia"
+  },
+  {
+    "id": "opossum",
+    "name": "Opossum / Saruê",
+    "icon": "🐭",
+    "color": "#b0bec5",
+    "rank": "group",
+    "parent": "didelphidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "opossum-virginiano",
+    "name": "Opossum-da-Virgínia",
+    "scientificName": "Didelphis virginiana",
+    "icon": "🐭",
+    "color": "#b0bec5",
+    "rank": "species",
+    "parent": "opossum",
+    "rarity": "comum",
+    "traits": { "tail": ["fina-e-flexivel"], "head-muzzle": ["focinho-longo"], "colors": ["prateado", "albino"], "habitats": ["noturno", "urbano", "floresta"] }
+  },
+  {
+    "id": "xenarthra-eulipotyphla",
+    "name": "Preguiças, Tatus, Ouriços & Pangolins",
+    "icon": "🦔",
+    "color": "#8d6e63",
+    "rank": "order",
+    "parent": "mammalia"
+  },
+  {
+    "id": "bradypodidae",
+    "name": "Bradipodídeos (Preguiças)",
+    "scientificName": "Bradypodidae",
+    "icon": "🦥",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "xenarthra-eulipotyphla"
+  },
+  {
+    "id": "preguica-grp",
+    "name": "Bicho-Preguiça",
+    "icon": "🦥",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "bradypodidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "preguica-tres-dedos",
+    "name": "Preguiça-de-Três-Dedos",
+    "scientificName": "Bradypus tridactylus",
+    "icon": "🦥",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "preguica-grp",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["pelagem-longa"], "color-patterns": ["mascara"], "tail": ["curta-e-arredondada"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "erinaceidae",
+    "name": "Erinaceídeos (Ouriços)",
+    "scientificName": "Erinaceidae",
+    "icon": "🦔",
+    "color": "#a1887f",
+    "rank": "family",
+    "parent": "xenarthra-eulipotyphla"
+  },
+  {
+    "id": "ourico-grp",
+    "name": "Ouriço",
+    "icon": "🦔",
+    "color": "#a1887f",
+    "rank": "group",
+    "parent": "erinaceidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "ourico-terrestre",
+    "name": "Ouriço-Europeu",
+    "scientificName": "Erinaceus europaeus",
+    "icon": "🦔",
+    "color": "#a1887f",
+    "rank": "species",
+    "parent": "ourico-grp",
+    "rarity": "comum",
+    "traits": { "morphology": ["compacto"], "height": ["baixo"], "ornamental-structures": ["espinhos"], "tail": ["curta-e-arredondada"], "habitats": ["floresta", "urbano", "noturno"] }
+  },
+  {
+    "id": "dasypodidae",
+    "name": "Tatus & Tamanduás",
+    "scientificName": "Dasypodidae / Myrmecophagidae",
+    "icon": "🐾",
+    "color": "#a1887f",
+    "rank": "family",
+    "parent": "xenarthra-eulipotyphla"
+  },
+  {
+    "id": "tatu-tamandua",
+    "name": "Tatu & Tamanduá",
+    "icon": "🐾",
+    "color": "#a1887f",
+    "rank": "group",
+    "parent": "dasypodidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tatu-bola",
+    "name": "Tatu-Bola",
+    "scientificName": "Tolypeutes tricinctus",
+    "icon": "🐾",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "tatu-tamandua",
+    "rarity": "incomum",
+    "traits": { "body-coverage": ["escamas", "quitina"], "morphology": ["compacto"], "habitats": ["savana", "deserto"] }
+  },
+  {
+    "id": "tamandua-bandeira",
+    "name": "Tamanduá-Bandeira",
+    "scientificName": "Myrmecophaga tridactyla",
+    "icon": "🐾",
+    "color": "#5d4037",
+    "rank": "species",
+    "parent": "tatu-tamandua",
+    "rarity": "raro",
+    "traits": { "head-muzzle": ["focinho-longo"], "tail": ["longa-e-peluda"], "color-patterns": ["contrastante"], "habitats": ["savana", "floresta"] }
+  },
+  {
+    "id": "manidae",
+    "name": "Manídeos (Pangolins)",
+    "scientificName": "Manidae",
+    "icon": "🐾",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "xenarthra-eulipotyphla"
+  },
+  {
+    "id": "pangolim-grp",
+    "name": "Pangolim",
+    "icon": "🐾",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "manidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "pangolim",
+    "name": "Pangolim-Gigante",
+    "scientificName": "Smutsia gigantea",
+    "icon": "🐾",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "pangolim-grp",
+    "rarity": "raro",
+    "traits": { "body-coverage": ["escamas"], "tail": ["fina-e-flexivel"], "habitats": ["floresta", "noturno"] }
+  }
+]

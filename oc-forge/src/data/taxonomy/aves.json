@@ -1,0 +1,683 @@
+[
+  {
+    "id": "aves",
+    "name": "Aves",
+    "scientificName": "Aves",
+    "icon": "🦅",
+    "color": "#a078ff",
+    "rank": "class",
+    "parent": null,
+    "rarity": "comum",
+    "traits": {
+      "locomotion": ["bipede", "digitigrado"],
+      "head-muzzle": ["bico"],
+      "ears": ["sem-orelhas"],
+      "wings": ["plumadas"],
+      "body-coverage": ["penas"],
+      "tail": ["curta-e-arredondada"],
+      "horns": ["sem-chifres"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "accipitridae",
+    "name": "Accipitrídeos, Falconídeos & Secretários",
+    "scientificName": "Accipitridae / Falconidae / Sagittariidae",
+    "icon": "🦅",
+    "color": "#b71c1c",
+    "rank": "family",
+    "parent": "aves",
+    "traits": {
+      "morphology": ["fit", "athletic"],
+      "eye-color": ["amarelo"],
+      "colors": ["marrom-terroso", "dourado"],
+      "habitats": ["montanha", "floresta"]
+    }
+  },
+  {
+    "id": "aguia",
+    "name": "Águia & Condor",
+    "icon": "🦅",
+    "color": "#b71c1c",
+    "rank": "group",
+    "parent": "accipitridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "aguia-careca",
+    "name": "Águia-Careca",
+    "scientificName": "Haliaeetus leucocephalus",
+    "icon": "🦅",
+    "color": "#795548",
+    "rank": "species",
+    "parent": "aguia",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["contrastante"], "colors": ["marrom-terroso", "albino"] }
+  },
+  {
+    "id": "aguia-real",
+    "name": "Águia-Real",
+    "scientificName": "Aquila chrysaetos",
+    "icon": "🦅",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "aguia",
+    "rarity": "incomum"
+  },
+  {
+    "id": "condor-andino",
+    "name": "Condor-dos-Andes",
+    "scientificName": "Vultur gryphus",
+    "icon": "🦅",
+    "color": "#37474f",
+    "rank": "species",
+    "parent": "aguia",
+    "rarity": "raro",
+    "traits": { "colors": ["melanico", "albino"], "habitats": ["montanha"] }
+  },
+  {
+    "id": "falcao",
+    "name": "Falcão & Secretário",
+    "icon": "🦅",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "accipitridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "falcao-peregrino",
+    "name": "Falcão-Peregrino",
+    "scientificName": "Falco peregrinus",
+    "icon": "🦅",
+    "color": "#546e7a",
+    "rank": "species",
+    "parent": "falcao",
+    "rarity": "comum",
+    "traits": { "morphology": ["toned", "fit"], "color-patterns": ["mascara", "listrado"], "habitats": ["montanha", "urbano"] }
+  },
+  {
+    "id": "ave-secretario",
+    "name": "Ave-Secretário",
+    "scientificName": "Sagittarius serpentarius",
+    "icon": "🦅",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "falcao",
+    "rarity": "raro",
+    "traits": { "proportions": ["pernas-longas"], "ornamental-structures": ["cristas"], "colors": ["prateado", "laranja"], "habitats": ["savana"] }
+  },
+  {
+    "id": "strigidae",
+    "name": "Strigídeos (Corujas)",
+    "scientificName": "Strigidae / Tytonidae",
+    "icon": "🦉",
+    "color": "#5d4037",
+    "rank": "family",
+    "parent": "aves",
+    "traits": {
+      "ears": ["tufted", "sem-orelhas"],
+      "eyes": ["redondos"],
+      "eye-color": ["amarelo"],
+      "morphology": ["compacto", "fit"],
+      "habitats": ["noturno", "floresta"]
+    }
+  },
+  {
+    "id": "coruja",
+    "name": "Coruja",
+    "icon": "🦉",
+    "color": "#5d4037",
+    "rank": "group",
+    "parent": "strigidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "coruja-buraqueira",
+    "name": "Coruja-Buraqueira",
+    "scientificName": "Athene cunicularia",
+    "icon": "🦉",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "coruja",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["manchado"], "colors": ["marrom-terroso"] }
+  },
+  {
+    "id": "coruja-das-neves",
+    "name": "Coruja-das-Neves",
+    "scientificName": "Bubo scandiacus",
+    "icon": "🦉",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "coruja",
+    "rarity": "incomum",
+    "traits": { "colors": ["albino", "artico"], "habitats": ["artico", "noturno"] }
+  },
+  {
+    "id": "coruja-das-torres",
+    "name": "Coruja-das-Torres (Suindara)",
+    "scientificName": "Tyto alba",
+    "icon": "🦉",
+    "color": "#ffe0b2",
+    "rank": "species",
+    "parent": "coruja",
+    "rarity": "comum",
+    "traits": { "colors": ["albino", "dourado"], "habitats": ["noturno", "urbano"] }
+  },
+  {
+    "id": "corvidae",
+    "name": "Corvídeos",
+    "scientificName": "Corvidae",
+    "icon": "🐦‍⬛",
+    "color": "#37474f",
+    "rank": "family",
+    "parent": "aves",
+    "traits": {
+      "morphology": ["toned", "skinny"],
+      "colors": ["melanico", "noturno"],
+      "habitats": ["floresta", "urbano", "noturno"]
+    }
+  },
+  {
+    "id": "corvo",
+    "name": "Corvo, Gralha & Pega",
+    "icon": "🐦‍⬛",
+    "color": "#37474f",
+    "rank": "group",
+    "parent": "corvidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "corvo-comum",
+    "name": "Corvo-Comum",
+    "scientificName": "Corvus corax",
+    "icon": "🐦‍⬛",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "corvo",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["uniforme"], "colors": ["melanico"] }
+  },
+  {
+    "id": "pega-azul",
+    "name": "Gaio-Azul",
+    "scientificName": "Cyanocitta cristata",
+    "icon": "🐦",
+    "color": "#1e88e5",
+    "rank": "species",
+    "parent": "corvo",
+    "rarity": "incomum",
+    "traits": { "colors": ["azul"], "color-patterns": ["contrastante"], "ornamental-structures": ["cristas"] }
+  },
+  {
+    "id": "pega-europeia",
+    "name": "Pega-Rabuda",
+    "scientificName": "Pica pica",
+    "icon": "🐦‍⬛",
+    "color": "#546e7a",
+    "rank": "species",
+    "parent": "corvo",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["contrastante"], "colors": ["melanico", "albino"] }
+  },
+  {
+    "id": "laridae",
+    "name": "Larídeos (Gaivotas & Albatrozes)",
+    "scientificName": "Laridae / Diomedeidae",
+    "icon": "🕊️",
+    "color": "#cfd8dc",
+    "rank": "family",
+    "parent": "aves",
+    "traits": { "color-patterns": ["contrastante"], "colors": ["albino", "prateado"], "habitats": ["mar", "urbano"] }
+  },
+  {
+    "id": "gaivota",
+    "name": "Gaivota",
+    "icon": "🕊️",
+    "color": "#cfd8dc",
+    "rank": "group",
+    "parent": "laridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "gaivota-prateada",
+    "name": "Gaivota-Prateada",
+    "scientificName": "Larus argentatus",
+    "icon": "🕊️",
+    "color": "#cfd8dc",
+    "rank": "species",
+    "parent": "gaivota",
+    "rarity": "comum"
+  },
+  {
+    "id": "psittacidae",
+    "name": "Psitacídeos (Papagaios, Araras & Calopsitas)",
+    "scientificName": "Psittacidae / Cacatuidae",
+    "icon": "🦜",
+    "color": "#2e7d32",
+    "rank": "family",
+    "parent": "aves",
+    "traits": { "color-patterns": ["contrastante", "gradiente"], "colors": ["tropical", "verde", "azul", "vermelho"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "papagaio",
+    "name": "Papagaio & Calopsita",
+    "icon": "🦜",
+    "color": "#2e7d32",
+    "rank": "group",
+    "parent": "psittacidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "papagaio-verdadeiro",
+    "name": "Papagaio-Verdadeiro",
+    "scientificName": "Amazona aestiva",
+    "icon": "🦜",
+    "color": "#2e7d32",
+    "rank": "species",
+    "parent": "papagaio",
+    "rarity": "comum",
+    "traits": { "colors": ["verde", "tropical"] }
+  },
+  {
+    "id": "calopsita",
+    "name": "Calopsita",
+    "scientificName": "Nymphicus hollandicus",
+    "icon": "🦜",
+    "color": "#ffd54f",
+    "rank": "species",
+    "parent": "papagaio",
+    "rarity": "comum",
+    "traits": { "ornamental-structures": ["cristas"], "colors": ["dourado", "prateado"], "habitats": ["urbano", "savana"] }
+  },
+  {
+    "id": "cacatua",
+    "name": "Cacatua-de-Crista",
+    "scientificName": "Cacatua galerita",
+    "icon": "🦜",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "papagaio",
+    "rarity": "incomum",
+    "traits": { "ornamental-structures": ["cristas"], "colors": ["albino", "dourado"] }
+  },
+  {
+    "id": "arara",
+    "name": "Arara",
+    "icon": "🦜",
+    "color": "#e91e63",
+    "rank": "group",
+    "parent": "psittacidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "arara-azul",
+    "name": "Arara-Azul",
+    "scientificName": "Anodorhynchus hyacinthinus",
+    "icon": "🦜",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "arara",
+    "rarity": "raro",
+    "traits": { "colors": ["azul"] }
+  },
+  {
+    "id": "arara-vermelha",
+    "name": "Arara-Vermelha",
+    "scientificName": "Ara chloropterus",
+    "icon": "🦜",
+    "color": "#c62828",
+    "rank": "species",
+    "parent": "arara",
+    "rarity": "incomum",
+    "traits": { "colors": ["vermelho", "tropical"] }
+  },
+  {
+    "id": "anatidae",
+    "name": "Anatídeos (Patos & Cisnes)",
+    "scientificName": "Anatidae",
+    "icon": "🦆",
+    "color": "#1565c0",
+    "rank": "family",
+    "parent": "aves",
+    "traits": { "habitats": ["agua-doce", "urbano"] }
+  },
+  {
+    "id": "pato",
+    "name": "Pato",
+    "icon": "🦆",
+    "color": "#1565c0",
+    "rank": "group",
+    "parent": "anatidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "pato-real",
+    "name": "Pato-Real",
+    "scientificName": "Anas platyrhynchos",
+    "icon": "🦆",
+    "color": "#2e7d32",
+    "rank": "species",
+    "parent": "pato",
+    "rarity": "comum",
+    "traits": { "colors": ["verde", "marrom-terroso"] }
+  },
+  {
+    "id": "pato-mandarim",
+    "name": "Pato-Mandarim",
+    "scientificName": "Aix galericulata",
+    "icon": "🦆",
+    "color": "#fb8c00",
+    "rank": "species",
+    "parent": "pato",
+    "rarity": "incomum",
+    "traits": { "colors": ["tropical", "laranja"] }
+  },
+  {
+    "id": "cisne",
+    "name": "Cisne",
+    "icon": "🦢",
+    "color": "#eceff1",
+    "rank": "group",
+    "parent": "anatidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "cisne-branco",
+    "name": "Cisne-Branco",
+    "scientificName": "Cygnus olor",
+    "icon": "🦢",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "cisne",
+    "rarity": "incomum",
+    "traits": { "colors": ["albino"], "morphology": ["toned", "skinny"] }
+  },
+  {
+    "id": "cisne-negro",
+    "name": "Cisne-Negro",
+    "scientificName": "Cygnus atratus",
+    "icon": "🦢",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "cisne",
+    "rarity": "raro",
+    "traits": { "colors": ["melanico", "vermelho"] }
+  },
+  {
+    "id": "struthionidae",
+    "name": "Ratitas (Avestruzes, Casuares & Kiwis)",
+    "scientificName": "Struthionidae / Casuariidae / Apterygidae",
+    "icon": "🦤",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "avestruz",
+    "name": "Avestruz, Casuar & Kiwi",
+    "icon": "🦤",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "struthionidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "avestruz-comum",
+    "name": "Avestruz-Comum",
+    "scientificName": "Struthio camelus",
+    "icon": "🦤",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "avestruz",
+    "rarity": "incomum",
+    "traits": { "height": ["muito-alto"], "proportions": ["pernas-longas"], "wings": ["penosas"], "habitats": ["savana"] }
+  },
+  {
+    "id": "casuar",
+    "name": "Casuar-do-Sul",
+    "scientificName": "Casuarius casuarius",
+    "icon": "🦤",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "avestruz",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["cristas"], "colors": ["melanico", "azul"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "scientificName": "Apteryx australis",
+    "icon": "🥝",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "avestruz",
+    "rarity": "raro",
+    "traits": { "morphology": ["compacto"], "height": ["muito-baixo"], "wings": ["sem-asas"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "spheniscidae",
+    "name": "Esfeniscídeos (Pinguins)",
+    "scientificName": "Spheniscidae",
+    "icon": "🐧",
+    "color": "#263238",
+    "rank": "family",
+    "parent": "aves",
+    "traits": {
+      "locomotion": ["bipede", "aquatico"],
+      "wings": ["penosas"],
+      "morphology": ["compacto", "strong-fat"],
+      "color-patterns": ["contrastante"],
+      "colors": ["artico", "melanico"],
+      "habitats": ["artico", "mar"]
+    }
+  },
+  {
+    "id": "pinguim",
+    "name": "Pinguim",
+    "icon": "🐧",
+    "color": "#263238",
+    "rank": "group",
+    "parent": "spheniscidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "pinguim-imperador",
+    "name": "Pinguim-Imperador",
+    "scientificName": "Aptenodytes forsteri",
+    "icon": "🐧",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "pinguim",
+    "rarity": "comum"
+  },
+  {
+    "id": "pinguim-saltador-rocha",
+    "name": "Pinguim-Saltador-da-Rocha",
+    "scientificName": "Eudyptes chrysocome",
+    "icon": "🐧",
+    "color": "#fdd835",
+    "rank": "species",
+    "parent": "pinguim",
+    "rarity": "incomum",
+    "traits": { "ornamental-structures": ["cristas"], "colors": ["dourado", "melanico"] }
+  },
+  {
+    "id": "phoenicopteridae",
+    "name": "Flamingos & Garças",
+    "scientificName": "Phoenicopteridae / Ardeidae",
+    "icon": "🦩",
+    "color": "#f06292",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "flamingo",
+    "name": "Flamingo & Garça",
+    "icon": "🦩",
+    "color": "#f06292",
+    "rank": "group",
+    "parent": "phoenicopteridae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "flamingo-americano",
+    "name": "Flamingo-Americano",
+    "scientificName": "Phoenicopterus ruber",
+    "icon": "🦩",
+    "color": "#f06292",
+    "rank": "species",
+    "parent": "flamingo",
+    "rarity": "incomum",
+    "traits": { "proportions": ["pernas-longas"], "morphology": ["skinny", "toned"], "colors": ["rosa"], "habitats": ["agua-doce", "mar"] }
+  },
+  {
+    "id": "garca-branca",
+    "name": "Garça-Branca-Grande",
+    "scientificName": "Ardea alba",
+    "icon": "🦢",
+    "color": "#eceff1",
+    "rank": "species",
+    "parent": "flamingo",
+    "rarity": "comum",
+    "traits": { "proportions": ["pernas-longas"], "colors": ["albino"], "habitats": ["agua-doce"] }
+  },
+  {
+    "id": "ramphastidae",
+    "name": "Tucanos & Pica-paus",
+    "scientificName": "Ramphastidae / Picidae",
+    "icon": "🦜",
+    "color": "#ff9800",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "tucano",
+    "name": "Tucano & Pica-pau",
+    "icon": "🦜",
+    "color": "#ff9800",
+    "rank": "group",
+    "parent": "ramphastidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tucano-toco",
+    "name": "Tucano-Toco",
+    "scientificName": "Ramphastos toco",
+    "icon": "🦜",
+    "color": "#ff9800",
+    "rank": "species",
+    "parent": "tucano",
+    "rarity": "incomum",
+    "traits": { "colors": ["tropical", "melanico", "laranja"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "pica-pau",
+    "name": "Pica-Pau-de-Cabeça-Vermelha",
+    "scientificName": "Melanerpes erythrocephalus",
+    "icon": "🐦",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "tucano",
+    "rarity": "comum",
+    "traits": { "ornamental-structures": ["cristas"], "colors": ["vermelho", "melanico"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "trochilidae",
+    "name": "Troquilídeos (Beija-flores)",
+    "scientificName": "Trochilidae",
+    "icon": "🐦",
+    "color": "#26a69a",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "beija-flor",
+    "name": "Beija-flor",
+    "icon": "🐦",
+    "color": "#26a69a",
+    "rank": "group",
+    "parent": "trochilidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "beija-flor-rubi",
+    "name": "Beija-flor-de-Garganta-Rubi",
+    "scientificName": "Archilochus colubris",
+    "icon": "🐦",
+    "color": "#26a69a",
+    "rank": "species",
+    "parent": "beija-flor",
+    "rarity": "incomum",
+    "traits": { "height": ["muito-baixo"], "morphology": ["skinny", "compacto"], "colors": ["verde", "vermelho"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "phasianidae",
+    "name": "Fasianídeos (Pavões)",
+    "scientificName": "Phasianidae",
+    "icon": "🦚",
+    "color": "#00897b",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "pavao",
+    "name": "Pavão",
+    "icon": "🦚",
+    "color": "#00897b",
+    "rank": "group",
+    "parent": "phasianidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "pavao-azul",
+    "name": "Pavão-Azul",
+    "scientificName": "Pavo cristatus",
+    "icon": "🦚",
+    "color": "#00897b",
+    "rank": "species",
+    "parent": "pavao",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["cristas"], "color-patterns": ["manchado", "gradiente"], "colors": ["azul", "verde"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "pavao-albino",
+    "name": "Pavão Albino",
+    "icon": "🦚",
+    "color": "#eceff1",
+    "rank": "variant",
+    "parent": "pavao-azul",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": { "colors": ["albino"], "color-patterns": ["uniforme"] }
+  },
+  {
+    "id": "columbidae",
+    "name": "Columbídeos (Pombas & Rolinhas)",
+    "scientificName": "Columbidae",
+    "icon": "🕊️",
+    "color": "#b0bec5",
+    "rank": "family",
+    "parent": "aves"
+  },
+  {
+    "id": "pomba-grp",
+    "name": "Pomba",
+    "icon": "🕊️",
+    "color": "#b0bec5",
+    "rank": "group",
+    "parent": "columbidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "pomba-comum",
+    "name": "Pomba-Comum",
+    "scientificName": "Columba livia",
+    "icon": "🕊️",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "pomba-grp",
+    "rarity": "comum",
+    "traits": { "colors": ["prateado", "albino"], "habitats": ["urbano"] }
+  }
+]

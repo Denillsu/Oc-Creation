@@ -1,0 +1,553 @@
+[
+  {
+    "id": "reptilia",
+    "name": "Répteis",
+    "scientificName": "Reptilia",
+    "icon": "🦎",
+    "color": "#3ff2c8",
+    "rank": "class",
+    "parent": null,
+    "rarity": "comum",
+    "traits": {
+      "body-coverage": ["escamas"],
+      "ears": ["sem-orelhas"],
+      "eyes": ["verticais"],
+      "wings": ["sem-asas"],
+      "styles": ["natural"]
+    }
+  },
+  {
+    "id": "serpentes",
+    "name": "Serpentes",
+    "scientificName": "Serpentes",
+    "icon": "🐍",
+    "color": "#2e7d32",
+    "rank": "suborder",
+    "parent": "reptilia",
+    "traits": {
+      "tail": ["fina-e-flexivel"],
+      "head-muzzle": ["triangular"],
+      "morphology": ["skinny", "toned"],
+      "locomotion": ["bipede"]
+    }
+  },
+  {
+    "id": "boidae",
+    "name": "Boídeos (Jiboias & Sucuris)",
+    "scientificName": "Boidae",
+    "icon": "🐍",
+    "color": "#558b2f",
+    "rank": "family",
+    "parent": "serpentes",
+    "traits": { "morphology": ["athletic", "built"], "color-patterns": ["manchado"], "colors": ["marrom-terroso", "verde"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "jiboia",
+    "name": "Jiboia & Sucuri",
+    "icon": "🐍",
+    "color": "#558b2f",
+    "rank": "group",
+    "parent": "boidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "cobra-jiboia",
+    "name": "Jiboia-Constritora",
+    "scientificName": "Boa constrictor",
+    "icon": "🐍",
+    "color": "#558b2f",
+    "rank": "species",
+    "parent": "jiboia",
+    "rarity": "incomum"
+  },
+  {
+    "id": "sucuri-verde",
+    "name": "Sucuri-Verde",
+    "scientificName": "Eunectes murinus",
+    "icon": "🐍",
+    "color": "#2e7d32",
+    "rank": "species",
+    "parent": "jiboia",
+    "rarity": "raro",
+    "traits": { "height": ["muito-alto"], "habitats": ["agua-doce", "floresta"] }
+  },
+  {
+    "id": "pythonidae",
+    "name": "Pitonídeos (Pitões)",
+    "scientificName": "Pythonidae",
+    "icon": "🐍",
+    "color": "#9e9d24",
+    "rank": "family",
+    "parent": "serpentes",
+    "traits": { "color-patterns": ["manchado"], "colors": ["dourado", "marrom-terroso"], "habitats": ["floresta", "savana"] }
+  },
+  {
+    "id": "pitao",
+    "name": "Pitão",
+    "icon": "🐍",
+    "color": "#9e9d24",
+    "rank": "group",
+    "parent": "pythonidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "pitao-real",
+    "name": "Pitão-Real",
+    "scientificName": "Python regius",
+    "icon": "🐍",
+    "color": "#9e9d24",
+    "rank": "species",
+    "parent": "pitao",
+    "rarity": "comum"
+  },
+  {
+    "id": "pitao-albina",
+    "name": "Pitão Albina",
+    "icon": "🐍",
+    "color": "#ffd54f",
+    "rank": "variant",
+    "parent": "pitao-real",
+    "variantType": "color-morph",
+    "rarity": "raro",
+    "traits": { "colors": ["albino", "dourado"], "eye-color": ["vermelho"] }
+  },
+  {
+    "id": "colubridae",
+    "name": "Colubrídeos",
+    "scientificName": "Colubridae",
+    "icon": "🐍",
+    "color": "#e65100",
+    "rank": "family",
+    "parent": "serpentes"
+  },
+  {
+    "id": "cobra-do-milho-grp",
+    "name": "Cobra-do-Milho",
+    "icon": "🐍",
+    "color": "#e65100",
+    "rank": "group",
+    "parent": "colubridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "cobra-do-milho",
+    "name": "Cobra-do-Milho",
+    "scientificName": "Pantherophis guttatus",
+    "icon": "🐍",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "cobra-do-milho-grp",
+    "rarity": "comum",
+    "traits": { "colors": ["laranja", "vermelho"], "color-patterns": ["manchado"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "elapidae-viperidae",
+    "name": "Elapídeos & Viperídeos (Najas, Corais & Cascavéis)",
+    "scientificName": "Elapidae / Viperidae",
+    "icon": "🐍",
+    "color": "#c62828",
+    "rank": "family",
+    "parent": "serpentes"
+  },
+  {
+    "id": "naja-cascavel",
+    "name": "Naja, Cobra-Coral & Cascavel",
+    "icon": "🐍",
+    "color": "#c62828",
+    "rank": "group",
+    "parent": "elapidae-viperidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "naja-real",
+    "name": "Cobra-Real (Naja)",
+    "scientificName": "Ophiophagus hannah",
+    "icon": "🐍",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "naja-cascavel",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["papadas"], "colors": ["dourado", "melanico"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "cobra-coral",
+    "name": "Cobra-Coral-Verdadeira",
+    "scientificName": "Micrurus frontalis",
+    "icon": "🐍",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "naja-cascavel",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["listrado"], "colors": ["vermelho", "tropical"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "cascavel",
+    "name": "Cascavel",
+    "scientificName": "Crotalus durissus",
+    "icon": "🐍",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "naja-cascavel",
+    "rarity": "incomum",
+    "traits": { "colors": ["marrom-terroso", "dourado"], "habitats": ["deserto", "savana"] }
+  },
+  {
+    "id": "crocodylia",
+    "name": "Crocodilianos",
+    "scientificName": "Crocodylia",
+    "icon": "🐊",
+    "color": "#558b2f",
+    "rank": "order",
+    "parent": "reptilia",
+    "traits": {
+      "locomotion": ["plantigrado", "aquatico"],
+      "morphology": ["built", "strong-fat"],
+      "head-muzzle": ["alongada"],
+      "ornamental-structures": ["cristas"],
+      "tail": ["fina-e-flexivel"],
+      "colors": ["verde"],
+      "habitats": ["agua-doce"]
+    }
+  },
+  {
+    "id": "crocodylidae",
+    "name": "Crocodilídeos",
+    "scientificName": "Crocodylidae",
+    "icon": "🐊",
+    "color": "#558b2f",
+    "rank": "family",
+    "parent": "crocodylia"
+  },
+  {
+    "id": "crocodilo",
+    "name": "Crocodilo",
+    "icon": "🐊",
+    "color": "#558b2f",
+    "rank": "group",
+    "parent": "crocodylidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "crocodilo-do-nilo",
+    "name": "Crocodilo-do-Nilo",
+    "scientificName": "Crocodylus niloticus",
+    "icon": "🐊",
+    "color": "#558b2f",
+    "rank": "species",
+    "parent": "crocodilo",
+    "rarity": "comum"
+  },
+  {
+    "id": "alligatoridae",
+    "name": "Aligatorídeos (Jacarés)",
+    "scientificName": "Alligatoridae",
+    "icon": "🐊",
+    "color": "#33691e",
+    "rank": "family",
+    "parent": "crocodylia"
+  },
+  {
+    "id": "jacare",
+    "name": "Jacaré",
+    "icon": "🐊",
+    "color": "#33691e",
+    "rank": "group",
+    "parent": "alligatoridae",
+    "rarity": "comum"
+  },
+  {
+    "id": "jacare-acu",
+    "name": "Jacaré-Açu",
+    "scientificName": "Melanosuchus niger",
+    "icon": "🐊",
+    "color": "#263238",
+    "rank": "species",
+    "parent": "jacare",
+    "rarity": "incomum",
+    "traits": { "colors": ["melanico", "verde"], "height": ["alto", "muito-alto"] }
+  },
+  {
+    "id": "jacare-papo-amarelo",
+    "name": "Jacaré-de-Papo-Amarelo",
+    "scientificName": "Caiman latirostris",
+    "icon": "🐊",
+    "color": "#689f38",
+    "rank": "species",
+    "parent": "jacare",
+    "rarity": "comum"
+  },
+  {
+    "id": "gavialidae",
+    "name": "Gavialídeos (Gaviais)",
+    "scientificName": "Gavialidae",
+    "icon": "🐊",
+    "color": "#4caf50",
+    "rank": "family",
+    "parent": "crocodylia"
+  },
+  {
+    "id": "gavial-grp",
+    "name": "Gavial",
+    "icon": "🐊",
+    "color": "#4caf50",
+    "rank": "group",
+    "parent": "gavialidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "gavial",
+    "name": "Gavial-do-Ganges",
+    "scientificName": "Gavialis gangeticus",
+    "icon": "🐊",
+    "color": "#4caf50",
+    "rank": "species",
+    "parent": "gavial-grp",
+    "rarity": "raro",
+    "traits": { "head-muzzle": ["focinho-longo"] }
+  },
+  {
+    "id": "testudines",
+    "name": "Quelônios (Tartarugas & Jabutis)",
+    "scientificName": "Testudines",
+    "icon": "🐢",
+    "color": "#795548",
+    "rank": "order",
+    "parent": "reptilia",
+    "traits": { "head-muzzle": ["bico", "arredondada"], "morphology": ["compacto", "strong-fat"], "tail": ["curta-e-arredondada"], "colors": ["verde", "marrom-terroso"] }
+  },
+  {
+    "id": "testudinidae",
+    "name": "Testudinídeos (Jabutis)",
+    "scientificName": "Testudinidae",
+    "icon": "🐢",
+    "color": "#795548",
+    "rank": "family",
+    "parent": "testudines"
+  },
+  {
+    "id": "jabuti-tartaruga",
+    "name": "Tartaruga Terrestre",
+    "icon": "🐢",
+    "color": "#795548",
+    "rank": "group",
+    "parent": "testudinidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "tartaruga-gigante",
+    "name": "Tartaruga-Gigante-de-Galápagos",
+    "scientificName": "Chelonoidis niger",
+    "icon": "🐢",
+    "color": "#795548",
+    "rank": "species",
+    "parent": "jabuti-tartaruga",
+    "rarity": "incomum",
+    "traits": { "habitats": ["deserto", "floresta"] }
+  },
+  {
+    "id": "cheloniidae",
+    "name": "Queloniídeos (Tartarugas Marinhas)",
+    "scientificName": "Cheloniidae",
+    "icon": "🐢",
+    "color": "#00897b",
+    "rank": "family",
+    "parent": "testudines"
+  },
+  {
+    "id": "tartaruga-marinha-grp",
+    "name": "Tartaruga Marinha",
+    "icon": "🐢",
+    "color": "#00897b",
+    "rank": "group",
+    "parent": "cheloniidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tartaruga-marinha",
+    "name": "Tartaruga-Verde",
+    "scientificName": "Chelonia mydas",
+    "icon": "🐢",
+    "color": "#00897b",
+    "rank": "species",
+    "parent": "tartaruga-marinha-grp",
+    "rarity": "incomum",
+    "traits": { "locomotion": ["aquatico"], "ornamental-structures": ["barbatanas"], "colors": ["marinho", "verde"], "habitats": ["mar"] }
+  },
+  {
+    "id": "lacertilia",
+    "name": "Lacertílios (Lagartos)",
+    "scientificName": "Lacertilia",
+    "icon": "🦎",
+    "color": "#4caf50",
+    "rank": "suborder",
+    "parent": "reptilia",
+    "traits": { "locomotion": ["digitigrado", "plantigrado"], "tail": ["fina-e-flexivel"] }
+  },
+  {
+    "id": "iguanidae",
+    "name": "Iguanídeos",
+    "scientificName": "Iguanidae",
+    "icon": "🦎",
+    "color": "#4caf50",
+    "rank": "family",
+    "parent": "lacertilia"
+  },
+  {
+    "id": "iguana",
+    "name": "Iguana",
+    "icon": "🦎",
+    "color": "#4caf50",
+    "rank": "group",
+    "parent": "iguanidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "iguana-verde",
+    "name": "Iguana-Verde",
+    "scientificName": "Iguana iguana",
+    "icon": "🦎",
+    "color": "#4caf50",
+    "rank": "species",
+    "parent": "iguana",
+    "rarity": "comum",
+    "traits": { "ornamental-structures": ["cristas", "papadas"], "colors": ["verde"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "agamidae",
+    "name": "Agamídeos (Dragões-Barbudos & de Gola)",
+    "scientificName": "Agamidae",
+    "icon": "🦎",
+    "color": "#ff8f00",
+    "rank": "family",
+    "parent": "lacertilia"
+  },
+  {
+    "id": "dragao-barbudo-grp",
+    "name": "Dragão-Barbudo & Lagarto-de-Gola",
+    "icon": "🦎",
+    "color": "#ff8f00",
+    "rank": "group",
+    "parent": "agamidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "dragao-barbudo",
+    "name": "Dragão-Barbudo",
+    "scientificName": "Pogona vitticeps",
+    "icon": "🦎",
+    "color": "#ffb74d",
+    "rank": "species",
+    "parent": "dragao-barbudo-grp",
+    "rarity": "comum",
+    "traits": { "ornamental-structures": ["espinhos", "papadas"], "colors": ["dourado", "laranja"], "habitats": ["deserto"] }
+  },
+  {
+    "id": "lagarto-de-gola",
+    "name": "Lagarto-de-Gola",
+    "scientificName": "Chlamydosaurus kingii",
+    "icon": "🦎",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "dragao-barbudo-grp",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["papadas", "cristas"], "colors": ["laranja", "marrom-terroso"], "habitats": ["savana", "floresta"] }
+  },
+  {
+    "id": "varanidae",
+    "name": "Varanídeos (Dragões-de-Komodo)",
+    "scientificName": "Varanidae",
+    "icon": "🦎",
+    "color": "#6d4c41",
+    "rank": "family",
+    "parent": "lacertilia"
+  },
+  {
+    "id": "komodo",
+    "name": "Dragão-de-Komodo",
+    "icon": "🦎",
+    "color": "#6d4c41",
+    "rank": "group",
+    "parent": "varanidae",
+    "rarity": "raro"
+  },
+  {
+    "id": "dragao-de-komodo",
+    "name": "Dragão-de-Komodo",
+    "scientificName": "Varanus komodoensis",
+    "icon": "🦎",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "komodo",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "athletic"], "colors": ["marrom-terroso", "prateado"], "habitats": ["savana", "deserto"] }
+  },
+  {
+    "id": "chamaeleonidae",
+    "name": "Camaleonídeos",
+    "scientificName": "Chamaeleonidae",
+    "icon": "🦎",
+    "color": "#00bfa5",
+    "rank": "family",
+    "parent": "lacertilia"
+  },
+  {
+    "id": "camaleao",
+    "name": "Camaleão",
+    "icon": "🦎",
+    "color": "#00bfa5",
+    "rank": "group",
+    "parent": "chamaeleonidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "camaleao-velado",
+    "name": "Camaleão-Velado",
+    "scientificName": "Chamaeleo calyptratus",
+    "icon": "🦎",
+    "color": "#00bfa5",
+    "rank": "species",
+    "parent": "camaleao",
+    "rarity": "incomum",
+    "traits": { "visual-effects": ["camuflagem"], "ornamental-structures": ["cristas"], "colors": ["tropical", "verde"], "styles": ["natural", "rainbow"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "gekkonidae",
+    "name": "Geconídeos (Geckos)",
+    "scientificName": "Gekkonidae",
+    "icon": "🦎",
+    "color": "#ffd54f",
+    "rank": "family",
+    "parent": "lacertilia"
+  },
+  {
+    "id": "gecko",
+    "name": "Gecko",
+    "icon": "🦎",
+    "color": "#ffd54f",
+    "rank": "group",
+    "parent": "gekkonidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "gecko-leopardo",
+    "name": "Gecko-Leopardo",
+    "scientificName": "Eublepharis macularius",
+    "icon": "🦎",
+    "color": "#ffd54f",
+    "rank": "species",
+    "parent": "gecko",
+    "rarity": "comum",
+    "traits": { "morphology": ["skinny", "compacto"], "color-patterns": ["manchado"], "colors": ["dourado", "laranja"], "habitats": ["deserto", "noturno"] }
+  },
+  {
+    "id": "gecko-tokay",
+    "name": "Gecko-Tokay",
+    "scientificName": "Gekko gecko",
+    "icon": "🦎",
+    "color": "#42a5f5",
+    "rank": "species",
+    "parent": "gecko",
+    "rarity": "incomum",
+    "traits": { "color-patterns": ["manchado"], "colors": ["azul", "laranja"], "habitats": ["floresta", "noturno"] }
+  }
+]

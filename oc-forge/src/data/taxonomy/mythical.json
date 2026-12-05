@@ -1,0 +1,337 @@
+[
+  {
+    "id": "mythical",
+    "name": "Fantasia & Míticos",
+    "scientificName": "Mythologica",
+    "icon": "🐉",
+    "color": "#ffd700",
+    "rank": "class",
+    "parent": null,
+    "rarity": "raro",
+    "traits": {
+      "habitats": ["fantasia"],
+      "styles": ["glow", "natural"]
+    }
+  },
+  {
+    "id": "draconi",
+    "name": "Draconídeos (Dragões)",
+    "icon": "🐉",
+    "color": "#ff5722",
+    "rank": "family",
+    "parent": "mythical",
+    "traits": {
+      "body-coverage": ["escamas"],
+      "horns": ["curvos", "retos"],
+      "tail": ["fina-e-flexivel"],
+      "eyes": ["verticais"],
+      "ears": ["pontudas", "sem-orelhas"],
+      "ornamental-structures": ["cristas", "espinhos"]
+    }
+  },
+  {
+    "id": "dragao",
+    "name": "Dragão",
+    "icon": "🐉",
+    "color": "#ff5722",
+    "rank": "group",
+    "parent": "draconi",
+    "rarity": "raro"
+  },
+  {
+    "id": "dragao-ocidental",
+    "name": "Dragão Ocidental",
+    "icon": "🐉",
+    "color": "#e53935",
+    "rank": "species",
+    "parent": "dragao",
+    "rarity": "raro",
+    "traits": { "wings": ["membranosas"], "morphology": ["built", "athletic"], "height": ["muito-alto"], "colors": ["vulcanico", "vermelho"], "habitats": ["fantasia", "montanha"] }
+  },
+  {
+    "id": "dragao-oriental",
+    "name": "Dragão Oriental (Long)",
+    "icon": "🐲",
+    "color": "#ffd700",
+    "rank": "species",
+    "parent": "dragao",
+    "rarity": "mitico",
+    "traits": { "wings": ["sem-asas"], "mane-hair": ["longo"], "horns": ["galhadas"], "morphology": ["toned", "fit"], "colors": ["dourado", "azul"], "visual-effects": ["fumaca", "eletricidade"] }
+  },
+  {
+    "id": "wyvern",
+    "name": "Wyvern",
+    "icon": "🐉",
+    "color": "#7b1fa2",
+    "rank": "species",
+    "parent": "dragao",
+    "rarity": "raro",
+    "traits": { "wings": ["membranosas"], "locomotion": ["digitigrado"], "morphology": ["fit", "toned"], "colors": ["roxo", "noturno"] }
+  },
+  {
+    "id": "dragao-gelo",
+    "name": "Dragão de Gelo",
+    "icon": "🐉",
+    "color": "#81d4fa",
+    "rank": "species",
+    "parent": "dragao",
+    "rarity": "raro",
+    "traits": { "wings": ["membranosas"], "colors": ["artico", "azul"], "habitats": ["artico", "fantasia", "montanha"] }
+  },
+  {
+    "id": "hidra",
+    "name": "Hidra",
+    "icon": "🐉",
+    "color": "#00897b",
+    "rank": "species",
+    "parent": "dragao",
+    "rarity": "mitico",
+    "traits": { "locomotion": ["aquatico", "plantigrado"], "wings": ["sem-asas"], "colors": ["marinho", "verde"], "habitats": ["agua-doce", "fantasia"] }
+  },
+  {
+    "id": "chimerae",
+    "name": "Bestas Aladas & Quimeras",
+    "icon": "🦅",
+    "color": "#ffb300",
+    "rank": "family",
+    "parent": "mythical"
+  },
+  {
+    "id": "grifo-grp",
+    "name": "Grifo, Hipogrifo & Esfinge",
+    "icon": "🦅",
+    "color": "#ffb300",
+    "rank": "group",
+    "parent": "chimerae",
+    "rarity": "raro"
+  },
+  {
+    "id": "grifo-real",
+    "name": "Grifo Real",
+    "icon": "🦅",
+    "color": "#ffb300",
+    "rank": "species",
+    "parent": "grifo-grp",
+    "rarity": "raro",
+    "traits": { "body-coverage": ["penas", "pelagem-curta"], "wings": ["plumadas"], "head-muzzle": ["bico"], "ears": ["tufted"], "locomotion": ["digitigrado"], "morphology": ["athletic", "built"], "colors": ["dourado", "marrom-terroso"], "habitats": ["fantasia", "montanha"] }
+  },
+  {
+    "id": "hipogrifo",
+    "name": "Hipogrifo",
+    "icon": "🦅",
+    "color": "#b0bec5",
+    "rank": "species",
+    "parent": "grifo-grp",
+    "rarity": "raro",
+    "traits": { "locomotion": ["unguligrado"], "wings": ["plumadas"], "head-muzzle": ["bico"], "colors": ["prateado", "marrom-terroso"] }
+  },
+  {
+    "id": "esfinge",
+    "name": "Esfinge",
+    "icon": "🦁",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "grifo-grp",
+    "rarity": "mitico",
+    "traits": { "wings": ["plumadas"], "body-coverage": ["pelagem-curta"], "colors": ["dourado"], "habitats": ["deserto", "fantasia"] }
+  },
+  {
+    "id": "cerbero-grp",
+    "name": "Cérbero, Quimera & Mantícora",
+    "icon": "🐺",
+    "color": "#b71c1c",
+    "rank": "group",
+    "parent": "chimerae",
+    "rarity": "mitico"
+  },
+  {
+    "id": "cerbero",
+    "name": "Cérbero",
+    "icon": "🐺",
+    "color": "#b71c1c",
+    "rank": "species",
+    "parent": "cerbero-grp",
+    "rarity": "mitico",
+    "traits": { "locomotion": ["digitigrado"], "body-coverage": ["pelagem-curta"], "morphology": ["built", "hipertrofia-extrema"], "eye-color": ["vermelho"], "colors": ["vulcanico", "melanico"], "visual-effects": ["fumaca"], "styles": ["dark"] }
+  },
+  {
+    "id": "quimera",
+    "name": "Quimera",
+    "icon": "🦁",
+    "color": "#e65100",
+    "rank": "species",
+    "parent": "cerbero-grp",
+    "rarity": "mitico",
+    "traits": { "horns": ["curvos"], "tail": ["fina-e-flexivel"], "morphology": ["built", "athletic"], "colors": ["vulcanico", "dourado"] }
+  },
+  {
+    "id": "manticora",
+    "name": "Mantícora",
+    "icon": "🦁",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "cerbero-grp",
+    "rarity": "mitico",
+    "traits": { "wings": ["membranosas"], "tail": ["fina-e-flexivel"], "ornamental-structures": ["espinhos"], "colors": ["vermelho", "dourado"] }
+  },
+  {
+    "id": "yokai-spirits",
+    "name": "Espíritos & Yokais",
+    "icon": "🦊",
+    "color": "#ff6eb4",
+    "rank": "family",
+    "parent": "mythical"
+  },
+  {
+    "id": "kitsune-grp",
+    "name": "Kitsune",
+    "icon": "🦊",
+    "color": "#ff6eb4",
+    "rank": "group",
+    "parent": "yokai-spirits",
+    "rarity": "mitico"
+  },
+  {
+    "id": "kitsune-nove-caudas",
+    "name": "Kitsune de Nove Caudas",
+    "icon": "🦊",
+    "color": "#ff6eb4",
+    "rank": "species",
+    "parent": "kitsune-grp",
+    "rarity": "mitico",
+    "traits": { "body-coverage": ["pelagem-longa"], "head-muzzle": ["focinho-longo"], "ears": ["pontudas"], "tail": ["longa-e-peluda"], "proportions": ["cauda-desproporcional"], "visual-effects": ["bioluminescencia"], "colors": ["albino", "vermelho", "dourado"], "styles": ["glow"], "habitats": ["fantasia", "floresta", "noturno"] }
+  },
+  {
+    "id": "fenix-grp",
+    "name": "Fênix",
+    "icon": "🔥",
+    "color": "#ff5722",
+    "rank": "group",
+    "parent": "yokai-spirits",
+    "rarity": "mitico"
+  },
+  {
+    "id": "fenix",
+    "name": "Fênix",
+    "icon": "🔥",
+    "color": "#ff5722",
+    "rank": "species",
+    "parent": "fenix-grp",
+    "rarity": "mitico",
+    "traits": { "body-coverage": ["penas"], "wings": ["plumadas"], "head-muzzle": ["bico"], "ears": ["sem-orelhas"], "visual-effects": ["bioluminescencia"], "colors": ["vulcanico", "dourado", "vermelho"], "styles": ["glow"] }
+  },
+  {
+    "id": "kirin-grp",
+    "name": "Kirin / Qilin",
+    "icon": "🦄",
+    "color": "#ffd700",
+    "rank": "group",
+    "parent": "yokai-spirits",
+    "rarity": "mitico"
+  },
+  {
+    "id": "kirin",
+    "name": "Kirin (Qilin)",
+    "icon": "🦄",
+    "color": "#ffd700",
+    "rank": "species",
+    "parent": "kirin-grp",
+    "rarity": "mitico",
+    "traits": { "locomotion": ["unguligrado"], "body-coverage": ["escamas"], "horns": ["galhadas"], "visual-effects": ["eletricidade"], "colors": ["dourado", "azul"], "styles": ["glow"] }
+  },
+  {
+    "id": "lycan-equids",
+    "name": "Licantropos, Gárgulas & Equinos Míticos",
+    "icon": "🦄",
+    "color": "#a078ff",
+    "rank": "family",
+    "parent": "mythical"
+  },
+  {
+    "id": "lobisomem-grp",
+    "name": "Lobisomem & Wendigo",
+    "icon": "🐺",
+    "color": "#546e7a",
+    "rank": "group",
+    "parent": "lycan-equids",
+    "rarity": "raro"
+  },
+  {
+    "id": "lobisomem",
+    "name": "Lobisomem",
+    "icon": "🐺",
+    "color": "#546e7a",
+    "rank": "species",
+    "parent": "lobisomem-grp",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "hipertrofia-extrema"], "height": ["muito-alto"], "locomotion": ["digitigrado", "bipede"], "body-coverage": ["pelagem-longa"], "ears": ["pontudas"], "head-muzzle": ["focinho-longo"], "eye-color": ["amarelo", "vermelho"], "colors": ["noturno", "prateado"], "habitats": ["noturno", "floresta", "fantasia"], "styles": ["dark"] }
+  },
+  {
+    "id": "wendigo",
+    "name": "Wendigo",
+    "icon": "🦌",
+    "color": "#90a4ae",
+    "rank": "species",
+    "parent": "lobisomem-grp",
+    "rarity": "mitico",
+    "traits": { "morphology": ["skinny"], "height": ["muito-alto"], "horns": ["galhadas"], "colors": ["artico", "noturno"], "habitats": ["artico", "noturno", "floresta", "fantasia"], "styles": ["dark"] }
+  },
+  {
+    "id": "gargula-sereia-grp",
+    "name": "Gárgula & Sereia/Tritão",
+    "icon": "🗿",
+    "color": "#78909c",
+    "rank": "group",
+    "parent": "lycan-equids",
+    "rarity": "raro"
+  },
+  {
+    "id": "gargula",
+    "name": "Gárgula",
+    "icon": "🗿",
+    "color": "#78909c",
+    "rank": "species",
+    "parent": "gargula-sereia-grp",
+    "rarity": "raro",
+    "traits": { "wings": ["membranosas"], "horns": ["curvos"], "body-coverage": ["pele"], "morphology": ["built"], "colors": ["prateado", "noturno"], "habitats": ["urbano", "noturno", "fantasia"] }
+  },
+  {
+    "id": "sereia-tritao",
+    "name": "Sereia / Tritão",
+    "icon": "🧜",
+    "color": "#00acc1",
+    "rank": "species",
+    "parent": "gargula-sereia-grp",
+    "rarity": "raro",
+    "traits": { "locomotion": ["aquatico"], "ornamental-structures": ["barbatanas"], "body-coverage": ["escamas", "pele"], "colors": ["marinho", "tropical"], "habitats": ["mar", "fantasia"] }
+  },
+  {
+    "id": "equino-mitico",
+    "name": "Unicórnio & Pégaso",
+    "icon": "🦄",
+    "color": "#f8bbd0",
+    "rank": "group",
+    "parent": "lycan-equids",
+    "rarity": "raro"
+  },
+  {
+    "id": "unicornio",
+    "name": "Unicórnio",
+    "icon": "🦄",
+    "color": "#f8bbd0",
+    "rank": "species",
+    "parent": "equino-mitico",
+    "rarity": "raro",
+    "traits": { "locomotion": ["unguligrado"], "horns": ["retos"], "mane-hair": ["longo"], "colors": ["albino", "pastel"], "styles": ["pastel", "glow", "rainbow"] }
+  },
+  {
+    "id": "pegaso",
+    "name": "Pégaso",
+    "icon": "🪽",
+    "color": "#b3e5fc",
+    "rank": "species",
+    "parent": "equino-mitico",
+    "rarity": "raro",
+    "traits": { "locomotion": ["unguligrado"], "wings": ["plumadas"], "mane-hair": ["longo"], "colors": ["albino", "azul"] }
+  }
+]

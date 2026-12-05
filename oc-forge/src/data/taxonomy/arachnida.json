@@ -1,0 +1,312 @@
+[
+  {
+    "id": "arachnida",
+    "name": "Aracnídeos",
+    "scientificName": "Arachnida",
+    "icon": "🕷️",
+    "color": "#8e24aa",
+    "rank": "class",
+    "parent": null,
+    "rarity": "raro",
+    "traits": {
+      "locomotion": ["digitigrado", "bipede"],
+      "body-coverage": ["quitina"],
+      "ears": ["sem-orelhas"],
+      "head-muzzle": ["sem-focinho"],
+      "eyes": ["multiplos"],
+      "ornamental-structures": ["tentaculos"],
+      "wings": ["sem-asas"],
+      "colors": ["noturno", "melanico"],
+      "habitats": ["noturno", "floresta", "deserto"],
+      "styles": ["dark"]
+    }
+  },
+  {
+    "id": "salticidae",
+    "name": "Salticídeos (Aranhas-Saltadoras & Pavão)",
+    "scientificName": "Salticidae",
+    "icon": "🕷️",
+    "color": "#42a5f5",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "aranha-saltadora-grp",
+    "name": "Aranha-Saltadora",
+    "icon": "🕷️",
+    "color": "#42a5f5",
+    "rank": "group",
+    "parent": "salticidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "aranha-saltadora",
+    "name": "Aranha-Saltadora-Real",
+    "scientificName": "Phidippus regius",
+    "icon": "🕷️",
+    "color": "#42a5f5",
+    "rank": "species",
+    "parent": "aranha-saltadora-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["compacto"], "height": ["muito-baixo", "baixo"], "tail": ["sem-cauda"], "colors": ["azul", "roxo"] }
+  },
+  {
+    "id": "aranha-pavao",
+    "name": "Aranha-Pavão",
+    "scientificName": "Maratus volans",
+    "icon": "🕷️",
+    "color": "#ff6eb4",
+    "rank": "species",
+    "parent": "aranha-saltadora-grp",
+    "rarity": "raro",
+    "traits": { "morphology": ["compacto"], "colors": ["tropical", "azul", "laranja"], "styles": ["glow", "rainbow"] }
+  },
+  {
+    "id": "theraphosidae",
+    "name": "Terafosídeos (Tarântulas & Caranguejeiras)",
+    "scientificName": "Theraphosidae",
+    "icon": "🕷️",
+    "color": "#d84315",
+    "rank": "family",
+    "parent": "arachnida",
+    "traits": { "body-coverage": ["pelagem-curta", "quitina"], "tail": ["sem-cauda"] }
+  },
+  {
+    "id": "tarantula-grp",
+    "name": "Tarântula",
+    "icon": "🕷️",
+    "color": "#d84315",
+    "rank": "group",
+    "parent": "theraphosidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "tarantula",
+    "name": "Tarântula-de-Joelhos-Vermelhos",
+    "scientificName": "Brachypelma hamorii",
+    "icon": "🕷️",
+    "color": "#d84315",
+    "rank": "species",
+    "parent": "tarantula-grp",
+    "rarity": "incomum",
+    "traits": { "colors": ["vermelho", "melanico"] }
+  },
+  {
+    "id": "tarantula-golias",
+    "name": "Tarântula-Golias",
+    "scientificName": "Theraphosa blondi",
+    "icon": "🕷️",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "tarantula-grp",
+    "rarity": "raro",
+    "traits": { "morphology": ["built", "colossal"], "height": ["alto"], "colors": ["marrom-terroso"], "habitats": ["floresta"] }
+  },
+  {
+    "id": "tarantula-safira",
+    "name": "Tarântula-Safira-Azul",
+    "scientificName": "Poecilotheria metallica",
+    "icon": "🕷️",
+    "color": "#1565c0",
+    "rank": "species",
+    "parent": "tarantula-grp",
+    "rarity": "raro",
+    "traits": { "colors": ["azul"], "styles": ["metallic", "glow"] }
+  },
+  {
+    "id": "theridiidae",
+    "name": "Teridiídeos (Viúvas-Negras)",
+    "scientificName": "Theridiidae",
+    "icon": "🕷️",
+    "color": "#c62828",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "viuva-negra-grp",
+    "name": "Viúva-Negra",
+    "icon": "🕷️",
+    "color": "#c62828",
+    "rank": "group",
+    "parent": "theridiidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "viuva-negra",
+    "name": "Viúva-Negra",
+    "scientificName": "Latrodectus mactans",
+    "icon": "🕷️",
+    "color": "#c62828",
+    "rank": "species",
+    "parent": "viuva-negra-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["skinny", "toned"], "tail": ["sem-cauda"], "color-patterns": ["manchado"], "colors": ["melanico", "vermelho"] }
+  },
+  {
+    "id": "araneidae",
+    "name": "Araneídeos (Tecelãs & Aranhas-Espinhosas)",
+    "scientificName": "Araneidae",
+    "icon": "🕸️",
+    "color": "#fbc02d",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "tecela-grp",
+    "name": "Aranha Tecelã & Espinhosa",
+    "icon": "🕸️",
+    "color": "#fbc02d",
+    "rank": "group",
+    "parent": "araneidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "aranha-jardim",
+    "name": "Aranha-de-Jardim",
+    "scientificName": "Argiope aurantia",
+    "icon": "🕸️",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "tecela-grp",
+    "rarity": "comum",
+    "traits": { "color-patterns": ["listrado"], "colors": ["dourado", "melanico"], "habitats": ["floresta", "urbano"] }
+  },
+  {
+    "id": "aranha-espinhosa",
+    "name": "Aranha-Espinhosa",
+    "scientificName": "Gasteracantha cancriformis",
+    "icon": "🕸️",
+    "color": "#ef5350",
+    "rank": "species",
+    "parent": "tecela-grp",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["espinhos"], "colors": ["vermelho", "albino"] }
+  },
+  {
+    "id": "lycosidae",
+    "name": "Licosídeos (Aranhas-Lobo)",
+    "scientificName": "Lycosidae",
+    "icon": "🕷️",
+    "color": "#8d6e63",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "aranha-lobo-grp",
+    "name": "Aranha-Lobo",
+    "icon": "🕷️",
+    "color": "#8d6e63",
+    "rank": "group",
+    "parent": "lycosidae",
+    "rarity": "comum"
+  },
+  {
+    "id": "aranha-lobo",
+    "name": "Aranha-Lobo",
+    "scientificName": "Lycosa tarantula",
+    "icon": "🕷️",
+    "color": "#8d6e63",
+    "rank": "species",
+    "parent": "aranha-lobo-grp",
+    "rarity": "comum",
+    "traits": { "morphology": ["athletic", "fit"], "colors": ["marrom-terroso", "prateado"] }
+  },
+  {
+    "id": "thomisoidea",
+    "name": "Tomisídeos (Aranhas-Caranguejo-das-Flores)",
+    "scientificName": "Thomisidae",
+    "icon": "🌸",
+    "color": "#f48fb1",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "aranha-flor-grp",
+    "name": "Aranha-Caranguejo",
+    "icon": "🌸",
+    "color": "#f48fb1",
+    "rank": "group",
+    "parent": "thomisoidea",
+    "rarity": "incomum"
+  },
+  {
+    "id": "aranha-caranguejo-flor",
+    "name": "Aranha-das-Flores",
+    "scientificName": "Misumena vatia",
+    "icon": "🌸",
+    "color": "#f48fb1",
+    "rank": "species",
+    "parent": "aranha-flor-grp",
+    "rarity": "incomum",
+    "traits": { "visual-effects": ["camuflagem"], "colors": ["pastel", "rosa", "albino"], "styles": ["pastel"] }
+  },
+  {
+    "id": "scorpionidae",
+    "name": "Escorpiões",
+    "scientificName": "Scorpiones",
+    "icon": "🦂",
+    "color": "#4a148c",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "escorpiao-grp",
+    "name": "Escorpião",
+    "icon": "🦂",
+    "color": "#4a148c",
+    "rank": "group",
+    "parent": "scorpionidae",
+    "rarity": "incomum"
+  },
+  {
+    "id": "escorpiao-imperador",
+    "name": "Escorpião-Imperador",
+    "scientificName": "Pandinus imperator",
+    "icon": "🦂",
+    "color": "#4a148c",
+    "rank": "species",
+    "parent": "escorpiao-grp",
+    "rarity": "incomum",
+    "traits": { "morphology": ["built", "athletic"], "tail": ["fina-e-flexivel"], "ornamental-structures": ["espinhos"], "colors": ["melanico", "roxo"], "habitats": ["floresta", "noturno"] }
+  },
+  {
+    "id": "escorpiao-amarelo",
+    "name": "Escorpião-Amarelo (Perseguidor-da-Morte)",
+    "scientificName": "Leiurus quinquestriatus",
+    "icon": "🦂",
+    "color": "#fbc02d",
+    "rank": "species",
+    "parent": "escorpiao-grp",
+    "rarity": "raro",
+    "traits": { "morphology": ["toned", "fit"], "tail": ["fina-e-flexivel"], "colors": ["dourado"], "habitats": ["deserto", "noturno"] }
+  },
+  {
+    "id": "amblypygi",
+    "name": "Amblipígios & Vinagres",
+    "scientificName": "Amblypygi / Uropygi",
+    "icon": "🦂",
+    "color": "#6d4c41",
+    "rank": "family",
+    "parent": "arachnida"
+  },
+  {
+    "id": "aranha-chicote-grp",
+    "name": "Aranha-Chicote",
+    "icon": "🦂",
+    "color": "#6d4c41",
+    "rank": "group",
+    "parent": "amblypygi",
+    "rarity": "raro"
+  },
+  {
+    "id": "aranha-chicote",
+    "name": "Amblipígio (Aranha-Chicote)",
+    "scientificName": "Damon diadema",
+    "icon": "🦂",
+    "color": "#6d4c41",
+    "rank": "species",
+    "parent": "aranha-chicote-grp",
+    "rarity": "raro",
+    "traits": { "ornamental-structures": ["antenas", "tentaculos"], "morphology": ["skinny"], "colors": ["marrom-terroso", "noturno"] }
+  }
+]
