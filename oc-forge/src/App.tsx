@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   RotateCcw,
+  Briefcase,
 } from 'lucide-react';
 import Wardrobe from './components/Wardrobe';
 import Hairstyles from './components/Hairstyles';
@@ -23,6 +24,7 @@ import Manage from './components/Manage';
 import PaletteGenerator from './components/PaletteGenerator';
 import AgeGenerator from './components/AgeGenerator';
 import FurryWizard from './components/FurryWizard';
+import Commissions from './components/Commissions';
 
 export default function App() {
   const handleRemoveAttribute = (key: string) => {
@@ -129,6 +131,7 @@ export default function App() {
     { id: 'wardrobe', label: 'Guarda-Roupa', icon: <Shirt className="w-4 h-4" /> },
     { id: 'hairstyles', label: 'Cabelos', icon: <Scissors className="w-4 h-4" /> },
     { id: 'furry', label: 'Furry', icon: <PawPrint className="w-4 h-4" /> },
+    { id: 'commissions', label: 'Commissions', icon: <Briefcase className="w-4 h-4" /> },
     { id: 'myocs', label: 'Meus OCs', icon: <FolderHeart className="w-4 h-4" /> },
     { id: 'manage', label: 'Gerenciar', icon: <Settings2 className="w-4 h-4" /> },
   ];
@@ -332,6 +335,10 @@ export default function App() {
               setActiveTab('profile');
             }}
           />
+        )}
+
+        {activeTab === 'commissions' && (
+          <Commissions />
         )}
 
         {activeTab === 'myocs' && (

@@ -1,5 +1,5 @@
 ﻿import Dexie, { type Table } from 'dexie';
-import type { OCAttributeValue } from '../types';
+import type { Commission, OCAttributeValue } from '../types';
 
 export interface SavedOC {
   id: string;
@@ -20,11 +20,16 @@ export interface SavedOC {
 
 class OCForgeDatabase extends Dexie {
   ocs!: Table<SavedOC, string>;
+  commissions!: Table<Commission, string>;
 
   constructor() {
     super('OCForgeDB');
     this.version(1).stores({
       ocs: 'id, name, ageGroup, createdAt, updatedAt'
+    });
+    this.version(2).stores({
+      ocs: 'id, name, ageGroup, createdAt, updatedAt',
+      commissions: 'id, status, createdAt, deadline'
     });
   }
 }

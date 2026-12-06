@@ -2,11 +2,9 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import confetti from 'canvas-confetti';
 import { 
   Sparkles, 
-  Dices, 
   Lock, 
   Unlock, 
   Check, 
-  RotateCcw, 
   Play, 
   StopCircle, 
   Layers, 
@@ -14,7 +12,7 @@ import {
   Info
 } from 'lucide-react';
 import { CATEGORY_GROUPS, DEFAULT_CATEGORIES, HAIR_STYLES_DATABASE, OCCUPATIONS_DATABASE } from '../data/categories';
-import type { CategoryGroup, RouletteCategory, RouletteItem, AgeGroup } from '../types';
+import type { RouletteCategory, RouletteItem, AgeGroup } from '../types';
 
 interface RouletteProps {
   onAddAttribute: (attr: {
@@ -403,7 +401,7 @@ export default function Roulette({
     });
   };
 
-  const isCurrentSaved = selectedResult && savedAttributes[selectedResult.category.id]?.value === selectedResult.item.text;
+  const isCurrentSaved = !!selectedResult && savedAttributes[selectedResult.category.id]?.value === selectedResult.item.text;
 
   return (
     <div className="flex flex-col gap-6 max-w-6xl mx-auto">
