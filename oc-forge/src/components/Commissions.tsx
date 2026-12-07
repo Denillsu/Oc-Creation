@@ -26,8 +26,14 @@ import {
   Sparkles,
   ImageIcon,
   MessageSquare,
+  ListChecks,
+  Scissors,
+  Trash2,
+  User,
+  X,
 } from 'lucide-react';
 import { db } from '../db/db';
+import type { SavedOC } from '../db/db';
 import type {
   Commission,
   CommissionStatus,
@@ -36,6 +42,8 @@ import type {
   CommissionDeadlineMode,
   CommissionCharacterMode,
   CommissionRandomParts,
+  CommissionCharacterWardrobePiece,
+  HairstyleItem,
 } from '../types';
 import {
   CLIENT_PERSONAS,
@@ -74,6 +82,38 @@ function normalizeText(s: string): string {
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
+}
+
+/**
+ * Cartão de uma peça do guarda-roupa: foto, nome e categoria (camada).
+ * Clicar na imagem abre o modal de inspeção com subestilos, materiais e
+ * outros detalhes — mesmo padrão da aba Guarda-Roupa.
+ */
+function PieceThumb({ piece, onInspect }: { piece: CommissionCharacterWardrobePiece; onInspect: () => void }) {
+  const [imgError, setImgError] = useState(false);
+  return (
+    <div
+      className="flex-1 min-w-0 flex flex-col gap-2 p-2 rounded-xl bg-studio-850 border border-studio-border hover:border-forge-violet/50 transition-colors cursor-pointer"
+      onClick={onInspect}
+    >
+      {piece.pieceImage && !imgError ? (
+        <img
+          src={`/${piece.pieceImage}`}
+          alt={piece.pieceName}
+          onError={() => setImgError(true)}
+          className="w-full h-24 rounded-lg object-cover group-hover:scale-105 transition-transform duration-200"
+        />
+      ) : (
+        <span className="w-full h-24 rounded-lg bg-studio-900 flex items-center justify-center text-2xl" title={piece.pieceName}>
+          👕
+        </span>
+      )}
+      <span className="min-w-0">
+        <span className="block text-[10px] font-semibold text-neutral-100 leading-tight line-clamp-1">{piece.pieceName}</span>
+        <span className="block text-[9px] text-neutral-500 mt-0.5">{piece.layerLabel.split('(')[0].trim()}</span>
+      </span>
+    </div>
+  );
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -123,6 +163,7 @@ const CHARACTER_OPTIONS: { value: CommissionCharacterMode | 'aleatorio'; label: 
   { value: 'sortear-tudo', label: 'Sortear tudo' },
   { value: 'sortear-parte', label: 'Sortear só uma parte' },
   { value: 'eu-escolho', label: 'Eu escolho a espécie' },
+  { value: 'do-oc', label: 'Usar um OC salvo' },
 ];
 
 const PART_LABELS: { key: keyof CommissionRandomParts; label: string }[] = [
@@ -156,6 +197,103 @@ function ConfigView({ onCreate, onCancel }: ConfigViewProps) {
   const [speciesSearch, setSpeciesSearch] = useState('');
   const [chosenSpeciesId, setChosenSpeciesId] = useState<string>('');
 
+  // ── Catálogo real da aba Cabelos (mesmo fetch que Hairstyles.tsx faz).
+  // O cabelo da commission só existe a partir daqui: sem ele, não dá para
+  // gerar o briefing, então o botão fica desabilitado enquanto carrega.
+  const [hairCatalog, setHairCatalog] = useState<HairstyleItem[]>([]);
+  const [hairCatalogLoading, setHairCatalogLoading] = useState(true);
+  const [hairCatalogError, setHairCatalogError] = useState<string | null>(null);
+
+  const loadHairCatalog = useCallback(async () => {
+    setHairCatalogLoading(true);
+    setHairCatalogError(null);
+    try {
+      const res = await fetch('/assets/hairstyles/catalog.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as HairstyleItem[];
+      setHairCatalog(data);
+    } catch (e) {
+      console.error('Falha ao carregar catálogo de cabelos', e);
+      setHairCatalogError('Não foi possível carregar o catálogo de cabelos.');
+    } finally {
+      setHairCatalogLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadHairCatalog();
+  }, [loadHairCatalog]);
+
+  // ── Cabelo escolhido no catálogo real (modo "eu escolho") ──
+  const [hairSearch, setHairSearch] = useState('');
+  const [chosenHairId, setChosenHairId] = useState<string>('');
+
+  const hairResults = useMemo(() => {
+    const q = normalizeText(hairSearch.trim());
+    const pool =
+      q === ''
+        ? hairCatalog
+        : hairCatalog.filter(
+            (h) =>
+              normalizeText(h.title).includes(q) ||
+              h.tags.some((t) => normalizeText(t).includes(q))
+          );
+    return pool.slice(0, 30);
+  }, [hairSearch, hairCatalog]);
+
+  const chosenHair = hairCatalog.find((h) => h.id === chosenHairId);
+
+  // ── OC salvo como base (modo "do-oc") ──
+  const [savedOCs, setSavedOCs] = useState<SavedOC[]>([]);
+  const [selectedOCId, setSelectedOCId] = useState<string>('');
+
+  useEffect(() => {
+    if (characterMode !== 'do-oc') return;
+    let cancelled = false;
+    void db.ocs
+      .toArray()
+      .then((all) => {
+        if (cancelled) return;
+        all.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        setSavedOCs(all);
+
+        // Se houver um OC inicial vindo da aba Perfil, pré-seleciona ele.
+        try {
+          const raw = localStorage.getItem('ocforge_commission_source_oc');
+          if (raw && !selectedOCId) {
+            const oc = JSON.parse(raw) as SavedOC;
+            const exists = all.some((o) => o.id === oc.id);
+            if (exists) {
+              setSelectedOCId(oc.id);
+            }
+            localStorage.removeItem('ocforge_commission_source_oc');
+          }
+        } catch (e) {
+          console.error('Falha ao ler OC inicial para commission', e);
+        }
+      })
+      .catch((e) => console.error('Falha ao carregar OCs salvos', e));
+    return () => {
+      cancelled = true;
+    };
+  }, [characterMode, selectedOCId]);
+
+  const selectedOC = savedOCs.find((o) => o.id === selectedOCId);
+
+  /** Resumo do que vem do OC escolhido e do que será sorteado. */
+  const ocSummary = useMemo(() => {
+    if (!selectedOC) return [];
+    const attrs = selectedOC.attributes ?? {};
+    const traitCount = Object.keys(attrs).filter((k) => k.startsWith('furry-trait-')).length;
+    return [
+      { label: 'Espécie', value: attrs['furry-species']?.value ?? '', fromOC: Boolean(attrs['furry-species']?.value) },
+      { label: 'Traços', value: traitCount > 0 ? `${traitCount} traço(s) do OC` : '', fromOC: traitCount > 0 },
+      { label: 'Cabelo', value: attrs['hair-style']?.value ?? '', fromOC: Boolean(attrs['hair-style']?.value) },
+      { label: 'Paleta e estilo', value: attrs['furry-palette']?.value ?? '', fromOC: Boolean(attrs['furry-palette']?.value) },
+      { label: 'Guarda-roupa', value: attrs['clothing-style']?.value ?? '', fromOC: Boolean(attrs['clothing-style']?.value) },
+    ];
+  }, [selectedOC]);
+
   const allSpecies = useMemo(() => {
     return getSelectableSpeciesAndVariants('all').map((node) => {
       const ancestors = getTaxonAncestors(node.id);
@@ -180,6 +318,9 @@ function ConfigView({ onCreate, onCancel }: ConfigViewProps) {
     setRevisions('aleatorio');
     setCharacterMode('aleatorio');
     setShowBudget('aleatorio');
+    setChosenSpeciesId('');
+    setChosenHairId('');
+    setSelectedOCId('');
   };
 
   const handleSubmit = () => {
@@ -193,8 +334,17 @@ function ConfigView({ onCreate, onCancel }: ConfigViewProps) {
       showBudget,
       randomParts,
       chosenSpeciesId: chosenSpeciesId || undefined,
+      hairCatalog,
+      chosenHairId: chosenHairId || undefined,
+      sourceOC: characterMode === 'do-oc' ? selectedOC : undefined,
     });
   };
+
+  const canSubmit =
+    !hairCatalogLoading &&
+    !hairCatalogError &&
+    hairCatalog.length > 0 &&
+    (characterMode !== 'do-oc' || Boolean(selectedOC));
 
   const selectClass =
     'w-full bg-studio-850 border border-studio-border rounded-xl px-4 py-2.5 text-sm text-neutral-200 focus:outline-none focus:border-forge-violet transition-colors';
@@ -364,6 +514,131 @@ function ConfigView({ onCreate, onCancel }: ConfigViewProps) {
               )}
             </div>
           )}
+
+          {/* Cabelo — busca no catálogo real da aba Cabelos (opcional: senão é sorteado) */}
+          {characterMode === 'eu-escolho' && (
+            <div className="mt-4">
+              <p className="text-xs font-semibold text-neutral-300 mb-1.5">
+                Cabelo <span className="font-normal text-neutral-500">(opcional — senão é sorteado do catálogo)</span>
+              </p>
+              <div className="relative w-full">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                <input
+                  type="text"
+                  value={hairSearch}
+                  onChange={(e) => setHairSearch(e.target.value)}
+                  placeholder="Buscar corte (ex.: curto, longo, trança, loiro)..."
+                  className="w-full bg-studio-850 border border-studio-border rounded-xl px-4 py-2.5 pl-10 text-sm text-neutral-200 placeholder:text-neutral-500 focus:outline-none focus:border-forge-violet transition-colors"
+                />
+              </div>
+              {chosenHair && (
+                <div className="flex items-center gap-3 mt-3 p-2 rounded-xl bg-forge-teal/10 border border-forge-teal/30">
+                  {chosenHair.images?.[0] && (
+                    <img src={`/${chosenHair.images[0]}`} alt={chosenHair.title} className="w-10 h-10 rounded-lg object-cover" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-neutral-100 truncate">{chosenHair.title}</p>
+                    <p className="text-[11px] text-neutral-400">{chosenHair.tags.slice(0, 4).join(' • ')}</p>
+                  </div>
+                  <button onClick={() => setChosenHairId('')} className="ml-auto text-xs text-neutral-400 hover:text-neutral-200 shrink-0">
+                    Trocar
+                  </button>
+                </div>
+              )}
+              {!chosenHair && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 max-h-64 overflow-y-auto pr-1">
+                  {hairResults.map((h) => (
+                    <button
+                      key={h.id}
+                      onClick={() => setChosenHairId(h.id)}
+                      className="flex items-center gap-2 p-2 rounded-xl bg-studio-850 border border-studio-border hover:border-forge-violet transition-colors text-left"
+                    >
+                      {h.images?.[0] ? (
+                        <img src={`/${h.images[0]}`} alt={h.title} className="w-9 h-9 rounded-lg object-cover shrink-0" />
+                      ) : (
+                        <span className="w-9 h-9 rounded-lg bg-studio-900 flex items-center justify-center text-sm shrink-0">💇</span>
+                      )}
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold text-neutral-100 leading-tight line-clamp-2">{h.title}</span>
+                        <span className="block text-[10px] text-neutral-500 truncate">
+                          {h.tags.filter((t) => ['Short', 'Medium', 'Long', 'Buzz Cut', 'Shaved Head'].includes(t)).join(' • ')}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {!chosenHair && hairSearch.trim() !== '' && hairResults.length === 0 && (
+                <p className="text-xs text-neutral-400 mt-3">Nenhum corte encontrado com esse nome.</p>
+              )}
+            </div>
+          )}
+
+          {/* OC salvo como base — o personagem usa os dados dele; o resto é sorteado */}
+          {characterMode === 'do-oc' && (
+            <div className="mt-3">
+              <p className="text-xs text-neutral-400 mb-2">
+                Escolha um OC salvo: espécie, traços, cabelo, paleta e guarda-roupa vêm dele; o que faltar é sorteado. Cliente, prazo, briefing e revisões você escolhe ou sorteia como sempre.
+              </p>
+              {savedOCs.length === 0 ? (
+                <p className="text-xs text-neutral-400 p-3 rounded-xl bg-studio-850 border border-studio-border">
+                  Você ainda não tem OCs salvos. Salve um na aba Meus OCs primeiro.
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
+                  {savedOCs.map((oc) => (
+                    <button
+                      key={oc.id}
+                      onClick={() => setSelectedOCId(oc.id)}
+                      className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-colors ${
+                        selectedOCId === oc.id
+                          ? 'bg-forge-teal/10 border-forge-teal/40'
+                          : 'bg-studio-850 border-studio-border hover:border-forge-violet'
+                      }`}
+                    >
+                      {oc.avatarImage ? (
+                        <img src={oc.avatarImage} alt={oc.name} className="w-9 h-9 rounded-lg object-cover shrink-0" />
+                      ) : (
+                        <span className="w-9 h-9 rounded-lg bg-studio-900 flex items-center justify-center text-sm shrink-0">
+                          {oc.avatar || '🦊'}
+                        </span>
+                      )}
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold text-neutral-100 truncate">{oc.name}</span>
+                        <span className="block text-[10px] text-neutral-500 truncate">{oc.ageGroup}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {selectedOC && (
+                <div className="mt-3 p-3 rounded-xl bg-forge-teal/5 border border-forge-teal/30">
+                  <p className="text-xs font-bold text-forge-teal flex items-center gap-1.5 mb-2">
+                    <User className="w-3.5 h-3.5" /> Baseado no OC: {selectedOC.name}
+                  </p>
+                  <div className="flex flex-col gap-1.5">
+                    {ocSummary.map((row) => (
+                      <p key={row.label} className="text-xs text-neutral-300 flex items-center justify-between gap-2">
+                        <span className="font-semibold shrink-0">{row.label}:</span>
+                        <span className="truncate flex-1 text-right">
+                          {row.fromOC ? row.value : 'será sorteado'}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${
+                            row.fromOC
+                              ? 'bg-forge-teal/15 text-forge-teal'
+                              : 'bg-studio-850 text-neutral-400'
+                          }`}
+                        >
+                          {row.fromOC ? 'do OC' : '🎲 sorteio'}
+                        </span>
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Orçamento */}
@@ -381,9 +656,27 @@ function ConfigView({ onCreate, onCancel }: ConfigViewProps) {
         </div>
       </div>
 
+      {hairCatalogLoading && (
+        <p className="text-xs text-neutral-400 flex items-center gap-2 justify-center">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" /> Carregando catálogo de cabelos ({hairCatalog.length} carregados)...
+        </p>
+      )}
+      {hairCatalogError && (
+        <div className="text-center">
+          <p className="text-xs text-red-400">{hairCatalogError}</p>
+          <button
+            onClick={() => void loadHairCatalog()}
+            className="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold border border-studio-border text-neutral-200 hover:bg-studio-900"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      )}
+
       <button
         onClick={handleSubmit}
-        className="w-full py-3 rounded-xl font-semibold text-sm bg-forge-violet text-white hover:bg-forge-violet/80 transition-all flex items-center justify-center gap-2"
+        disabled={!canSubmit}
+        className="w-full py-3 rounded-xl font-semibold text-sm bg-forge-violet text-white hover:bg-forge-violet/80 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Sparkles className="w-4 h-4" /> Gerar briefing
       </button>
@@ -399,15 +692,17 @@ interface DetailViewProps {
   commission: Commission;
   onBack: () => void;
   onUpdate: (id: string, patch: Partial<Commission>) => Promise<void>;
+  onDelete: (id: string) => Promise<void>;
   onToast: (msg: string) => void;
 }
 
-function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) {
+function DetailView({ commission, onBack, onUpdate, onDelete, onToast }: DetailViewProps) {
   const [deliveryImage, setDeliveryImage] = useState<string>('');
   const [deliveryNote, setDeliveryNote] = useState('');
   const [followedBriefing, setFollowedBriefing] = useState(true);
   const [rating, setRating] = useState(5);
   const [reviewNotes, setReviewNotes] = useState('');
+  const [inspectingPiece, setInspectingPiece] = useState<CommissionCharacterWardrobePiece | null>(null);
 
   const persona = CLIENT_PERSONAS[commission.clientId as CommissionClientType];
   const char = commission.briefing.character;
@@ -459,6 +754,18 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
     await onUpdate(commission.id, { status: 'cancelada' });
     onToast('Commission cancelada.');
   };
+
+  const handleDelete = async () => {
+    await onDelete(commission.id);
+  };
+
+  /** Selo "do OC" nas partes do personagem que vieram do OC salvo. */
+  const ocBadge = (part: string) =>
+    char.partsFromOC?.includes(part) ? (
+      <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-forge-teal/15 text-forge-teal align-middle">
+        do OC
+      </span>
+    ) : null;
 
   const toggleChecklist = async (itemId: string) => {
     const checklist = commission.briefing.checklist.map((item) =>
@@ -513,6 +820,18 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
         </h3>
         <p className="text-sm text-neutral-200">{commission.briefing.concept}</p>
         <p className="text-xs text-neutral-400 mt-2 italic">“{commission.briefing.clientNote}”</p>
+        {commission.briefing.detailedRequirements && commission.briefing.detailedRequirements.length > 0 && (
+          <div className="mt-4 p-3 rounded-xl bg-forge-blue/5 border border-forge-blue/30">
+            <p className="text-xs font-bold text-forge-blue flex items-center gap-1.5 mb-2">
+              <ListChecks className="w-4 h-4" /> Exigências detalhadas
+            </p>
+            <ol className="list-decimal list-inside flex flex-col gap-1.5">
+              {commission.briefing.detailedRequirements.map((req, i) => (
+                <li key={i} className="text-xs text-neutral-200">{req}</li>
+              ))}
+            </ol>
+          </div>
+        )}
         {commission.briefing.budget !== null && (
           <p className="text-sm font-semibold text-forge-gold mt-3">
             Orçamento fictício: R$ {commission.briefing.budget},00
@@ -522,9 +841,16 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
 
       {/* Personagem sorteado */}
       <div className={cardClass}>
-        <h3 className="font-semibold text-neutral-100 flex items-center gap-2 mb-3">
-          <Sparkles className="w-4 h-4 text-forge-pink" /> Personagem sorteado
-        </h3>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="font-semibold text-neutral-100 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-forge-pink" /> Personagem sorteado
+          </h3>
+          {commission.sourceOC && (
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-forge-teal/15 text-forge-teal border border-forge-teal/30 flex items-center gap-1 shrink-0">
+              <User className="w-3 h-3" /> Baseado no OC: {commission.sourceOC.name}
+            </span>
+          )}
+        </div>
         <div className="flex gap-4">
           {char.speciesImage ? (
             <img src={`/${char.speciesImage}`} alt={char.speciesName} className="w-28 h-28 rounded-xl object-cover shrink-0" />
@@ -532,26 +858,93 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
             <span className="w-28 h-28 rounded-xl bg-studio-850 flex items-center justify-center text-3xl shrink-0">🐾</span>
           )}
           <div className="min-w-0 text-sm">
-            <p className="font-semibold text-neutral-100">{char.speciesName}</p>
-            <p className="text-[11px] text-neutral-400">{char.className} • Estilo {char.styleName}</p>
-            <p className="text-xs text-neutral-300 mt-2">
-              <span className="font-semibold">Cabelo:</span> {char.hair}
-              <span className="inline-block w-3 h-3 rounded-full ml-1.5 align-middle" style={{ backgroundColor: char.hairColor }} />
+            <p className="font-semibold text-neutral-100">
+              {char.speciesName}
+              {ocBadge('Espécie')}
             </p>
-            {char.wardrobe.length > 0 && (
-              <p className="text-xs text-neutral-300 mt-1">
-                <span className="font-semibold">Guarda-roupa:</span>{' '}
-                {char.wardrobe.map((w) => w.pieceName).join(' • ')}
-              </p>
-            )}
+            <p className="text-[11px] text-neutral-400">{char.className} • Estilo {char.styleName}</p>
             <div className="flex items-center gap-1.5 mt-2">
               <span className="text-xs text-neutral-400">{char.paletteName}:</span>
               {char.paletteColors.map((c) => (
                 <span key={c} className="w-4 h-4 rounded-full border border-white/20" style={{ backgroundColor: c }} title={c} />
               ))}
+              {ocBadge('Paleta e estilo')}
             </div>
           </div>
         </div>
+
+        {/* Cabelo — foto do catálogo real da aba Cabelos. Sem foto só quando
+            o cabelo veio de um nome legado (OC antigo): aí mostra o cartão
+            de cor como fallback. */}
+        <div className="mt-4 p-3 rounded-xl bg-studio-850 border border-studio-border">
+          <p className="text-[11px] font-semibold text-neutral-400 flex items-center gap-1.5">
+            <Scissors className="w-3.5 h-3.5" /> Cabelo
+            {ocBadge('Cabelo')}
+          </p>
+          <div className="flex items-center gap-3 mt-2">
+            {char.hairImage ? (
+              <img src={`/${char.hairImage}`} alt={char.hair} className="w-16 h-16 rounded-lg object-cover shrink-0" />
+            ) : (
+              <span
+                className="w-16 h-16 rounded-lg shrink-0 border border-white/20"
+                style={{ backgroundColor: char.hairColor }}
+                title={char.hairColor}
+              />
+            )}
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-neutral-100">{char.hair}</p>
+              <p className="text-[11px] text-neutral-400">
+                Comprimento: {char.hairLength ?? '—'} • Cor {char.hairColor}
+              </p>
+              {char.hairTags && char.hairTags.length > 0 && (
+                <p className="text-[10px] text-neutral-500 mt-0.5">{char.hairTags.slice(0, 5).join(' • ')}</p>
+              )}
+              {!char.hairImage && (
+                <p className="text-[10px] text-neutral-500 mt-0.5">Referência de cor e corte (sem foto no catálogo)</p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Guarda-roupa — todas as peças em uma fileira. Clique na imagem para
+            ver detalhes (subestilos, materiais, ferragens) no modal. */}
+        {char.wardrobe.length > 0 && (
+          <div className="mt-4">
+            {/* Título com categoria e subestilo do look geral */}
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-semibold text-neutral-300">Guarda-roupa</p>
+                {ocBadge('Guarda-roupa')}
+                {char.styleName && (
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-forge-violet/15 text-forge-violet border border-forge-violet/30 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    {char.styleName.split('(')[0].trim()}
+                  </span>
+                )}
+                {char.paletteName && (
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-studio-800 text-neutral-400 border border-studio-border/50 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: char.paletteColors?.[0] || '#888' }} />
+                    {char.paletteName}
+                  </span>
+                )}
+              </div>
+              {char.wardrobe.length > 0 && (
+                <span className="text-[10px] font-semibold text-neutral-400">
+                  {char.wardrobe.length} peça{char.wardrobe.length > 1 ? 's' : ''}
+                </span>
+              )}
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {char.wardrobe.map((w, i) => (
+                <PieceThumb
+                  key={w.layerId + '-' + i}
+                  piece={w}
+                  onInspect={() => setInspectingPiece(w)}
+                />
+              ))}
+            </div>
+          </div>
+        )}
         {char.traits.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-4">
             {char.traits.map((t) => (
@@ -560,6 +953,11 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
               </span>
             ))}
           </div>
+        )}
+        {char.partsFromOC && char.partsFromOC.length > 0 && (
+          <p className="text-[11px] text-neutral-500 mt-3">
+            Partes vindas do OC: {char.partsFromOC.join(', ')} — o resto foi sorteado.
+          </p>
         )}
       </div>
 
@@ -756,6 +1154,82 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
           Cancelar commission
         </button>
       )}
+
+      <button
+        onClick={() => void handleDelete()}
+        className="w-full py-2.5 rounded-xl font-semibold text-xs border border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-all flex items-center justify-center gap-2"
+      >
+        <Trash2 className="w-4 h-4" /> Excluir commission
+      </button>
+
+      {/* ── Modal de Inspeção da Peça ── */}
+      {inspectingPiece && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setInspectingPiece(null)}>
+          <div className="bg-studio-900 border border-studio-border rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setInspectingPiece(null)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-studio-800 text-neutral-400 hover:text-white transition-colors"
+              aria-label="Fechar"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex flex-col md:flex-row gap-6 items-start">
+              {/* Foto da peça */}
+              <div className="w-full md:w-1/2 flex flex-col items-center gap-4">
+                <div className="w-full max-w-[300px] aspect-square bg-studio-850 border border-studio-border rounded-2xl flex items-center justify-center overflow-hidden">
+                  {inspectingPiece.pieceImage ? (
+                    <img src={`/${inspectingPiece.pieceImage}`} alt={inspectingPiece.pieceName} className="w-full h-full object-contain" />
+                  ) : (
+                    <span className="text-4xl">👕</span>
+                  )}
+                </div>
+                <p className="text-[10px] text-neutral-500 mt-2 text-center">
+                  {inspectingPiece.layerLabel}
+                </p>
+              </div>
+
+              {/* Detalhes */}
+              <div className="w-full md:w-1/2 flex flex-col gap-4">
+                <h3 className="text-lg font-bold font-display text-neutral-100">
+                  {inspectingPiece.pieceName}
+                </h3>
+
+                {/* Subestilos */}
+                {inspectingPiece.styles && inspectingPiece.styles.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mb-1 block">
+                      Subestilos
+                    </span>
+                    {inspectingPiece.styles.map((s) => (
+                      <span
+                        key={s}
+                        className="text-[10px] px-2.5 py-1 rounded-md bg-studio-800 text-neutral-300 border border-studio-border/50"
+                      >
+                        {s.split('(')[0].trim()}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Materiais */}
+                {inspectingPiece.recommendedMaterials && inspectingPiece.recommendedMaterials.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 mb-1 block">
+                      Materiais
+                    </span>
+                    {inspectingPiece.recommendedMaterials.map((m) => (
+                      <span key={m} className="text-[10px] px-2.5 py-1 rounded-md bg-studio-800 text-neutral-300 border border-studio-border/50">
+                        {m}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -764,7 +1238,12 @@ function DetailView({ commission, onBack, onUpdate, onToast }: DetailViewProps) 
 // COMPONENTE PRINCIPAL — LISTA
 // ═════════════════════════════════════════════════════════════════════════════
 
-export default function Commissions() {
+interface CommissionsProps {
+  /** OC salvo a ser usado como base para uma nova commission (abre direto no modo "do-oc"). */
+  initialSourceOC?: SavedOC;
+}
+
+export default function Commissions({ initialSourceOC }: CommissionsProps = {}) {
   const [commissions, setCommissions] = useState<Commission[]>([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<'list' | 'config' | 'detail'>('list');
@@ -802,6 +1281,25 @@ export default function Commissions() {
     void loadCommissions();
   }, [loadCommissions]);
 
+  // ── Se vier um OC inicial (vindo da aba Perfil), abre direto na configuração com modo "do-oc" ──
+  const [initialOCProcessed, setInitialOCProcessed] = useState<boolean>(false);
+  useEffect(() => {
+    if (initialSourceOC && !initialOCProcessed && view === 'list') {
+      setInitialOCProcessed(true);
+      // Força o ConfigView a carregar os OCs e selecionar esse.
+      // O ConfigView usa characterMode === 'do-oc' para carregar savedOCs,
+      // então definimos view como 'config' e deixamos o OC pronto via um estado auxiliar.
+      // Como o ConfigView não recebe props externas para pré-selecionar,
+      // usamos o localStorage como ponte simples de um único uso.
+      try {
+        localStorage.setItem('ocforge_commission_source_oc', JSON.stringify(initialSourceOC));
+      } catch (e) {
+        console.error('Falha ao armazenar OC inicial para commission', e);
+      }
+      setView('config');
+    }
+  }, [initialSourceOC, initialOCProcessed, view, setView]);
+
   const updateCommission = useCallback(
     async (id: string, patch: Partial<Commission>) => {
       try {
@@ -832,6 +1330,23 @@ export default function Commissions() {
     [loadCommissions, showToast]
   );
 
+  const handleDelete = useCallback(
+    async (id: string) => {
+      if (!window.confirm('Excluir esta commission? Essa ação não pode ser desfeita.')) return;
+      try {
+        await db.commissions.delete(id);
+        await loadCommissions();
+        setSelectedId(null);
+        setView('list');
+        showToast('🗑️ Commission excluída.');
+      } catch (e) {
+        console.error(e);
+        showToast('⚠️ Erro ao excluir a commission.');
+      }
+    },
+    [loadCommissions, showToast]
+  );
+
   const selected = commissions.find((c) => c.id === selectedId) ?? null;
 
   const filtered = commissions.filter((c) => {
@@ -852,12 +1367,22 @@ export default function Commissions() {
   const renderCard = (c: Commission) => {
     const overdue = isOverdue(c.deadline) && c.status === 'em-andamento';
     return (
-      <button
+      <div
         key={c.id}
         onClick={() => openDetail(c.id)}
-        className="text-left bg-studio-900/60 border border-studio-border rounded-2xl p-4 hover:border-forge-violet transition-colors"
+        className="relative text-left bg-studio-900/60 border border-studio-border rounded-2xl p-4 hover:border-forge-violet transition-colors cursor-pointer"
       >
-        <div className="flex items-start gap-3">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            void handleDelete(c.id);
+          }}
+          title="Excluir commission"
+          className="absolute top-2 right-2 p-1.5 rounded-lg text-neutral-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+        <div className="flex items-start gap-3 pr-6">
           {c.briefing.character.speciesImage ? (
             <img
               src={`/${c.briefing.character.speciesImage}`}
@@ -897,7 +1422,7 @@ export default function Commissions() {
             </div>
           </div>
         </div>
-      </button>
+      </div>
     );
   };
 
@@ -925,6 +1450,7 @@ export default function Commissions() {
         commission={selected}
         onBack={() => setView('list')}
         onUpdate={updateCommission}
+        onDelete={handleDelete}
         onToast={showToast}
       />
     );

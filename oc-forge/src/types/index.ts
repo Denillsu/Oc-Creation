@@ -103,7 +103,7 @@ export type CommissionBriefingLevel = 'completo' | 'conceito' | 'minimalista';
 
 export type CommissionDeadlineMode = 'curto' | 'medio' | 'longo' | 'data-limite' | 'sem-prazo';
 
-export type CommissionCharacterMode = 'sortear-tudo' | 'sortear-parte' | 'eu-escolho';
+export type CommissionCharacterMode = 'sortear-tudo' | 'sortear-parte' | 'eu-escolho' | 'do-oc';
 
 /** Quais partes do personagem foram sorteadas (modo "sortear só uma parte"). */
 export interface CommissionRandomParts {
@@ -124,6 +124,11 @@ export interface CommissionConfig {
   showBudget: boolean | 'aleatorio';
   randomParts?: CommissionRandomParts;
   chosenSpeciesId?: string;
+  /** Cabelo escolhido no catálogo real (modo "eu escolho"). */
+  chosenHairId?: string;
+  /** OC salvo usado como base do personagem (modo "do-oc"). */
+  sourceOCId?: string;
+  sourceOCName?: string;
   /** Valores resolvidos depois do sorteio (o que de fato foi usado). */
   resolvedClientType: CommissionClientType;
   resolvedDifficulty: CommissionDifficulty;
@@ -138,6 +143,8 @@ export interface CommissionCharacterTrait {
   categoryName: string;
   optionId: string;
   optionText: string;
+  /** Descrição do traço (de DEFAULT_FURRY_TRAITS), quando existir. */
+  optionDescription?: string;
 }
 
 export interface CommissionCharacterWardrobePiece {
@@ -145,6 +152,10 @@ export interface CommissionCharacterWardrobePiece {
   layerLabel: string;
   pieceName: string;
   pieceImage: string;
+  /** Materiais recomendados da peça (de WARDROBE_DATABASE), quando houver. */
+  recommendedMaterials?: string[];
+  /** Subestilos do look da peça (de WARDROBE_DATABASE.styles), quando houver. */
+  styles?: string[];
 }
 
 export interface CommissionCharacter {
@@ -153,14 +164,25 @@ export interface CommissionCharacter {
   speciesImage?: string;
   className: string;
   traits: CommissionCharacterTrait[];
+  /** Título real do corte no catálogo da aba Cabelos (ou nome legado, ver hairImage). */
   hair: string;
   hairColor: string;
+  /** Comprimento do grupo do corte sorteado (short/medium/long). */
+  hairLength?: 'curto' | 'médio' | 'longo';
+  /** Foto do corte no catálogo real — caminho em assets/hairstyles/... Sem foto quando o cabelo veio de nome legado (ex.: OC antigo) — nesse caso a interface mostra o cartão de cor. */
+  hairImage?: string;
+  /** Id do item no catálogo real da aba Cabelos, quando houver. */
+  hairId?: string;
+  /** Tags úteis do item do catálogo (comprimento, cor, textura...), quando houver. */
+  hairTags?: string[];
   wardrobe: CommissionCharacterWardrobePiece[];
   paletteId: string;
   paletteName: string;
   paletteColors: string[];
   styleId: string;
   styleName: string;
+  /** Partes do personagem que vieram de um OC salvo (modo "do-oc"): 'species' | 'traits' | 'hair' | 'wardrobe' | 'palette'. */
+  partsFromOC?: string[];
 }
 
 export interface CommissionChecklistItem {
@@ -178,6 +200,8 @@ export interface CommissionBriefing {
   checklist: CommissionChecklistItem[];
   budget: number | null;
   formatLabel: string;
+  /** Exigências detalhadas — só o cliente Detalhista (nível completo) gera esta seção. */
+  detailedRequirements?: string[];
 }
 
 export interface CommissionSelfReview {
@@ -210,4 +234,6 @@ export interface Commission {
   createdAt: number;
   updatedAt: number;
   deliveredAt?: number;
+  /** OC salvo usado como base do personagem (modo "do-oc"). */
+  sourceOC?: { id: string; name: string };
 }

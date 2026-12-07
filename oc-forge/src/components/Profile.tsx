@@ -1,16 +1,17 @@
 import { useState, useMemo, useEffect } from 'react';
-import { 
-  Sparkles, 
-  Copy, 
-  Download, 
-  Save, 
-  Trash2, 
-  Key, 
-  Wand2, 
-  Check, 
+import {
+  Sparkles,
+  Copy,
+  Download,
+  Save,
+  Trash2,
+  Key,
+  Wand2,
+  Check,
   Camera,
   ZoomIn,
-  X
+  X,
+  Briefcase,
 } from 'lucide-react';
 import { db, type SavedOC } from '../db/db';
 import type { AgeGroup, OCAttributeImage, OCAttributeValue } from '../types';
@@ -27,7 +28,7 @@ interface ProfileProps {
   ageGroup: AgeGroup;
   anatomy: { breasts: boolean; penis: boolean; vulva: boolean };
   onClearAll: () => void;
-  onLoadOC?: (oc: SavedOC) => void;
+  onCreateCommissionFromOC?: (oc: SavedOC) => void;
 }
 
 // ── 4 Grandes Eixos Mestres do Perfil ──
@@ -83,6 +84,7 @@ export default function Profile({
   ageGroup,
   anatomy,
   onClearAll,
+  onCreateCommissionFromOC,
 }: ProfileProps) {
   const [characterName, setCharacterName] = useState<string>('');
   const [characterBio, setCharacterBio] = useState<string>('');
@@ -97,7 +99,7 @@ export default function Profile({
   const [apiProvider, setApiProvider] = useState<'gemini' | 'openai'>('gemini');
   const [apiKey, setApiKey] = useState<string>('');
   const [showApiModal, setShowApiModal] = useState<boolean>(false);
-  const [statusToast, setStatusToast] = useState<string | null>(null);
+  const [statusToast, setStatusToast] = useState<string | null>(false ? null : null);
   const [lightboxMedia, setLightboxMedia] = useState<OCAttributeImage | null>(null);
 
   const isMinor = ageGroup === 'crianca' || ageGroup === 'adolescente';
@@ -106,7 +108,7 @@ export default function Profile({
   useEffect(() => {
     const savedProv = (localStorage.getItem('ocforge_api_provider') as 'gemini' | 'openai') || 'gemini';
     setApiProvider(savedProv);
-    const key = savedProv === 'gemini' 
+    const key = savedProv === 'gemini'
       ? localStorage.getItem('ocforge_gemini_key') || ''
       : localStorage.getItem('ocforge_openai_key') || '';
     setApiKey(key);
@@ -133,15 +135,8 @@ export default function Profile({
 
   // ── Gerador de Nome Aleatório ──
   const handleGenerateName = () => {
-    const firsts = [
-      'Alistair', 'Kaelen', 'Zephyr', 'Arthur', 'Dante', 'Cassian', 'Valerius', 'Lysander', 'Orion', 'Gideon',
-      'Seraphina', 'Lyra', 'Evangeline', 'Morgana', 'Freya', 'Aurora', 'Vespera', 'Celeste', 'Diana', 'Lilith',
-      'Ash', 'Phoenix', 'Robin', 'Nova', 'Sage', 'Raven', 'Winter', 'River', 'Storm', 'Echo', 'Onyx', 'Luna'
-    ];
-    const lasts = [
-      'Shadowweaver', 'Stormborn', 'Ironheart', 'Silvervale', 'Ravencrest', 'Nightshade', 'Starseeker',
-      'Blackwood', 'Bloodthorn', 'Goldweaver', 'Sunrider', 'Frostmourne', 'Oakshield', 'Dawnbreaker'
-    ];
+    const firsts = ['Alistair', 'Kaelen', 'Zephyr', 'Arthur', 'Dante', 'Cassian', 'Valerius', 'Lysander', 'Orion', 'Gideon', 'Seraphina', 'Lyra', 'Evangeline', 'Morgana', 'Freya', 'Aurora', 'Vespera', 'Celeste', 'Diana', 'Lilith', 'Ash', 'Phoenix', 'Robin', 'Nova', 'Sage', 'Raven', 'Winter', 'River', 'Storm', 'Echo', 'Onyx', 'Luna'];
+    const lasts = ['Shadowweaver', 'Stormborn', 'Ironheart', 'Silvervale', 'Ravencrest', 'Nightshade', 'Starseeker', 'Blackwood', 'Bloodthorn', 'Goldweaver', 'Sunrider', 'Frostmourne', 'Oakshield', 'Dawnbreaker'];
     const first = firsts[Math.floor(Math.random() * firsts.length)];
     const last = lasts[Math.floor(Math.random() * lasts.length)];
     const fullname = `${first} ${last}`;
@@ -170,7 +165,6 @@ export default function Profile({
     if (attributes['skin-tone']) visualDescs.push(`${attributes['skin-tone'].value.toLowerCase()} skin tone`);
     if (attributes['eye-color']) visualDescs.push(`${attributes['eye-color'].value.toLowerCase()} eyes`);
 
-    // Cabelo
     let hair = '';
     const hairColor = attributes['hair-color']?.value || '';
     const hairStyle = attributes['hair-style']?.value || '';
@@ -182,7 +176,6 @@ export default function Profile({
     }
     if (hair) visualDescs.push(hair);
 
-    // Roupas & Estilo
     const outfit = attributes['clothing-style']?.value || '';
     const aesthetic = attributes['aesthetic']?.value || '';
     let clothingDesc = '';
@@ -190,7 +183,6 @@ export default function Profile({
     else if (outfit) clothingDesc = `wearing ${outfit}`;
     else if (aesthetic) clothingDesc = `wearing clothing in ${aesthetic} aesthetic`;
 
-    // Acessórios & Armas
     const acc = attributes['accessory']?.value;
     const weapon = attributes['weapon']?.value;
     const extraGear: string[] = [];
@@ -314,6 +306,38 @@ export default function Profile({
     }
   };
 
+  // ── Criar Commission a partir deste personagem ──
+  const handleCreateCommissionFromOC = async () => {
+    const name = characterName.trim() || 'Personagem Sem Nome';
+    const id = currentOCId || `oc_${Date.now()}`;
+
+    const ocToSave: SavedOC = {
+      id,
+      name,
+      description: characterBio,
+      avatar: characterAvatar,
+      avatarImage,
+      ageGroup,
+      anatomy,
+      attributes,
+      createdAt: currentOCId ? (await db.ocs.get(id))?.createdAt ?? Date.now() : Date.now(),
+      updatedAt: Date.now(),
+    };
+
+    try {
+      await db.ocs.put(ocToSave);
+      setCurrentOCId(id);
+      if (onCreateCommissionFromOC) {
+        onCreateCommissionFromOC(ocToSave);
+      } else {
+        showToast('⚠️ Não foi possível abrir a aba Commissions.');
+      }
+    } catch (e: unknown) {
+      console.error(e);
+      showToast('⚠️ Erro ao preparar o personagem para a commission.');
+    }
+  };
+
   // ── Exportação em Texto ──
   const handleCopyProfileText = () => {
     let text = `╔════════════════════════════════════════════╗\n`;
@@ -353,28 +377,24 @@ export default function Profile({
   const totalAttributesCount = Object.keys(attributes).length;
 
   return (
-    <div className="flex flex-col gap-8 max-w-5xl mx-auto">
-      
+    <div className="flex flex-col gap-7 max-w-5xl mx-auto">
       {/* Toast Feedback */}
       {statusToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-studio-900/90 text-forge-teal border border-forge-teal/40 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold flex items-center gap-2 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold border border-white/10 bg-studio-900/90 text-forge-teal">
           <Check className="w-4 h-4 text-forge-teal" />
           {statusToast}
         </div>
       )}
 
-      {/* ── CABEÇALHO DO PERSONAGEM (AVATAR & BIO) ── */}
-      <div className="bg-studio-900/70 border border-studio-border rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl flex flex-col md:flex-row gap-6 items-start">
-        
-        {/* Avatar / Imagem Gerada */}
+      {/* ── CABEÇALHO DO PERSONAGEM ── */}
+      <div className="bg-studio-800 border border-studio-border rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-lg flex flex-col md:flex-row gap-6 items-start">
         <div className="relative group mx-auto md:mx-0 flex-shrink-0">
-          <div className="w-32 h-32 rounded-3xl bg-studio-850 border-2 border-studio-border overflow-hidden flex items-center justify-center shadow-xl relative">
+          <div className="w-36 h-36 rounded-3xl bg-studio-850 border-2 border-studio-border overflow-hidden flex items-center justify-center shadow-xl relative">
             {avatarImage ? (
               <img src={avatarImage} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
-              <span className="text-5xl select-none">{characterAvatar}</span>
+              <span className="text-6xl select-none">{characterAvatar}</span>
             )}
-
             {isGeneratingImage && (
               <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2 text-center p-2 backdrop-blur-sm">
                 <Wand2 className="w-6 h-6 text-forge-violet animate-spin" />
@@ -390,14 +410,13 @@ export default function Profile({
               setCharacterAvatar(next);
               setAvatarImage(undefined);
             }}
-            className="absolute -bottom-2 -right-2 p-2 rounded-xl bg-studio-800 text-neutral-300 hover:text-white border border-studio-border shadow-lg transition-transform hover:scale-110"
+            className="absolute -bottom-2 -right-2 p-2.5 rounded-xl bg-studio-800 text-neutral-300 hover:text-white border border-studio-border shadow-lg transition-transform hover:scale-110"
             title="Trocar avatar / emoji"
           >
             <Camera className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Nome & Bio */}
         <div className="flex-1 w-full flex flex-col gap-3">
           <div className="flex gap-2 items-center">
             <input
@@ -438,7 +457,6 @@ export default function Profile({
             )}
           </div>
         </div>
-
       </div>
 
       {/* ── OS 4 GRANDES EIXOS MESTRES ── */}
@@ -449,12 +467,7 @@ export default function Profile({
           const matchingEntries = Object.entries(attributes).filter(([k, a]) => division.match(k, a));
 
           return (
-            <div 
-              key={division.id}
-              className="bg-studio-900/60 border rounded-3xl p-6 backdrop-blur-md transition-all shadow-xl"
-              style={{ borderColor: `${division.color}35` }}
-            >
-              {/* Header da Divisão */}
+            <div key={division.id} className="bg-studio-800 border rounded-3xl p-6 backdrop-blur-md transition-all shadow-lg">
               <div className="flex items-center justify-between border-b border-studio-border pb-3 mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: division.color }} />
@@ -462,15 +475,11 @@ export default function Profile({
                     <span>{division.icon}</span> {division.title}
                   </span>
                 </div>
-                <span 
-                  className="text-xs font-bold px-2.5 py-0.5 rounded-full"
-                  style={{ backgroundColor: `${division.color}15`, color: division.color }}
-                >
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: `${division.color}15`, color: division.color }}>
                   {matchingEntries.length} itens
                 </span>
               </div>
 
-              {/* Cards de Atributos */}
               {matchingEntries.length === 0 ? (
                 <p className="text-xs text-neutral-500 italic py-3 text-center">
                   Nenhum atributo cadastrado neste eixo ainda. Gire na aba Roletas ou Guarda-Roupa!
@@ -481,69 +490,26 @@ export default function Profile({
                     const mediaList = attr.images?.filter((m) => Boolean(m.image)) || [];
                     const hasMultipleMedia = mediaList.length > 1;
                     return (
-                      <div
-                        key={key}
-                        className={`bg-studio-850/90 border border-studio-border rounded-2xl p-3.5 relative group hover:border-neutral-500 transition-all flex flex-col justify-between ${
-                          hasMultipleMedia ? 'sm:col-span-2 md:col-span-3' : ''
-                        }`}
-                        style={{ borderLeftWidth: '3px', borderLeftColor: attr.color || division.color }}
-                      >
+                      <div key={key} className={`bg-studio-850/90 border border-studio-border rounded-2xl p-3.5 relative group hover:border-neutral-500 transition-all flex flex-col justify-between ${hasMultipleMedia ? 'sm:col-span-2 md:col-span-3' : ''}`} style={{ borderLeftWidth: '3px', borderLeftColor: attr.color || division.color }}>
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
-                            {attr.icon} {attr.category}
-                          </span>
-                          <span className="text-sm font-semibold text-neutral-100 block pr-5">
-                            {attr.value}
-                          </span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">{attr.icon} {attr.category}</span>
+                          <span className="text-sm font-semibold text-neutral-100 block pr-5">{attr.value}</span>
                         </div>
 
                         {mediaList.length > 0 && (
-                          <div
-                            className={`mt-3 grid gap-2.5 ${
-                              mediaList.length === 1
-                                ? 'grid-cols-1'
-                                : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'
-                            }`}
-                          >
+                          <div className={`mt-3 grid gap-2.5 ${mediaList.length === 1 ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'}`}>
                             {mediaList.map((media, idx) => {
                               const isLightSurface = media.surface === 'light' || key === 'clothing-style';
                               const imgSrc = getAssetUrl(media.image);
                               return (
-                                <button
-                                  key={`${media.image}-${idx}`}
-                                  type="button"
-                                  onClick={() => setLightboxMedia(media)}
-                                  title={`${media.badge ? `${media.badge}: ` : ''}${media.label} (clique para ampliar)`}
-                                  className="group/thumb relative flex flex-col overflow-hidden rounded-xl border border-studio-border bg-studio-900/90 text-left hover:border-forge-teal/60 transition-all"
-                                >
-                                  <div
-                                    className={`w-full flex items-center justify-center overflow-hidden relative ${
-                                      mediaList.length === 1 ? 'h-44' : 'h-28'
-                                    } ${isLightSurface ? 'bg-neutral-50 p-2' : 'bg-studio-950'}`}
-                                  >
-                                    <img
-                                      src={imgSrc}
-                                      alt={media.label}
-                                      loading="lazy"
-                                      className={
-                                        isLightSurface
-                                          ? 'max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover/thumb:scale-105'
-                                          : 'w-full h-full object-cover transition-transform duration-200 group-hover/thumb:scale-105'
-                                      }
-                                    />
-                                    <span className="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/60 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity">
-                                      <ZoomIn className="w-3 h-3" />
-                                    </span>
+                                <button key={`${media.image}-${idx}`} type="button" onClick={() => setLightboxMedia(media)} title={`${media.badge ? `${media.badge}: ` : ''}${media.label} (clique para ampliar)`} className="group/thumb relative flex flex-col overflow-hidden rounded-xl border border-studio-border bg-studio-900/90 text-left hover:border-forge-teal/60 transition-all">
+                                  <div className={`w-full flex items-center justify-center overflow-hidden relative ${mediaList.length === 1 ? 'h-44' : 'h-28'} ${isLightSurface ? 'bg-neutral-50 p-2' : 'bg-studio-950'}`}>
+                                    <img src={imgSrc} alt={media.label} loading="lazy" className={isLightSurface ? 'max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover/thumb:scale-105' : 'w-full h-full object-cover transition-transform duration-200 group-hover/thumb:scale-105'} />
+                                    <span className="absolute top-1.5 right-1.5 p-1 rounded-full bg-black/60 text-white opacity-0 group-hover/thumb:opacity-100 transition-opacity"><ZoomIn className="w-3 h-3" /></span>
                                   </div>
                                   <div className="px-2 py-1.5 bg-studio-900 border-t border-studio-border/70">
-                                    {media.badge && (
-                                      <span className="block text-[9px] font-bold uppercase tracking-wider text-forge-teal truncate">
-                                        {media.badge}
-                                      </span>
-                                    )}
-                                    <span className="block text-[11px] font-medium text-neutral-200 truncate">
-                                      {media.label}
-                                    </span>
+                                    {media.badge && (<span className="block text-[9px] font-bold uppercase tracking-wider text-forge-teal truncate">{media.badge}</span>)}
+                                    <span className="block text-[11px] font-medium text-neutral-200 truncate">{media.label}</span>
                                   </div>
                                 </button>
                               );
@@ -551,13 +517,7 @@ export default function Profile({
                           </div>
                         )}
 
-                        <button
-                          onClick={() => onRemoveAttribute(key)}
-                          className="absolute top-2 right-2 p-1 text-neutral-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
-                          title="Remover característica"
-                        >
-                          ✕
-                        </button>
+                        <button onClick={() => onRemoveAttribute(key)} className="absolute top-2 right-2 p-1 text-neutral-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity" title="Remover característica">✕</button>
                       </div>
                     );
                   })}
@@ -569,21 +529,15 @@ export default function Profile({
       </div>
 
       {/* ── GERADOR DE PROMPT & RETRATO COM IA ── */}
-      <div className="bg-studio-900/60 border border-studio-border rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl flex flex-col gap-4">
+      <div className="bg-studio-800 border border-studio-border rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-lg flex flex-col gap-4">
         <div className="flex items-center justify-between flex-wrap gap-2 border-b border-studio-border pb-3">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-forge-pink" />
-            <h3 className="font-display font-bold text-base text-neutral-100">
-              Gerador de Prompt &amp; Retrato IA
-            </h3>
+            <h3 className="font-display font-bold text-base text-neutral-100">Gerador de Prompt &amp; Retrato IA</h3>
           </div>
 
           <div className="flex items-center gap-2">
-            <select
-              value={artStyle}
-              onChange={(e) => setArtStyle(e.target.value)}
-              className="bg-studio-850 border border-studio-border rounded-xl px-3 py-1.5 text-xs text-neutral-200 cursor-pointer"
-            >
+            <select value={artStyle} onChange={(e) => setArtStyle(e.target.value)} className="bg-studio-850 border border-studio-border rounded-xl px-3 py-1.5 text-xs text-neutral-200 cursor-pointer">
               <option value="semi-realista">Semi-Realista / RPG Art</option>
               <option value="anime">Anime / Mangá</option>
               <option value="fotorrealista">Fotorrealista / Estúdio</option>
@@ -591,76 +545,48 @@ export default function Profile({
               <option value="aquarela">Aquarela de Fantasia</option>
             </select>
 
-            <button
-              onClick={() => setShowApiModal(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-300 hover:text-white transition-all"
-              title="Configurar Chave API"
-            >
+            <button onClick={() => setShowApiModal(true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-300 hover:text-white transition-all">
               <Key className="w-3.5 h-3.5 text-forge-gold" />
               {apiKey ? 'Chave Configurada' : 'Inserir Chave'}
             </button>
           </div>
         </div>
 
-        <textarea
-          value={aiPrompt}
-          onChange={(e) => setAiPrompt(e.target.value)}
-          rows={4}
-          className="w-full bg-studio-850 border border-studio-border rounded-2xl p-4 font-mono text-xs text-neutral-200 focus:outline-none focus:border-forge-violet transition-colors resize-none leading-relaxed"
-          placeholder="O prompt em inglês para Stable Diffusion, Midjourney, DALL-E e Imagen 3 será gerado automaticamente aqui..."
-        />
+        <textarea value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} rows={4} className="w-full bg-studio-850 border border-studio-border rounded-2xl p-4 font-mono text-xs text-neutral-200 focus:outline-none focus:border-forge-violet transition-colors resize-none leading-relaxed" placeholder="O prompt em inglês para Stable Diffusion, Midjourney, DALL-E e Imagen 3 será gerado automaticamente aqui..." />
 
         <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-          <button
-            onClick={() => {
-              navigator.clipboard.writeText(aiPrompt);
-              showToast('📋 Prompt em inglês copiado!');
-            }}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-300 hover:text-white transition-all"
-          >
+          <button onClick={() => { navigator.clipboard.writeText(aiPrompt); showToast('📋 Prompt em inglês copiado!'); }} className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-300 hover:text-white transition-all">
             <Copy className="w-4 h-4" /> Copiar Prompt
           </button>
 
-          <button
-            onClick={handleGenerateAIImage}
-            disabled={isGeneratingImage}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold text-white shadow-[0_0_20px_rgba(160,120,255,0.4)] hover:scale-105 transition-all disabled:opacity-50"
-          >
+          <button onClick={handleGenerateAIImage} disabled={isGeneratingImage} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold text-white shadow-[0_0_20px_rgba(160,120,255,0.4)] hover:scale-105 transition-all disabled:opacity-50">
             <Wand2 className="w-4 h-4" />
             {isGeneratingImage ? 'Gerando Imagem...' : `Desenhar com ${apiProvider === 'gemini' ? 'Google Imagen 3' : 'DALL-E 3'}`}
           </button>
         </div>
       </div>
 
-      {/* ── BARRA DE AÇÕES DO PERFIL (SALVAR, COPIAR, BAIXAR) ── */}
+      {/* ── BARRA DE AÇÕES DO PERFIL ── */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 bg-studio-900/40 border border-studio-border rounded-2xl backdrop-blur-md">
-        <button
-          onClick={onClearAll}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-500/10 border border-red-500/30 transition-all"
-        >
+        <button onClick={onClearAll} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-500/10 border border-red-500/30 transition-all">
           <Trash2 className="w-4 h-4" /> Limpar Atributos
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={handleCopyProfileText}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-200 hover:text-white transition-all"
-          >
+          <button onClick={handleCopyProfileText} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-200 hover:text-white transition-all">
             <Copy className="w-4 h-4 text-forge-violet" /> Copiar Ficha em Texto
           </button>
 
-          <button
-            onClick={handleDownloadTxt}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-200 hover:text-white transition-all"
-          >
+          <button onClick={handleDownloadTxt} className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-studio-850 border border-studio-border text-neutral-200 hover:text-white transition-all">
             <Download className="w-4 h-4 text-forge-teal" /> Baixar TXT
           </button>
 
-          <button
-            onClick={handleSaveToDatabase}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-forge-teal/20 border border-forge-teal text-forge-teal shadow-[0_0_15px_rgba(63,242,200,0.3)] hover:scale-105 transition-all"
-          >
+          <button onClick={handleSaveToDatabase} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-forge-teal/20 border border-forge-teal text-forge-teal shadow-[0_0_15px_rgba(63,242,200,0.3)] hover:scale-105 transition-all">
             <Save className="w-4 h-4" /> Salvar Personagem no Banco
+          </button>
+
+          <button onClick={handleCreateCommissionFromOC} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-forge-violet/20 border border-forge-violet text-forge-violet shadow-[0_0_15px_rgba(160,120,255,0.3)] hover:scale-105 transition-all">
+            <Briefcase className="w-4 h-4" /> Criar Commission
           </button>
         </div>
       </div>
@@ -680,116 +606,41 @@ export default function Profile({
             <div className="flex flex-col gap-1.5">
               <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Provedor:</label>
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setApiProvider('gemini')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                    apiProvider === 'gemini' 
-                      ? 'bg-forge-violet/20 border-forge-violet text-forge-violet' 
-                      : 'bg-studio-850 border-studio-border text-neutral-400'
-                  }`}
-                >
-                  Google Imagen 3
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setApiProvider('openai')}
-                  className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                    apiProvider === 'openai' 
-                      ? 'bg-forge-teal/20 border-forge-teal text-forge-teal' 
-                      : 'bg-studio-850 border-studio-border text-neutral-400'
-                  }`}
-                >
-                  OpenAI DALL-E 3
-                </button>
+                <button type="button" onClick={() => setApiProvider('gemini')} className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${apiProvider === 'gemini' ? 'bg-forge-violet/20 border-forge-violet text-forge-violet' : 'bg-studio-850 border-studio-border text-neutral-400'}`}>Google Imagen 3</button>
+                <button type="button" onClick={() => setApiProvider('openai')} className={`py-2 px-3 rounded-xl text-xs font-bold border transition-all ${apiProvider === 'openai' ? 'bg-forge-teal/20 border-forge-teal text-forge-teal' : 'bg-studio-850 border-studio-border text-neutral-400'}`}>OpenAI DALL-E 3</button>
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                {apiProvider === 'gemini' ? 'Chave do Google AI Studio (Gemini):' : 'Chave Secreta da OpenAI:'}
-              </label>
-              <input
-                type="password"
-                defaultValue={apiKey}
-                id="input-api-key"
-                placeholder={apiProvider === 'gemini' ? 'AIzaSy...' : 'sk-proj-...'}
-                className="w-full bg-studio-850 border border-studio-border rounded-xl p-3 text-xs text-neutral-100 focus:outline-none focus:border-forge-violet font-mono"
-              />
+              <label className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">{apiProvider === 'gemini' ? 'Chave do Google AI Studio (Gemini):' : 'Chave Secreta da OpenAI:'}</label>
+              <input type="password" defaultValue={apiKey} id="input-api-key" placeholder={apiProvider === 'gemini' ? 'AIzaSy...' : 'sk-proj-...'} className="w-full bg-studio-850 border border-studio-border rounded-xl p-3 text-xs text-neutral-100 focus:outline-none focus:border-forge-violet font-mono" />
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowApiModal(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white"
-              >
-                Cancelar
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  const input = document.getElementById('input-api-key') as HTMLInputElement;
-                  if (input) handleSaveApiKey(input.value.trim(), apiProvider);
-                }}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-forge-violet text-white shadow-lg hover:scale-105 transition-all"
-              >
-                Salvar Chave
-              </button>
+              <button type="button" onClick={() => setShowApiModal(false)} className="px-4 py-2 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white">Cancelar</button>
+              <button type="button" onClick={() => { const input = document.getElementById('input-api-key') as HTMLInputElement; if (input) handleSaveApiKey(input.value.trim(), apiProvider); }} className="px-5 py-2 rounded-xl text-xs font-bold bg-forge-violet text-white shadow-lg hover:scale-105 transition-all">Salvar Chave</button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ── MODAL LIGHTBOX DE REFERÊNCIA VISUAL (CABELO / PEÇAS) ── */}
+      {/* ── MODAL LIGHTBOX ── */}
       {lightboxMedia && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={() => setLightboxMedia(null)}
-        >
-          <div
-            className="bg-studio-900 border border-studio-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setLightboxMedia(null)}>
+          <div className="bg-studio-900 border border-studio-border rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-studio-border">
               <div>
-                {lightboxMedia.badge && (
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-forge-teal block">
-                    {lightboxMedia.badge}
-                  </span>
-                )}
-                <h4 className="font-display font-bold text-sm text-neutral-100">
-                  {lightboxMedia.label}
-                </h4>
+                {lightboxMedia.badge && (<span className="text-[10px] font-bold uppercase tracking-wider text-forge-teal block">{lightboxMedia.badge}</span>)}
+                <h4 className="font-display font-bold text-sm text-neutral-100">{lightboxMedia.label}</h4>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxMedia(null)}
-                className="p-2 rounded-xl bg-studio-850 text-neutral-400 hover:text-white transition-colors"
-                aria-label="Fechar imagem"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <button type="button" onClick={() => setLightboxMedia(null)} className="p-2 rounded-xl bg-studio-850 text-neutral-400 hover:text-white transition-colors" aria-label="Fechar imagem"><X className="w-4 h-4" /></button>
             </div>
-            <div
-              className={`p-4 flex items-center justify-center max-h-[75vh] ${
-                lightboxMedia.surface === 'light' ? 'bg-neutral-50' : 'bg-studio-950'
-              }`}
-            >
-              <img
-                src={getAssetUrl(lightboxMedia.image)}
-                alt={lightboxMedia.label}
-                className={`max-h-[68vh] w-auto object-contain rounded-xl ${
-                  lightboxMedia.surface === 'light' ? 'mix-blend-multiply' : ''
-                }`}
-              />
+            <div className={`p-4 flex items-center justify-center max-h-[75vh] ${lightboxMedia.surface === 'light' ? 'bg-neutral-50' : 'bg-studio-950'}`}>
+              <img src={getAssetUrl(lightboxMedia.image)} alt={lightboxMedia.label} className={`max-h-[68vh] w-auto object-contain rounded-xl ${lightboxMedia.surface === 'light' ? 'mix-blend-multiply' : ''}`} />
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }

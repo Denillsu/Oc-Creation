@@ -77,7 +77,6 @@ export default function App() {
   };
 
   // ── Persistência via localStorage ──
-  // Carrega o estado salvo ao iniciar a aplicação
   useEffect(() => {
     try {
       const savedAttrs = localStorage.getItem(LS_KEYS.attributes);
@@ -97,7 +96,6 @@ export default function App() {
     }
   }, []);
 
-  // Salva no localStorage sempre que o estado mudar
   useEffect(() => {
     try {
       localStorage.setItem(LS_KEYS.attributes, JSON.stringify(characterAttributes));
@@ -122,51 +120,58 @@ export default function App() {
       },
     }));
   };
+
   const [activeTab, setActiveTab] = useState<TabType>('roulette');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [commissionSourceOC, setCommissionSourceOC] = useState<SavedOC | null>(null);
 
-  const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
-    { id: 'roulette', label: 'Roletas', icon: <Dices className="w-4 h-4" /> },
-    { id: 'profile', label: 'Perfil', icon: <User className="w-4 h-4" /> },
-    { id: 'wardrobe', label: 'Guarda-Roupa', icon: <Shirt className="w-4 h-4" /> },
-    { id: 'hairstyles', label: 'Cabelos', icon: <Scissors className="w-4 h-4" /> },
-    { id: 'furry', label: 'Furry', icon: <PawPrint className="w-4 h-4" /> },
-    { id: 'commissions', label: 'Commissions', icon: <Briefcase className="w-4 h-4" /> },
-    { id: 'myocs', label: 'Meus OCs', icon: <FolderHeart className="w-4 h-4" /> },
-    { id: 'manage', label: 'Gerenciar', icon: <Settings2 className="w-4 h-4" /> },
+  const tabs: { id: TabType; label: string; icon: React.ReactNode; color: string }[] = [
+    { id: 'roulette', label: 'Roletas', icon: <Dices className="w-4 h-4" />, color: 'var(--forge-violet)' },
+    { id: 'profile', label: 'Perfil', icon: <User className="w-4 h-4" />, color: 'var(--forge-pink)' },
+    { id: 'wardrobe', label: 'Guarda-Roupa', icon: <Shirt className="w-4 h-4" />, color: 'var(--forge-teal)' },
+    { id: 'hairstyles', label: 'Cabelos', icon: <Scissors className="w-4 h-4" />, color: 'var(--forge-violet)' },
+    { id: 'furry', label: 'Furry', icon: <PawPrint className="w-4 h-4" />, color: 'var(--forge-gold)' },
+    { id: 'commissions', label: 'Commissions', icon: <Briefcase className="w-4 h-4" />, color: 'var(--forge-blue)' },
+    { id: 'myocs', label: 'Meus OCs', icon: <FolderHeart className="w-4 h-4" />, color: 'var(--forge-pink)' },
+    { id: 'manage', label: 'Gerenciar', icon: <Settings2 className="w-4 h-4" />, color: 'var(--forge-blue)' },
   ];
 
   return (
-    <div className="min-h-screen bg-nebula flex flex-col font-ui text-neutral-100">
-      <header className="sticky top-0 z-50 bg-studio-950/80 backdrop-blur-xl border-b border-studio-border">
+    <div className="min-h-screen bg-nebula flex flex-col font-ui text-neutral-100 selection:bg-forge-violet/30 selection:text-forge-pink">
+      {/* ── HEADER ── */}
+      <header className="sticky top-0 z-50 bg-studio-950/90 backdrop-blur-xl border-b border-studio-border/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          {/* Logo & Nome */}
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('roulette')}>
-            <span className="text-2xl text-forge-gold drop-shadow-[0_0_12px_rgba(255,215,0,0.6)]">✦</span>
-            <div>
-              <h1 className="font-display font-bold text-xl tracking-wider bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold bg-clip-text text-transparent">
+            <div className="w-8 h-8 rounded-xl bg-gradient-forge flex items-center justify-center shadow-[0_0_20px_rgba(160,120,255,0.4)]">
+              <span className="text-xl">✦</span>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="font-display font-bold text-base tracking-tight text-gradient-forge">
                 OC Forge Studio
               </h1>
-              <span className="text-[10px] tracking-widest text-neutral-400 uppercase font-semibold block">
-                Character Design &amp; Lookbook
+              <span className="text-[10px] tracking-widest text-neutral-500 uppercase font-medium block">
+                Character Design & Lookbook
               </span>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-1 bg-studio-900/60 p-1 rounded-xl border border-studio-border">
+          {/* Navegação Principal */}
+          <nav className="hidden md:flex items-center gap-1 bg-studio-900/60 p-1 rounded-xl border border-studio-border/50 backdrop-blur-md">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-forge-violet/20 text-forge-violet border border-forge-violet/40 shadow-[0_0_15px_rgba(160,120,255,0.25)]'
+                      ? `bg-[color:var(--${tab.color.replace('var(--', '').replace(')', '')})]/15 text-[color:var(--${tab.color.replace('var(--', '').replace(')', '')})}] border border-[color:var(--${tab.color.replace('var(--', '').replace(')', '')})]/30 shadow-[0_0_15px_rgba(0,0,0,0.3)]`
                       : 'text-neutral-400 hover:text-neutral-200 hover:bg-studio-800/50 border border-transparent'
                   }`}
                 >
                   {tab.icon}
-                  {tab.label}
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               );
             })}
@@ -174,15 +179,16 @@ export default function App() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-studio-900 border border-studio-border text-neutral-300"
+            className="md:hidden p-2 rounded-xl bg-studio-900 border border-studio-border/50 text-neutral-300 hover:text-white transition-colors"
             aria-label="Abrir Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
+        {/* Menu Mobile */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-studio-900/95 border-b border-studio-border px-4 py-3 flex flex-col gap-1.5 backdrop-blur-2xl">
+          <div className="md:hidden bg-studio-950 border-b border-studio-border px-4 py-3 flex flex-col gap-1 backdrop-blur-2xl">
             {tabs.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -192,14 +198,14 @@ export default function App() {
                     setActiveTab(tab.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium w-full text-left transition-colors ${
+                  className={`flex items-center gap-3 px-3 py-2 rounded-xl text-left w-full transition-colors ${
                     isActive
-                      ? 'bg-forge-violet/20 text-forge-violet font-semibold'
-                      : 'text-neutral-300 hover:bg-studio-800'
+                      ? `bg-[color:var(--${tab.color.replace('var(--', '').replace(')', '')})]/15 text-[color:var(--${tab.color.replace('var(--', '').replace(')', '')})}] font-semibold`
+                      : 'text-neutral-300 hover:bg-studio-800 hover:text-white'
                   }`}
                 >
                   {tab.icon}
-                  {tab.label}
+                  <span className="flex-1">{tab.label}</span>
                 </button>
               );
             })}
@@ -208,6 +214,20 @@ export default function App() {
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+        {/* Header contextual da aba ativa */}
+        {activeTab !== 'roulette' && (
+          <div className="mb-6 flex items-center justify-between gap-4 animate-fade-in">
+            <div>
+              <h2 className="font-display font-bold text-xl text-neutral-100 tracking-tight">
+                {tabs.find((t) => t.id === activeTab)?.label}
+              </h2>
+              <p className="text-xs text-neutral-500 mt-0.5">
+                {getTabDescription(activeTab)}
+              </p>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'roulette' && (
           <>
             <Roulette
@@ -220,8 +240,8 @@ export default function App() {
               onNavigateToProfile={() => setActiveTab('profile')}
             />
 
-            {/* ── Ferramentas Adicionais ── */}
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Ferramentas Adicionais */}
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
               <AgeGenerator
                 currentAgeGroup={characterAgeGroup}
                 onAgeGroupChange={setCharacterAgeGroup}
@@ -257,14 +277,14 @@ export default function App() {
             </div>
 
             {/* Botão de Desfazer */}
-            <div className="mt-6 flex justify-center">
+            <div className="mt-8 flex justify-center">
               <button
                 onClick={handleUndo}
                 disabled={undoStack.length === 0}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none focus:ring-2 focus:ring-forge-violet/50 ${
                   undoStack.length === 0
                     ? 'bg-studio-800 text-neutral-500 cursor-not-allowed border border-studio-border'
-                    : 'bg-forge-violet/10 text-forge-violet border border-forge-violet/30 hover:bg-forge-violet/20'
+                    : 'bg-studio-850 text-neutral-200 border border-studio-border hover:bg-studio-800 hover:text-white'
                 }`}
               >
                 <RotateCcw className="w-4 h-4" />
@@ -320,7 +340,10 @@ export default function App() {
             ageGroup={characterAgeGroup}
             anatomy={characterAnatomy}
             onClearAll={handleClearAllAttributes}
-            onLoadOC={handleLoadSavedOC}
+            onCreateCommissionFromOC={(oc) => {
+              setCommissionSourceOC(oc);
+              setActiveTab('commissions');
+            }}
           />
         )}
 
@@ -338,7 +361,10 @@ export default function App() {
         )}
 
         {activeTab === 'commissions' && (
-          <Commissions />
+          <Commissions
+            key={commissionSourceOC?.id || 'default'}
+            initialSourceOC={commissionSourceOC ?? undefined}
+          />
         )}
 
         {activeTab === 'myocs' && (
@@ -351,4 +377,18 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+function getTabDescription(tabId: TabType): string {
+  const descriptions: Record<TabType, string> = {
+    roulette: 'Gire as roletas para sortear atributos do seu personagem.',
+    profile: 'Edite a ficha completa do seu OC e gere retratos com IA.',
+    wardrobe: 'Monte figurinos com peças do acervo e especificações técnicas.',
+    hairstyles: 'Explore 784 cortes de cabelo do catálogo real.',
+    furry: 'Crie personagens antropomórficos passo a passo.',
+    commissions: 'Treine o fluxo de commission com clientes fictícios.',
+    myocs: 'Gerencie seus personagens salvos.',
+    manage: 'Configurações e gerenciamento do estúdio.',
+  };
+  return descriptions[tabId] || '';
 }

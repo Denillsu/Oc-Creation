@@ -1,13 +1,13 @@
 import { useState, useMemo } from 'react';
-import { 
-  Dices, 
-  Sparkles, 
-  Shuffle, 
-  Copy, 
-  Check, 
-  Trash2, 
-  X, 
-  CheckCircle2 
+import {
+  Dices,
+  Sparkles,
+  Shuffle,
+  Copy,
+  Check,
+  Trash2,
+  X,
+  CheckCircle2,
 } from 'lucide-react';
 import { WARDROBE_DATABASE } from '../data/wardrobe';
 import { WARDROBE_STYLE_DATABASE } from '../data/categories';
@@ -31,12 +31,10 @@ function getEnrichedPieceSpecs(piece: WardrobePiece, layerKey?: string) {
   let materials = hasExplicitMats ? explicitMaterials : [];
   let hardware = hasExplicitMats ? explicitHardware : (piece.hardware?.length ? piece.hardware : []);
 
-  // Se já possui especificações no banco, preserva os dados originais
   if (cut && details && hasExplicitMats) {
     return { cut, details, materials, hardware };
   }
 
-  // 1. CABEÇA & CHAPÉUS
   if (layerKey === 'headwear' || low.includes('hat') || low.includes('cap') || low.includes('beanie') || low.includes('bow') || low.includes('veil')) {
     if (low.includes('bow') || low.includes('laço')) {
       cut = 'Laço amplo escultural com pontas drapeadas longas com corte chanfrado em V';
@@ -69,10 +67,7 @@ function getEnrichedPieceSpecs(piece: WardrobePiece, layerKey?: string) {
       materials = ['Feltro de lã moldado', 'Sarja de algodão peletizada'];
       hardware = ['Sem ferragens aparentes'];
     }
-  }
-
-  // 2. ÓCULOS & VISORES
-  else if (layerKey === 'eyewear' || low.includes('glasses') || low.includes('sunglasses') || low.includes('goggles') || low.includes('visor') || low.includes('mask')) {
+  } else if (layerKey === 'eyewear' || low.includes('glasses') || low.includes('sunglasses') || low.includes('goggles') || low.includes('visor') || low.includes('mask')) {
     if (low.includes('goggles') || low.includes('respirator') || low.includes('mask')) {
       cut = 'Armação envolvente com vedação facial acolchoada e tiras tensoras ajustáveis de fixação';
       details = 'Lentes anti-impacto com filtros de proteção, aberturas laterais de ventilação anti-embaçamento';
@@ -89,10 +84,7 @@ function getEnrichedPieceSpecs(piece: WardrobePiece, layerKey?: string) {
       materials = ['Acetato italiano polido', 'Titânio ultraleve'];
       hardware = ['Dobradiças de precisão de 5 pinos'];
     }
-  }
-
-  // 3. LUVAS & BRAÇOS
-  else if (layerKey === 'gloves' || low.includes('glove') || low.includes('mitten') || low.includes('sleeve') || low.includes('wrist')) {
+  } else if (layerKey === 'gloves' || low.includes('glove') || low.includes('mitten') || low.includes('sleeve') || low.includes('wrist')) {
     if (low.includes('lace') || low.includes('satin') || low.includes('renda')) {
       cut = 'Modelagem justa ao formato da mão e dedos com caimento gracioso e toque sedoso';
       details = 'Bordados florais vazados ou acabamento acetinado com elastano para perfeita aderência';
@@ -109,58 +101,37 @@ function getEnrichedPieceSpecs(piece: WardrobePiece, layerKey?: string) {
       materials = ['Couro de cabra flexível', 'Malha de lã térmica'];
       hardware = ['Botão de pressão snap ou elástico no pulso'];
     }
-  }
-
-  // 4. BOLSAS & MOCHILAS
-  else if (layerKey === 'bags' || low.includes('bag') || low.includes('tote') || low.includes('backpack') || low.includes('satchel') || low.includes('clutch')) {
+  } else if (layerKey === 'bags' || low.includes('bag') || low.includes('tote') || low.includes('backpack') || low.includes('satchel') || low.includes('clutch')) {
     cut = 'Volume espacial bem distribuído com alças reforçadas e fundo plano estruturado';
     details = 'Compartimentos internos com divisórias funcionais, costuras com linha encerada grossa e zíperes de alta resistência';
     materials = ['Canvas de algodão 14oz', 'Couro bovino de flor integral'];
     hardware = ['Mosquetões, fivelas de rolete e argolas em D de latão maciço'];
-  }
-
-  // 5. CASACOS & JAQUETAS (OUTERWEAR)
-  else if (layerKey === 'outerwear' || low.includes('jacket') || low.includes('coat') || low.includes('parka') || low.includes('blazer') || low.includes('duster')) {
+  } else if (layerKey === 'outerwear' || low.includes('jacket') || low.includes('coat') || low.includes('parka') || low.includes('blazer') || low.includes('duster')) {
     cut = 'Silhueta externa estruturada com ombros bem definidos e caimento que valoriza a postura do corpo';
     details = 'Lapelas amplas, bolsos embutidos funcionais, forro interno acetinado e pespontos alfaiatados reforçados';
     materials = ['Lã batida densa', 'Gabardine impermeável', 'Couro natural'];
     hardware = ['Botões de chifre nobre ou zíperes tratorados metálicos'];
-  }
-
-  // 6. CAMADAS MÉDIAS (MIDLAYER)
-  else if (layerKey === 'midlayer' || low.includes('shirt') || low.includes('blouse') || low.includes('cardigan') || low.includes('sweater') || low.includes('polo')) {
+  } else if (layerKey === 'midlayer' || low.includes('shirt') || low.includes('blouse') || low.includes('cardigan') || low.includes('sweater') || low.includes('polo')) {
     cut = 'Corte intermediário confortável ideal para sobreposição sob casacos ou uso independente';
     details = 'Colarinho bem estruturado, carcela limpa com botões alinhados e punhos com abotoamento duplo';
     materials = ['Popeline de algodão egípcio', 'Tricô de lã merino', 'Linho lavado'];
     hardware = ['Botões de madrepérola legítima de 4 furos'];
-  }
-
-  // 7. TORSO & BASE (BASE LAYER)
-  else if (layerKey === 'baseLayer' || low.includes('tee') || low.includes('tank') || low.includes('top') || low.includes('camisole') || low.includes('body')) {
+  } else if (layerKey === 'baseLayer' || low.includes('tee') || low.includes('tank') || low.includes('top') || low.includes('camisole') || low.includes('body')) {
     cut = 'Modelagem próxima ao corpo (segunda pele ou cropped) delineando as proporções naturais do tronco';
     details = 'Decote com debrum fino resistente, costuras planas overloque que evitam atrito e barra com acabamento limpo';
     materials = ['Malha ribana de algodão com elastano', 'Modal sedoso'];
     hardware = ['Sem ferragens expostas'];
-  }
-
-  // 8. PARTE INFERIOR (BOTTOMS)
-  else if (layerKey === 'bottoms' || low.includes('pants') || low.includes('skirt') || low.includes('jeans') || low.includes('shorts') || low.includes('dress') || low.includes('trousers')) {
+  } else if (layerKey === 'bottoms' || low.includes('pants') || low.includes('skirt') || low.includes('jeans') || low.includes('shorts') || low.includes('dress') || low.includes('trousers')) {
     cut = 'Cintura bem marcada abrindo em caimento fluido, amplo ou estruturado descendo até a barra';
     details = 'Cós anatômico com passantes, bolsos funcionais profundos, braguilha reforçada e vincos ou pregas permanentes';
     materials = ['Denim pesado 100% algodão', 'Sarja de alfaiataria', 'Crepe fluido nobre'];
     hardware = ['Botão de metal rígido no cós', 'Zíper de metal YKK reforçado'];
-  }
-
-  // 9. CALÇADOS & MEIAS (FOOTWEAR)
-  else if (layerKey === 'footwearAndHosiery' || low.includes('boots') || low.includes('shoes') || low.includes('sneakers') || low.includes('socks') || low.includes('tights') || low.includes('sandals')) {
+  } else if (layerKey === 'footwearAndHosiery' || low.includes('boots') || low.includes('shoes') || low.includes('sneakers') || low.includes('socks') || low.includes('tights') || low.includes('sandals')) {
     cut = 'Construção anatômica firme que estabiliza o calcanhar e confere peso e postura visual ao caminhar';
     details = 'Vira pespontada aparente, biqueira reforçada, solado aderente antiderrapante e palmilha com absorção de impacto';
     materials = ['Couro bovino polido de alta rigidez', 'Borracha natural vulcanizada'];
     hardware = ['Ilhoses metálicos esmaltados', 'Fivelas ajustáveis de aço'];
-  }
-
-  // 10. JOIAS & ACESSÓRIOS
-  else {
+  } else {
     cut = 'Design de joalheria ou alfaiataria fina com proporções calibradas para harmonizar o visual';
     details = 'Polimento de alta precisão, elos soldados e acabamentos resistentes a desgaste e oxidação';
     materials = ['Prata de lei 925', 'Aço inoxidável cirúrgico', 'Couro natural'];
@@ -454,29 +425,29 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
   };
 
   const renderCollagePiece = (
-    piece: WardrobePiece | undefined, 
-    label: string, 
-    maxH: string, 
-    maxW: string, 
+    piece: WardrobePiece | undefined,
+    label: string,
+    maxH: string,
+    maxW: string,
     rotation: string,
     layerKey: string
   ) => {
     if (!piece) return null;
 
     return (
-      <div 
+      <div
         className="group relative flex flex-col items-center transition-all duration-300 hover:scale-105 hover:z-20 cursor-pointer"
         style={{ transform: `rotate(${rotation})` }}
       >
         {piece.image ? (
-          <div 
+          <div
             className="flex items-center justify-center relative cursor-zoom-in"
             style={{ maxHeight: maxH, maxWidth: maxW }}
             onClick={() => setInspectorItem({ item: piece, type: 'piece', layerKey, layerLabel: label })}
             title="Clique para inspecionar corte e acabamentos"
           >
-            <img 
-              src={getImgUrl(piece.image)} 
+            <img
+              src={getImgUrl(piece.image)}
               alt={piece.name}
               className="object-contain w-auto h-auto transition-all duration-200 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.2)]"
               style={{
@@ -488,7 +459,7 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             />
           </div>
         ) : (
-          <div 
+          <div
             className="flex flex-col items-center justify-center p-4 text-center rounded-xl border border-dashed border-neutral-300 bg-neutral-50 shadow-sm"
             style={{ height: maxH, width: maxW }}
             onClick={() => setInspectorItem({ item: piece, type: 'piece', layerKey, layerLabel: label })}
@@ -499,7 +470,7 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
         )}
 
         <div className="mt-1 flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-neutral-200">
-          <span 
+          <span
             className="text-[11px] font-semibold text-neutral-800 max-w-[140px] truncate"
             onClick={() => setInspectorItem({ item: piece, type: 'piece', layerKey, layerLabel: label })}
             title={piece.name}
@@ -524,14 +495,14 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
   return (
     <div className="flex flex-col gap-4 max-w-7xl mx-auto">
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-studio-900/90 text-forge-teal border border-forge-teal/40 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold flex items-center gap-2 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold border border-white/10 bg-studio-900/90 text-forge-teal">
           <CheckCircle2 className="w-4 h-4 text-forge-teal" />
           {toastMessage}
         </div>
       )}
 
       {/* Barra de Ações Rápidas */}
-      <div className="bg-studio-900/70 border border-studio-border rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 backdrop-blur-md">
+      <div className="bg-studio-800 border border-studio-border rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 backdrop-blur-md shadow-lg">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Moda:</span>
@@ -595,7 +566,7 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
                 handleRandomizeSubstyle();
               }
             }}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-forge-violet to-forge-pink text-white shadow-[0_0_20px_rgba(160,120,255,0.35)] hover:scale-105 transition-all"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-forge text-white shadow-[0_0_20px_rgba(160,120,255,0.35)] hover:scale-105 transition-all"
             title="Gera um figurino completo coerente com o estilo"
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -650,11 +621,11 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             const currentItem = layer.items.find(i => i.name === currentItemName);
 
             return (
-              <div 
+              <div
                 key={layerKey}
-                className={`bg-studio-900/60 border rounded-xl p-2.5 transition-all ${
-                  currentItem 
-                    ? 'border-forge-teal/40 bg-studio-900/90 shadow-[0_4px_20px_rgba(63,242,200,0.06)]' 
+                className={`bg-studio-850 border rounded-xl p-2.5 transition-all ${
+                  currentItem
+                    ? 'border-forge-teal/40 bg-studio-800 shadow-[0_4px_20px_rgba(63,242,200,0.06)]'
                     : 'border-studio-border'
                 }`}
               >
@@ -695,7 +666,7 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
                 </select>
 
                 {currentItem && (
-                  <div 
+                  <div
                     onClick={() => setInspectorItem({ item: currentItem, type: 'piece', layerKey, layerLabel: layer.label })}
                     className="mt-1.5 p-1.5 rounded-lg bg-forge-teal/5 border-l-2 border-forge-teal text-[10px] text-neutral-300 leading-snug cursor-zoom-in hover:bg-forge-teal/10 transition-colors"
                     title="Clique para ver detalhes completos"
@@ -711,26 +682,26 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
         </div>
 
         {/* ── COLUNA 2: Provador Virtual ── */}
-        <div className="bg-white rounded-3xl p-6 md:p-8 shadow-2xl border border-neutral-200 text-neutral-900 flex flex-col relative overflow-hidden min-h-[720px]">
-          
-          <div className="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6">
+        <div className="bg-studio-950 rounded-3xl p-6 md:p-8 shadow-2xl border border-studio-border/50 text-neutral-100 flex flex-col relative overflow-hidden min-h-[720px]">
+
+          <div className="flex items-center justify-between border-b border-studio-border/50 pb-4 mb-6">
             <div>
               <span className="text-[10px] uppercase font-extrabold tracking-widest text-neutral-400 block">
                 LOOKBOOK · {curConditionObj.label.toUpperCase()}
               </span>
-              <h3 className="text-xl md:text-2xl font-bold font-display text-neutral-900 mt-0.5">
+              <h3 className="text-xl md:text-2xl font-bold font-display text-neutral-100 mt-0.5">
                 {styleName.split('(')[0].trim()}
               </h3>
             </div>
 
-            <span className="text-xs font-bold px-3 py-1 bg-neutral-100 rounded-full border border-neutral-200 text-neutral-600">
+            <span className="text-xs font-bold px-3 py-1 bg-studio-800 rounded-full border border-studio-border text-neutral-300">
               {equippedCount} peças equipadas
             </span>
           </div>
 
           {equippedCount === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-neutral-200 rounded-2xl my-6">
-              <Sparkles className="w-10 h-10 text-neutral-300 mb-3" />
+            <div className="flex-1 flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-studio-border rounded-2xl my-6">
+              <Sparkles className="w-10 h-10 text-neutral-400 mb-3" />
               <p className="text-neutral-500 font-semibold text-sm">Seu lookbook editorial aparecerá aqui</p>
               <p className="text-neutral-400 text-xs mt-1 max-w-sm">
                 Escolha uma categoria de moda acima ou clique em <strong>✨ Look Temático</strong> para vestir seu personagem.
@@ -760,8 +731,8 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
           )}
 
           {equippedCount > 0 && (
-            <div className="mt-auto pt-6 border-t border-neutral-100 font-mono text-xs text-neutral-700 bg-neutral-50/80 p-3.5 rounded-xl border border-neutral-200/80">
-              <span className="font-extrabold uppercase tracking-widest text-[10px] text-neutral-400 block mb-1">
+            <div className="mt-auto pt-6 border-t border-studio-border/50 font-mono text-xs text-neutral-300 bg-studio-900/80 p-3.5 rounded-xl border border-studio-border/50">
+              <span className="font-extrabold uppercase tracking-widest text-[10px] text-neutral-500 block mb-1">
                 Outfit Specification
               </span>
               I wear {Object.values(layers).filter(Boolean).map(n => n?.toLowerCase()).join(', ')}
@@ -772,13 +743,13 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
 
         {/* ── COLUNA 3: Amostras & Ficha ── */}
         <div className="flex flex-col gap-3 sticky top-20">
-          <div className="bg-studio-900/80 border border-studio-border rounded-xl p-3">
+          <div className="bg-studio-850 border border-studio-border rounded-xl p-3">
             <div className="flex items-center justify-between mb-1">
               <div className="flex items-center gap-1.5">
                 <span className="text-lg">🧶</span>
                 <span className="text-xs font-bold text-neutral-200">Tecido Principal</span>
               </div>
-              <button 
+              <button
                 onClick={() => {
                   const m = WARDROBE_DATABASE.materials[Math.floor(Math.random() * WARDROBE_DATABASE.materials.length)].name;
                   setMaterial(m);
@@ -802,22 +773,22 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             </select>
 
             {curMaterialObj && (
-              <div 
+              <div
                 onClick={() => setInspectorItem({ item: curMaterialObj, type: 'material' })}
                 className="rounded-xl overflow-hidden border border-studio-border bg-studio-950 cursor-zoom-in group relative"
               >
                 {curMaterialObj.image ? (
                   <div className="h-28 w-full overflow-hidden">
-                    <img 
-                      src={getImgUrl(curMaterialObj.image)} 
-                      alt={curMaterialObj.name} 
+                    <img
+                      src={getImgUrl(curMaterialObj.image)}
+                      alt={curMaterialObj.name}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
                 ) : (
                   <div className="h-20 flex items-center justify-center text-3xl opacity-40">🧶</div>
                 )}
-                <div className="p-2.5 bg-studio-900/95 border-t border-studio-border">
+                <div className="p-2.5 bg-studio-800 border-t border-studio-border">
                   <p className="text-xs font-bold text-forge-violet truncate">{curMaterialObj.name}</p>
                   <p className="text-[10px] text-neutral-400 line-clamp-2 mt-0.5">{curMaterialObj.behavior}</p>
                 </div>
@@ -825,13 +796,13 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             )}
           </div>
 
-          <div className="bg-studio-900/80 border border-studio-border rounded-xl p-3">
+          <div className="bg-studio-850 border border-studio-border rounded-xl p-3">
             <div className="flex items-center justify-between mb-1">
               <div className="flex items-center gap-1.5">
                 <span className="text-lg">🔩</span>
                 <span className="text-xs font-bold text-neutral-200">Hardware &amp; Metais</span>
               </div>
-              <button 
+              <button
                 onClick={() => {
                   const h = WARDROBE_DATABASE.hardwareProfiles[Math.floor(Math.random() * WARDROBE_DATABASE.hardwareProfiles.length)].name;
                   setHardware(h);
@@ -855,22 +826,22 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             </select>
 
             {curHardwareObj && (
-              <div 
+              <div
                 onClick={() => setInspectorItem({ item: curHardwareObj, type: 'hardware' })}
                 className="rounded-xl overflow-hidden border border-studio-border bg-studio-950 cursor-zoom-in group relative"
               >
                 {curHardwareObj.image ? (
                   <div className="h-28 w-full overflow-hidden">
-                    <img 
-                      src={getImgUrl(curHardwareObj.image)} 
-                      alt={curHardwareObj.name} 
+                    <img
+                      src={getImgUrl(curHardwareObj.image)}
+                      alt={curHardwareObj.name}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
                 ) : (
                   <div className="h-20 flex items-center justify-center text-3xl opacity-40">🔩</div>
                 )}
-                <div className="p-2.5 bg-studio-900/95 border-t border-studio-border">
+                <div className="p-2.5 bg-studio-800 border-t border-studio-border">
                   <p className="text-xs font-bold text-forge-gold truncate">{curHardwareObj.name}</p>
                   <p className="text-[10px] text-neutral-400 truncate mt-0.5">Acabamento: {curHardwareObj.finish}</p>
                 </div>
@@ -878,7 +849,7 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             )}
           </div>
 
-          <div className="bg-studio-900/80 border border-studio-border rounded-xl p-3">
+          <div className="bg-studio-850 border border-studio-border rounded-xl p-3">
             <span className="text-[10px] font-bold text-neutral-200 block mb-1">⏳ Pátina &amp; Desgaste</span>
             <div className="grid grid-cols-3 gap-1">
               {WARDROBE_DATABASE.conditions.map(c => {
@@ -888,8 +859,8 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
                     key={c.id}
                     onClick={() => setCondition(c.id)}
                     className={`px-1.5 py-1 rounded-lg text-[10px] font-semibold transition-all truncate text-left ${
-                      isActive 
-                        ? 'bg-forge-pink/20 text-forge-pink border border-forge-pink/40' 
+                      isActive
+                        ? 'bg-forge-pink/20 text-forge-pink border border-forge-pink/40'
                         : 'bg-studio-850 text-neutral-400 hover:text-neutral-200 border border-studio-border'
                     }`}
                   >
@@ -900,26 +871,25 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
             </div>
           </div>
         </div>
-
       </div>
 
       {/* ── MODAL INSPECTOR COMPLETO ── */}
       {inspectorItem && (() => {
         const isPiece = inspectorItem.type === 'piece';
-        const pieceSpecs = isPiece 
+        const pieceSpecs = isPiece
           ? getEnrichedPieceSpecs(inspectorItem.item as WardrobePiece, inspectorItem.layerKey)
           : null;
 
         return (
-          <div 
+          <div
             className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setInspectorItem(null)}
           >
-            <div 
+            <div
               className="bg-studio-900 border border-studio-border rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <button 
+              <button
                 onClick={() => setInspectorItem(null)}
                 className="absolute top-5 right-5 p-1.5 rounded-full bg-studio-800 text-neutral-400 hover:text-white transition-colors"
               >
@@ -928,11 +898,11 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
 
               <div className="flex flex-col md:flex-row gap-6 items-start">
                 <div className="w-full md:w-1/2 flex flex-col gap-3">
-                  <div className="w-full bg-white rounded-2xl p-4 flex items-center justify-center min-h-[260px]">
+                  <div className="w-full bg-studio-950 rounded-2xl p-4 flex items-center justify-center min-h-[260px]">
                     {inspectorItem.item.image ? (
-                      <img 
-                        src={getImgUrl(inspectorItem.item.image)} 
-                        alt={inspectorItem.item.name} 
+                      <img
+                        src={getImgUrl(inspectorItem.item.image)}
+                        alt={inspectorItem.item.name}
                         className="max-h-[280px] object-contain"
                         style={{ mixBlendMode: 'multiply' }}
                       />
@@ -1038,47 +1008,6 @@ export default function Wardrobe({ onApplyToOC }: WardrobeProps) {
                       <div className="bg-studio-850 p-3 rounded-xl border border-studio-border">
                         <strong className="text-xs text-forge-pink block mb-1">✨ Detalhes Construtivos</strong>
                         <p className="text-xs text-neutral-300 leading-relaxed">{pieceSpecs.details}</p>
-                      </div>
-
-                      {(inspectorItem.item as WardrobePiece).styles?.length > 0 && (
-                        <div>
-                          <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block mb-1.5">
-                            Estilos Afins:
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {(inspectorItem.item as WardrobePiece).styles.map(s => (
-                              <span key={s} className="text-[10px] px-2 py-0.5 rounded-md bg-studio-800 text-neutral-300 border border-studio-border">
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </>
-                  )}
-
-                  {inspectorItem.type === 'material' && (
-                    <>
-                      <div className="bg-studio-850 p-3 rounded-xl border border-studio-border">
-                        <strong className="text-xs text-forge-violet block mb-1">🌊 Comportamento Mecânico</strong>
-                        <p className="text-xs text-neutral-300">{(inspectorItem.item as MaterialSample).behavior}</p>
-                      </div>
-                      <div className="bg-studio-850 p-3 rounded-xl border border-studio-border">
-                        <strong className="text-xs text-forge-teal block mb-1">💡 Resposta de Luz</strong>
-                        <p className="text-xs text-neutral-300">{(inspectorItem.item as MaterialSample).lightResponse}</p>
-                      </div>
-                    </>
-                  )}
-
-                  {inspectorItem.type === 'hardware' && (
-                    <>
-                      <div className="bg-studio-850 p-3 rounded-xl border border-studio-border">
-                        <strong className="text-xs text-forge-gold block mb-1">🔒 Fechamentos</strong>
-                        <p className="text-xs text-neutral-300">{(inspectorItem.item as HardwareProfile).closures}</p>
-                      </div>
-                      <div className="bg-studio-850 p-3 rounded-xl border border-studio-border">
-                        <strong className="text-xs text-forge-pink block mb-1">✨ Acabamento</strong>
-                        <p className="text-xs text-neutral-300">{(inspectorItem.item as HardwareProfile).finish}</p>
                       </div>
                     </>
                   )}

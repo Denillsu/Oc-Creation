@@ -150,7 +150,7 @@ function mapTagsToHairAttributes(item: HairstyleItem, preferredImage?: string): 
     result.push({ categoryId: 'hair-length', category: 'Comprimento do Cabelo', icon: '📏', groupId: 'aparencia', value: 'Curto', color: '#607d8b' });
   } else if (tagSet.has('medium')) {
     result.push({ categoryId: 'hair-length', category: 'Comprimento do Cabelo', icon: '📏', groupId: 'aparencia', value: 'Médio', color: '#3f51b5' });
-  } else if (tagSet.has('long')) {
+  } else if (tagSet.has('longo') || tagSet.has('long')) {
     result.push({ categoryId: 'hair-length', category: 'Comprimento do Cabelo', icon: '📏', groupId: 'aparencia', value: 'Longo', color: '#ab47bc' });
   }
 
@@ -186,14 +186,12 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Filtros e busca
   const [search, setSearch] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [activeTagGroup, setActiveTagGroup] = useState<string>('length');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Seleção, galeria, sorteio e histórico
   const [selectedItem, setSelectedItem] = useState<HairstyleItem | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
@@ -405,7 +403,7 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
 
   if (loading) {
     return (
-      <div className="bg-studio-900/60 border border-studio-border rounded-2xl p-12 text-center">
+      <div className="bg-studio-800 border border-studio-border rounded-2xl p-12 text-center shadow-lg">
         <Scissors className="w-8 h-8 text-forge-pink mx-auto mb-3 animate-pulse" />
         <p className="text-sm text-neutral-300 font-semibold">Carregando acervo de penteados...</p>
       </div>
@@ -414,7 +412,7 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
 
   if (loadError) {
     return (
-      <div className="bg-studio-900/60 border border-red-500/30 rounded-2xl p-8 text-center">
+      <div className="bg-studio-800 border border-red-500/30 rounded-2xl p-8 text-center">
         <p className="text-sm text-red-400 font-semibold">
           Não foi possível carregar o catálogo de cabelos: {loadError}
         </p>
@@ -425,23 +423,21 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
   return (
     <div className="flex flex-col gap-5 max-w-7xl mx-auto">
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-studio-900/95 text-forge-teal border border-forge-teal/40 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold flex items-center gap-2">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl shadow-2xl backdrop-blur-md text-sm font-semibold border border-white/10 bg-studio-900/95 text-forge-teal">
           <CheckCircle2 className="w-4 h-4 text-forge-teal" />
           {toastMessage}
         </div>
       )}
 
-      {/* ── Barra Superior: Busca, Sorteio & Status do OC ── */}
-      <div className="bg-studio-900/70 border border-studio-border rounded-2xl p-4 flex flex-col gap-3 backdrop-blur-md">
+      {/* ── Barra Superior ── */}
+      <div className="bg-studio-800 border border-studio-border rounded-2xl p-4 flex flex-col gap-3 backdrop-blur-md shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-forge-pink/15 border border-forge-pink/30 text-forge-pink">
               <Scissors className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-bold text-lg text-neutral-100 tracking-wide">
-                Laboratório de Cabelos &amp; Cortes
-              </h2>
+              <h2 className="font-display font-bold text-lg text-neutral-100 tracking-wide">Laboratório de Cabelos &amp; Cortes</h2>
               <p className="text-xs text-neutral-400">
                 {catalog.length} referências catalogadas • {filteredItems.length} no filtro atual
                 {currentOCHair.length > 0 && (
@@ -623,10 +619,10 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
         )}
       </div>
 
-      {/* ── Corpo Principal: Destaque do Sorteio + Explorador ── */}
+      {/* ── Corpo Principal ── */}
       <div className="grid grid-cols-1 lg:grid-cols-[440px_1fr] gap-5 items-start">
         {/* COLUNA ESQUERDA: Card do Penteado Selecionado / Sorteado */}
-        <div className="bg-studio-900/80 border border-studio-border rounded-2xl p-4 flex flex-col gap-4 backdrop-blur-md lg:sticky lg:top-20">
+        <div className="bg-studio-800 border border-studio-border rounded-2xl p-4 flex flex-col gap-4 backdrop-blur-md shadow-lg lg:sticky lg:top-20">
           {selectedItem ? (
             <>
               {/* Galeria de Imagens */}
@@ -762,7 +758,7 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
                   <button
                     onClick={handleApplyWithTags}
                     className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-forge-violet/15 text-forge-violet border border-forge-violet/40 hover:bg-forge-violet/25 transition-all"
-                    title="Aplica também Comprimento, Textura e Cor extraídos das tags"
+                    title="Aplica também Comprimento, Textura e Cor extraídas das tags"
                   >
                     <Sparkles className="w-4 h-4" />
                     Aplicar + Tags
@@ -823,7 +819,7 @@ export default function Hairstyles({ savedAttributes = {}, onApplyAttributes }: 
         {/* COLUNA DIREITA: Grade Explorável */}
         <div className="flex flex-col gap-4">
           {filteredItems.length === 0 ? (
-            <div className="bg-studio-900/60 border border-studio-border rounded-2xl p-12 text-center">
+            <div className="bg-studio-800 border border-studio-border rounded-2xl p-12 text-center shadow-lg">
               <p className="text-sm text-neutral-300 font-semibold">
                 Nenhum corte encontrado com esses filtros.
               </p>

@@ -1,15 +1,15 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import confetti from 'canvas-confetti';
-import { 
-  Sparkles, 
-  Lock, 
-  Unlock, 
-  Check, 
-  Play, 
-  StopCircle, 
-  Layers, 
+import {
+  Sparkles,
+  Lock,
+  Unlock,
+  Check,
+  Play,
+  StopCircle,
+  Layers,
   Zap,
-  Info
+  Info,
 } from 'lucide-react';
 import { CATEGORY_GROUPS, DEFAULT_CATEGORIES, HAIR_STYLES_DATABASE, OCCUPATIONS_DATABASE } from '../data/categories';
 import type { RouletteCategory, RouletteItem, AgeGroup } from '../types';
@@ -40,17 +40,14 @@ export default function Roulette({
   onAnatomyChange,
   onNavigateToProfile,
 }: RouletteProps) {
-  // Estado de grupos e categorias
   const [activeGroupId, setActiveGroupId] = useState<string>('aparencia');
   const [activeCategoryId, setActiveCategoryId] = useState<string>('hair-color');
   const [lockedCategories, setLockedCategories] = useState<Set<string>>(new Set());
 
-  // Estado da roleta física
   const [currentAngle, setCurrentAngle] = useState<number>(0);
   const [isSpinning, setIsSpinning] = useState<boolean>(false);
   const [selectedResult, setSelectedResult] = useState<{ category: RouletteCategory; item: RouletteItem } | null>(null);
 
-  // Estado do Giro Automático (Girar Grupo / Girar Tudo)
   const [autoSpinState, setAutoSpinState] = useState<{
     active: boolean;
     queue: RouletteCategory[];
@@ -62,10 +59,8 @@ export default function Roulette({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animFrameIdRef = useRef<number | null>(null);
 
-  // Regra de segurança para menores
   const isMinor = currentAgeGroup === 'crianca' || currentAgeGroup === 'adolescente';
 
-  // Grupos visíveis (oculta intimidade se for menor de idade)
   const availableGroups = useMemo(() => {
     return CATEGORY_GROUPS.filter(g => {
       if (g.hiddenFromRoulette) return false;
@@ -74,37 +69,22 @@ export default function Roulette({
     });
   }, [isMinor]);
 
-  // Filtra categorias visíveis com base nas regras de idade, anatomia e cabelo
   const isCategoryVisible = (cat: RouletteCategory): boolean => {
     if (isMinor && cat.groupId === 'intimidade') return false;
-
-    // Seios
-    if (['breasts-size', 'breasts-features'].includes(cat.id)) {
-      return !!anatomy.breasts;
-    }
-    // Pênis
-    if (['penis-length', 'penis-thickness', 'penis-shape', 'penis-pubic', 'penis-features'].includes(cat.id)) {
-      return !!anatomy.penis;
-    }
-    // Vulva
-    if (['vulva-appearance', 'vulva-pubic', 'vulva-features'].includes(cat.id)) {
-      return !!anatomy.vulva;
-    }
-
+    if (['breasts-size', 'breasts-features'].includes(cat.id)) return !!anatomy.breasts;
+    if (['penis-length', 'penis-thickness', 'penis-shape', 'penis-pubic', 'penis-features'].includes(cat.id)) return !!anatomy.penis;
+    if (['vulva-appearance', 'vulva-pubic', 'vulva-features'].includes(cat.id)) return !!anatomy.vulva;
     return true;
   };
 
-  // Categorias ativas no grupo selecionado
   const groupCategories = useMemo(() => {
     return DEFAULT_CATEGORIES.filter(c => c.groupId === activeGroupId && isCategoryVisible(c));
   }, [activeGroupId, isMinor, anatomy]);
 
-  // Categoria atual com itens dinâmicos (ex: penteados adaptados por comprimento)
   const currentCategory = useMemo(() => {
     const base = DEFAULT_CATEGORIES.find(c => c.id === activeCategoryId);
     if (!base) return groupCategories[0] || DEFAULT_CATEGORIES[0];
 
-    // Se for estilo de cabelo, adapta conforme comprimento salvo
     if (base.id === 'hair-style') {
       const hairLen = savedAttributes['hair-length']?.value.toLowerCase() || '';
       let styleList = HAIR_STYLES_DATABASE['default'];
@@ -114,7 +94,6 @@ export default function Roulette({
       return { ...base, items: styleList };
     }
 
-    // Se for carreira, adapta conforme área de atuação
     if (base.id === 'occupation-career') {
       const area = savedAttributes['occupation-area']?.value.toLowerCase() || '';
       let occList = OCCUPATIONS_DATABASE['default'];
@@ -131,7 +110,6 @@ export default function Roulette({
     return base;
   }, [activeCategoryId, groupCategories, savedAttributes]);
 
-  // Alterna travas de segurança individuais
   const toggleLockCategory = (catId: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
     setLockedCategories(prev => {
@@ -142,23 +120,21 @@ export default function Roulette({
     });
   };
 
-  // Alterna anatomia íntima
   const handleToggleAnatomy = (type: 'breasts' | 'penis' | 'vulva', checked: boolean) => {
     if (!onAnatomyChange) return;
     const next = { ...anatomy };
     if (type === 'penis' && checked) {
       next.penis = true;
-      next.vulva = false; // Exclusividade mútua
+      next.vulva = false;
     } else if (type === 'vulva' && checked) {
       next.vulva = true;
-      next.penis = false; // Exclusividade mútua
+      next.penis = false;
     } else {
       next[type] = checked;
     }
     onAnatomyChange(next);
   };
 
-  // Desenha a roleta no Canvas
   const drawWheel = (rotation: number, cat: RouletteCategory) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -174,7 +150,7 @@ export default function Roulette({
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (n === 0) {
-      ctx.fillStyle = '#1b1828';
+      ctx.fillStyle = '#15141e';
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.fill();
@@ -195,11 +171,10 @@ export default function Roulette({
       ctx.closePath();
       ctx.fillStyle = item.color;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(9, 8, 15, 0.4)';
+      ctx.strokeStyle = 'rgba(9, 8, 15, 0.35)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Rótulo do segmento
       ctx.save();
       const mid = startAngle + arc / 2;
       ctx.translate(Math.cos(mid) * radius * 0.65, Math.sin(mid) * radius * 0.65);
@@ -209,7 +184,7 @@ export default function Roulette({
       ctx.fillStyle = '#ffffff';
       ctx.shadowColor = 'rgba(0,0,0,0.8)';
       ctx.shadowBlur = 4;
-      
+
       const words = item.text.split(' ');
       if (words.length > 1 && item.text.length > 10) {
         ctx.fillText(words[0], 0, -6);
@@ -220,22 +195,19 @@ export default function Roulette({
       ctx.restore();
     });
 
-    // Borda externa
     ctx.beginPath();
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(160, 120, 255, 0.4)';
+    ctx.strokeStyle = 'rgba(160, 120, 255, 0.35)';
     ctx.lineWidth = 4;
     ctx.stroke();
 
     ctx.restore();
   };
 
-  // Re-desenha a roleta ao trocar de categoria
   useEffect(() => {
     drawWheel(currentAngle, currentCategory);
   }, [currentCategory, currentAngle]);
 
-  // Garante categoria ativa válida dentro do grupo
   useEffect(() => {
     if (!groupCategories.some(c => c.id === activeCategoryId)) {
       if (groupCategories.length > 0) {
@@ -244,7 +216,6 @@ export default function Roulette({
     }
   }, [activeGroupId, groupCategories, activeCategoryId]);
 
-  // Executa animação física de giro
   const runSpinAnimation = (cat: RouletteCategory, fast: boolean, onFinish: (item: RouletteItem) => void) => {
     const items = cat.items;
     const n = items.length;
@@ -278,7 +249,6 @@ export default function Roulette({
     animFrameIdRef.current = requestAnimationFrame(frame);
   };
 
-  // Giro manual de uma única roleta
   const handleSpinSingle = () => {
     if (isSpinning || autoSpinState?.active) return;
     if (lockedCategories.has(currentCategory.id)) return;
@@ -290,7 +260,6 @@ export default function Roulette({
       setIsSpinning(false);
       setSelectedResult({ category: currentCategory, item: winningItem });
 
-      // Dispara confetes sutis
       confetti({
         particleCount: 25,
         spread: 45,
@@ -300,7 +269,6 @@ export default function Roulette({
     });
   };
 
-  // Sorteio Automático em Lote (Grupo ou Tudo)
   const startBatchSpin = (catsToSpin: RouletteCategory[], label: string) => {
     if (isSpinning || autoSpinState?.active) return;
     if (!catsToSpin.length) return;
@@ -314,12 +282,10 @@ export default function Roulette({
     });
   };
 
-  // Loop do giro automático
   useEffect(() => {
     if (!autoSpinState?.active) return;
 
     if (autoSpinState.queue.length === 0) {
-      // Finalizou o lote completo
       confetti({
         particleCount: 100,
         spread: 70,
@@ -339,7 +305,6 @@ export default function Roulette({
 
     const timer = setTimeout(() => {
       runSpinAnimation(nextCat, true, (winningItem) => {
-        // Grava automaticamente o atributo sorteado
         onAddAttribute({
           categoryId: nextCat.id,
           category: nextCat.name,
@@ -351,7 +316,6 @@ export default function Roulette({
 
         setSelectedResult({ category: nextCat, item: winningItem });
 
-        // Avança na fila
         setAutoSpinState(prev => {
           if (!prev) return null;
           return {
@@ -366,7 +330,6 @@ export default function Roulette({
     return () => clearTimeout(timer);
   }, [autoSpinState?.queue.length, autoSpinState?.active]);
 
-  // Cancela o giro automático
   const handleCancelAutoSpin = () => {
     if (animFrameIdRef.current) {
       cancelAnimationFrame(animFrameIdRef.current);
@@ -376,19 +339,16 @@ export default function Roulette({
     setIsSpinning(false);
   };
 
-  // Girar todas as roletas do grupo atual
   const handleSpinGroup = () => {
     const unlocked = groupCategories.filter(c => !lockedCategories.has(c.id));
     startBatchSpin(unlocked, `Girando Grupo: ${CATEGORY_GROUPS.find(g => g.id === activeGroupId)?.name}`);
   };
 
-  // Girar todas as roletas desbloqueadas de todo o sistema
   const handleSpinAll = () => {
     const allUnlocked = DEFAULT_CATEGORIES.filter(c => isCategoryVisible(c) && !lockedCategories.has(c.id));
     startBatchSpin(allUnlocked, 'Girando Todas as Roletas');
   };
 
-  // Salva o resultado atual no personagem
   const handleCommitCurrentResult = () => {
     if (!selectedResult) return;
     onAddAttribute({
@@ -404,15 +364,19 @@ export default function Roulette({
   const isCurrentSaved = !!selectedResult && savedAttributes[selectedResult.category.id]?.value === selectedResult.item.text;
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl mx-auto">
-      
-      {/* ── PAINEL DE CONFIGURAÇÃO DE IDENTIDADE & ANATOMIA ── */}
-      <div className="bg-studio-900/60 border border-studio-border rounded-2xl p-5 backdrop-blur-md">
+    <div className="flex flex-col gap-5 max-w-6xl mx-auto">
+      {/* ── TOAST ── */}
+      {/* (toasts gerenciados nos componentes pais) */}
+
+      {/* ── PAINEL DE CONFIGURAÇÃO ── */}
+      <div className="bg-studio-800 border border-studio-border rounded-2xl p-5 backdrop-blur-md shadow-lg">
         <div className="flex items-center justify-between border-b border-studio-border pb-3 mb-4">
           <div className="flex items-center gap-2">
-            <span className="text-xl">🧬</span>
+            <div className="w-8 h-8 rounded-xl bg-studio-700 flex items-center justify-center text-amber-400 shadow-sm">
+              <span className="text-xl">🧬</span>
+            </div>
             <div>
-              <h3 className="font-display font-bold text-sm text-neutral-100">Configuração de Identidade &amp; Anatomia</h3>
+              <h3 className="font-display font-bold text-sm text-neutral-100 tracking-tight">Configuração de Identidade &amp; Anatomia</h3>
               <p className="text-[11px] text-neutral-400">Define faixas de segurança e desbloqueia roletas exclusivas de anatomia.</p>
             </div>
           </div>
@@ -423,13 +387,9 @@ export default function Roulette({
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          
-          {/* Faixa Etária */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-2">
-              👶 Faixa Etária
-            </span>
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-2">👶 Faixa Etária</span>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
               {[
                 { id: 'crianca', label: 'Criança' },
@@ -446,7 +406,7 @@ export default function Roulette({
                     className={`py-2 px-2.5 rounded-xl text-xs font-semibold text-center transition-all border ${
                       isSelected
                         ? 'bg-forge-violet/20 border-forge-violet text-forge-violet shadow-[0_0_12px_rgba(160,120,255,0.2)]'
-                        : 'bg-studio-850 border-studio-border text-neutral-400 hover:text-neutral-200 hover:bg-studio-800'
+                        : 'bg-studio-850 border-studio-border text-neutral-400 hover:text-neutral-200 hover:bg-studio-700'
                     }`}
                   >
                     {ag.label}
@@ -456,11 +416,8 @@ export default function Roulette({
             </div>
           </div>
 
-          {/* Anatomia Corporal Íntima (desabilitada para menores) */}
-          <div className={isMinor ? 'opacity-40 pointer-events-none' : ''}>
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-2">
-              🍒 Anatomia Íntima (Desbloqueia Roletas Específicas)
-            </span>
+          <div className={isMinor ? 'opacity-50 pointer-events-none' : ''}>
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block mb-2">🍒 Anatomia Íntima</span>
             <div className="grid grid-cols-3 gap-2">
               <button
                 onClick={() => handleToggleAnatomy('breasts', !anatomy.breasts)}
@@ -472,7 +429,6 @@ export default function Roulette({
               >
                 <span>{anatomy.breasts ? '✓' : '○'}</span> Seios
               </button>
-
               <button
                 onClick={() => handleToggleAnatomy('penis', !anatomy.penis)}
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-center gap-2 transition-all ${
@@ -483,7 +439,6 @@ export default function Roulette({
               >
                 <span>{anatomy.penis ? '✓' : '○'}</span> Pênis
               </button>
-
               <button
                 onClick={() => handleToggleAnatomy('vulva', !anatomy.vulva)}
                 className={`py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-center gap-2 transition-all ${
@@ -496,11 +451,10 @@ export default function Roulette({
               </button>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* ── SELETOR DE GRUPOS DE ROLETAS ── */}
+      {/* ── SELETOR DE GRUPOS ── */}
       <div className="flex items-center justify-center gap-2 flex-wrap">
         {availableGroups.map(group => {
           const isActive = group.id === activeGroupId;
@@ -529,22 +483,17 @@ export default function Roulette({
         })}
       </div>
 
-      {/* ── BARRA DE PROGRESSO DO GIRO EM LOTE ── */}
+      {/* ── BARRA DE PROGRESSO GIRO EM LOTE ── */}
       {autoSpinState?.active && (
         <div className="bg-studio-900/90 border border-forge-violet/50 rounded-2xl p-4 flex flex-col gap-2 shadow-2xl backdrop-blur-xl animate-pulse">
           <div className="flex items-center justify-between text-xs font-bold">
             <span className="text-forge-violet flex items-center gap-2">
               <Zap className="w-4 h-4 animate-bounce" /> {autoSpinState.label}
             </span>
-            <span className="text-neutral-400">
-              {autoSpinState.current} / {autoSpinState.total}
-            </span>
+            <span className="text-neutral-400">{autoSpinState.current} / {autoSpinState.total}</span>
           </div>
           <div className="w-full bg-studio-950 h-2 rounded-full overflow-hidden">
-            <div 
-              className="bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold h-full transition-all duration-300"
-              style={{ width: `${(autoSpinState.current / autoSpinState.total) * 100}%` }}
-            />
+            <div className="bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold h-full transition-all duration-300" style={{ width: `${(autoSpinState.current / autoSpinState.total) * 100}%` }} />
           </div>
           <button
             onClick={handleCancelAutoSpin}
@@ -555,7 +504,7 @@ export default function Roulette({
         </div>
       )}
 
-      {/* ── TABS DAS ROLETAS DO GRUPO (COM BOTÃO DE LOCK 🔒) ── */}
+      {/* ── TABS DE CATEGORIAS ── */}
       <div className="flex items-center justify-center gap-2 flex-wrap">
         {groupCategories.map(cat => {
           const isActive = cat.id === currentCategory.id;
@@ -563,20 +512,15 @@ export default function Roulette({
           const hasSaved = !!savedAttributes[cat.id];
 
           return (
-            <div
-              key={cat.id}
-              className={`flex items-center rounded-xl overflow-hidden border transition-all ${
-                isActive 
-                  ? 'border-forge-violet bg-forge-violet/15 shadow-[0_0_15px_rgba(160,120,255,0.25)]' 
-                  : 'border-studio-border bg-studio-900 hover:border-neutral-500'
-              }`}
-            >
+            <div key={cat.id} className="flex items-center rounded-xl overflow-hidden border transition-all">
               <button
                 onClick={() => {
                   setActiveCategoryId(cat.id);
                   setSelectedResult(null);
                 }}
-                className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-neutral-200"
+                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-neutral-200 ${
+                  isActive ? 'text-forge-violet' : ''
+                }`}
               >
                 <span>{cat.icon}</span>
                 {cat.name}
@@ -597,37 +541,25 @@ export default function Roulette({
         })}
       </div>
 
-      {/* ── ÁREA CENTRAL: ROLETA CANVAS + DISPLAY DE RESULTADO ── */}
-      <div className="flex flex-col md:flex-row items-center justify-center gap-10 py-6">
-        
-        {/* Roleta com Ponteiro Dourado */}
+      {/* ── ÁREA CENTRAL ── */}
+      <div className="flex flex-col md:flex-row items-center justify-center gap-8 py-6">
         <div className="relative w-[340px] h-[340px] sm:w-[400px] sm:h-[400px] flex items-center justify-center flex-shrink-0">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-20 text-forge-gold text-2xl drop-shadow-[0_0_10px_rgba(255,215,0,0.8)] pointer-events-none animate-pulse">
-            ▼
-          </div>
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-20 text-forge-gold text-2xl drop-shadow-[0_0_10px_rgba(255,215,0,0.8)] pointer-events-none animate-pulse">▼</div>
           <canvas
             ref={canvasRef}
             width={400}
             height={400}
-            className={`w-full h-full rounded-full shadow-[0_0_50px_rgba(0,0,0,0.6)] border-4 border-studio-border ${
+            className={`w-full h-full rounded-full shadow-xl border-4 border-studio-border ${
               isSpinning ? 'shadow-[0_0_40px_rgba(160,120,255,0.4)]' : ''
             }`}
           />
-          <div className="absolute w-12 h-12 rounded-full bg-studio-950 border-2 border-forge-violet/60 shadow-[0_0_15px_rgba(160,120,255,0.4)] flex items-center justify-center pointer-events-none z-10 text-forge-gold font-bold">
-            ✦
-          </div>
+          <div className="absolute w-12 h-12 rounded-full bg-studio-950 border-2 border-forge-violet/60 shadow-[0_0_15px_rgba(160,120,255,0.4)] flex items-center justify-center pointer-events-none z-10 text-forge-gold font-bold">✦</div>
         </div>
 
-        {/* Controles e Display do Resultado */}
         <div className="flex flex-col items-center md:items-start gap-4 max-w-xs w-full">
-          
-          <div className="w-full bg-studio-900 border border-studio-border rounded-2xl p-5 text-center flex flex-col items-center justify-center min-h-[120px] shadow-xl relative overflow-hidden">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">
-              {currentCategory.icon} {currentCategory.name}
-            </span>
-            <span className="text-xl sm:text-2xl font-bold font-display text-neutral-100 my-1">
-              {selectedResult ? selectedResult.item.text : (savedAttributes[currentCategory.id]?.value || '—')}
-            </span>
+          <div className="w-full bg-studio-800 border border-studio-border rounded-2xl p-5 text-center flex flex-col items-center justify-center min-h-[120px] shadow-lg relative overflow-hidden">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">{currentCategory.icon} {currentCategory.name}</span>
+            <span className="text-xl sm:text-2xl font-bold font-display text-neutral-100 my-1">{selectedResult ? selectedResult.item.text : (savedAttributes[currentCategory.id]?.value || '—')}</span>
             {isCurrentSaved && (
               <span className="text-[11px] text-forge-teal font-semibold flex items-center gap-1 mt-1">
                 <Check className="w-3.5 h-3.5" /> Salvo no Perfil
@@ -641,7 +573,7 @@ export default function Roulette({
             className={`w-full py-3.5 rounded-2xl font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-xl transition-all ${
               lockedCategories.has(currentCategory.id)
                 ? 'bg-studio-800 text-neutral-500 cursor-not-allowed border border-studio-border'
-                : 'bg-gradient-to-r from-forge-violet via-forge-pink to-forge-gold text-white shadow-[0_0_25px_rgba(160,120,255,0.4)] hover:scale-105 active:scale-95'
+                : 'bg-gradient-forge text-white shadow-[0_0_25px_rgba(160,120,255,0.4)] hover:scale-105 active:scale-95'
             }`}
           >
             {lockedCategories.has(currentCategory.id) ? (
@@ -662,20 +594,17 @@ export default function Roulette({
           >
             <Check className="w-3.5 h-3.5" /> Adicionar ao Perfil
           </button>
-
         </div>
-
       </div>
 
-      {/* ── BARRA DE AÇÕES EM LOTE (GIRAR GRUPO / GIRAR TUDO) ── */}
+      {/* ── AÇÕES EM LOTE ── */}
       <div className="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-studio-border">
         <button
           onClick={handleSpinGroup}
           disabled={isSpinning || autoSpinState?.active}
           className="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs bg-studio-900 border border-forge-violet/40 text-forge-violet hover:bg-forge-violet/10 transition-all shadow-lg hover:scale-105"
         >
-          <Layers className="w-4 h-4" />
-          Girar Todo o Grupo ({groupCategories.length} roletas)
+          <Layers className="w-4 h-4" /> Girar Todo o Grupo ({groupCategories.length} roletas)
         </button>
 
         <button
@@ -683,8 +612,7 @@ export default function Roulette({
           disabled={isSpinning || autoSpinState?.active}
           className="flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs bg-gradient-to-r from-forge-gold/20 to-forge-pink/20 border border-forge-gold/40 text-forge-gold hover:bg-forge-gold/30 transition-all shadow-lg hover:scale-105"
         >
-          <Sparkles className="w-4 h-4 text-forge-gold" />
-          Girar Todas as Roletas Desbloqueadas
+          <Sparkles className="w-4 h-4 text-forge-gold" /> Girar Todas as Roletas Desbloqueadas
         </button>
 
         {onNavigateToProfile && (
@@ -696,7 +624,6 @@ export default function Roulette({
           </button>
         )}
       </div>
-
     </div>
   );
 }
